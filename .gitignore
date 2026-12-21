@@ -1,0 +1,47 @@
+# Local builds, caches and IDE state
+bin/
+obj/
+/artifacts/
+TestResults/
+*.binlog
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+__pycache__/
+*.py[cod]
+.venv/
+
+# Models and redistributable runtime files stay out of the source tree.
+*.gguf
+*.onnx
+*.safetensors
+*.traineddata
+*.argosmodel
+*.bin
+*.dll
+*.exe
+*.pdb
+*.zip
+*.7z
+*.whl
+
+# Private configuration, signing material and diagnostics
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.log
+*.dmp
+*.trace
+*.etl
+*.db
+*.sqlite*
+/screenshots/
+/captures/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Compile Include="../../src/ScreenTranslate.Prototype/ScreenOcr.cs" Link="ScreenOcr.cs" />
+    <Compile Include="../../src/ScreenTranslate.WindowLab/MotionOcr.cs" Link="MotionOcr.cs" />
+  </ItemGroup>
+</Project>

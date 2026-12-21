@@ -1,0 +1,119 @@
+<Window x:Class="ScreenTranslate.WindowLab.MotionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Harbor lights" Width="976" Height="579" WindowStartupLocation="CenterScreen"
+        Background="#101F33" MinWidth="480" MinHeight="310">
+    <Window.Resources>
+        <DrawingImage x:Key="Coach">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#152C40" Geometry="M0,5 Q0,0 7,0 H156 Q161,0 161,5 V44 H0Z"/>
+                    <GeometryDrawing Brush="#D46548" Geometry="M0,4 H161 V32 H0Z"/>
+                    <GeometryDrawing Brush="#FFDE98" Geometry="M0,29 H161 V32 H0Z M8,9 h14 v14 h-14Z M27,9 h19 v14 h-19Z M51,9 h19 v14 h-19Z M75,9 h19 v14 h-19Z M99,9 h19 v14 h-19Z M123,9 h19 v14 h-19Z"/>
+                    <GeometryDrawing Brush="#843D39" Geometry="M5,6 H25 V36 H5Z M9,10 H21 V23 H9Z"/>
+                    <GeometryDrawing Brush="#392F3A" Geometry="M8,40 H34 V50 H8Z M127,40 H153 V50 H127Z"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </Window.Resources>
+    <Viewbox Stretch="Uniform">
+        <Grid Width="960" Height="540" ClipToBounds="True">
+            <Canvas>
+                <!-- Dusk over the bay. -->
+                <Rectangle Width="960" Height="308">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#172D4F" Offset="0"/>
+                            <GradientStop Color="#645C88" Offset=".42"/>
+                            <GradientStop Color="#DE8076" Offset=".83"/>
+                            <GradientStop Color="#FFC281" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Path Stroke="#C8FFDFB7" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M98,42 h1 M209,95 h1 M167,55 h1 M286,23 h1 M552,41 h1 M647,105 h1 M859,89 h1 M903,33 h1"/>
+                <Ellipse Canvas.Left="648" Canvas.Top="-25" Width="236" Height="236">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#AAFFBF80" Offset="0"/>
+                            <GradientStop Color="#00FFBF80" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Canvas.Left="732" Canvas.Top="59" Width="68" Height="68" Fill="#FFE6AF"/>
+                <Path Fill="#56FFB791" Data="M-144,130 Q-77,123 -58,124 Q-12,112 80,124 L234,131Z
+                        M52,157 Q132,147 187,149 Q230,140 273,152 L374,157Z
+                        M570,134 L674,128 Q744,114 808,126 L1007,134Z M771,153 Q841,148 898,150 L965,154Z">
+                    <Path.RenderTransform>
+                        <TranslateTransform x:Name="Clouds"/>
+                    </Path.RenderTransform>
+                </Path>
+                <Path Fill="#915774" Data="M0,227 L127,199 155,202 264,171 344,222 394,213 483,243
+                        541,223 667,266 779,237 821,242 960,192 V310 H0Z"/>
+                <Path Fill="#544A69" Data="M0,196 L98,239 127,233 178,249 241,234 297,262 329,256 446,297
+                        614,301 701,269 745,271 797,254 860,271 960,233 V310 H0Z"/>
+                <Path Fill="#293B57" Data="M0,247 Q131,260 215,308 H0Z M634,308 Q697,275 758,279 L781,274
+                        851,281 Q916,265 960,261 V308Z"/>
+                <!-- Lighthouse and distant shore. -->
+                <Path Fill="#FFD5A1" Data="M762,228 H774 L779,278 H757Z M758,228 V216 H778 V228Z"/>
+                <Path Fill="#9C4446" Data="M753,216 L768,203 783,216Z M761,241 H775 L776,252 H760Z"/>
+                <Path Fill="#21354C" Data="M754,226 H782 V231 H754Z M741,261 L752,254 763,261 V278 H741Z"/>
+                <Path Fill="#F6B769" Data="M744,265 h5 v7 h-5Z M829,273 h5 v4 h-5Z M843,271 h7 v4 h-7Z
+                        M895,269 h4 v4 h-4Z M148,282 h5 v4 h-5Z M159,285 h6 v4 h-6Z"/>
+                <Rectangle Canvas.Top="302" Width="960" Height="238">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#996579" Offset="0"/>
+                            <GradientStop Color="#35546C" Offset=".44"/>
+                            <GradientStop Color="#133248" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Path Fill="#9EFBAF78" Data="M739,304 h50 l14,3 h-74Z M751,312 h39 l-10,3 h-44Z
+                        M734,318 h74 l-18,2 h-69Z M741,329 h53 l9,2 h-68Z
+                        M732,395 h72 l-15,3 h-65Z M686,405 h81 l-8,2 h-87Z M755,411 h69 l9,2 h-86Z
+                        M694,424 h88 l12,2 h-110Z M767,435 h82 l-15,2 h-92Z M712,452 h51 l10,2 h-74Z
+                        M746,470 h80 l-6,2 h-95Z M672,487 h107 l-20,2 h-100Z M761,512 h105 l-23,2 h-93Z">
+                    <Path.RenderTransform>
+                        <TranslateTransform x:Name="Shimmer"/>
+                    </Path.RenderTransform>
+                </Path>
+                <Path Stroke="#6391AEC2" StrokeThickness="2" Data="M-90,417 h200 M57,430 h163 M274,414 h65 M420,410 h132
+                        M537,431 h65 M329,449 h76 M536,482 h139 M156,467 h82 M313,485 h97 M815,419 h192
+                        M582,515 h191 M47,517 h179 M415,501 h99 M843,470 h149 M697,463 h31">
+                    <Path.RenderTransform>
+                        <TranslateTransform x:Name="Waves"/>
+                    </Path.RenderTransform>
+                </Path>
+                <!-- The train passes behind the parapet. -->
+                <Canvas Canvas.Top="318">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="Train"/>
+                    </Canvas.RenderTransform>
+                    <Image Source="{StaticResource Coach}"/>
+                    <Image Canvas.Left="164" Source="{StaticResource Coach}"/>
+                    <Image Canvas.Left="328" Source="{StaticResource Coach}"/>
+                    <Path Fill="#FFE8A2" Data="M1,31 h5 v5 h-5Z"/>
+                    <Path Fill="#F85446" Data="M483,31 h5 v5 h-5Z"/>
+                    <Path Fill="#4EFDE5AA" Data="M0,31 L-100,29 -119,49 0,36Z"/>
+                </Canvas>
+                <Path Fill="#17293D" Data="M0,366 H960 V384 H0Z M57,384 h52 l-11,16 v65 h-30 v-65Z
+                        M268,384 h52 l-11,16 v65 h-30 v-65Z M479,384 h52 l-11,16 v65 h-30 v-65Z
+                        M690,384 h52 l-11,16 v65 h-30 v-65Z M901,384 h52 l-11,16 v65 h-30 v-65Z"/>
+                <Path Stroke="#815063" StrokeThickness="3" Data="M0,368 H960"/>
+                <Path Fill="#0E2334" Data="M0,378 Q87,399 145,460 Q201,468 294,540 H0Z
+                        M960,451 L884,482 861,481 842,496 767,540 H960Z"/>
+                <Path Fill="#0D1B2E" Data="M0,540 V466 L33,448 80,483 97,478 131,512 206,540Z
+                        M835,540 L914,513 960,484 V540Z"/>
+            </Canvas>
+            <Border x:Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="#E3091421" CornerRadius="7" Padding="19,7">
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="CaptionOffset"/>
+                </Border.RenderTransform>
+                <TextBlock x:Name="Subtitle" AutomationProperties.AutomationId="Subtitle"
+                           FontFamily="Segoe UI, Yu Gothic UI" FontSize="28" Foreground="White"/>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>

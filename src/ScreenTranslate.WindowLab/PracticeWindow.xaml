@@ -1,0 +1,26 @@
+<Window x:Class="ScreenTranslate.WindowLab.PracticeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Harbor notes" Width="742" Height="486" MinWidth="620" MinHeight="390"
+        WindowStartupLocation="CenterScreen" Background="#FFFCF6" Foreground="#173E35"
+        FontFamily="Segoe UI, Yu Gothic UI" FontSize="19" UseLayoutRounding="True">
+    <Grid Margin="38,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <TextBlock x:Name="PageCount" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#8B6135"/>
+            <TextBlock x:Name="Heading" FontWeight="SemiBold" FontSize="31"/>
+        </DockPanel>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBlock x:Name="First" FontSize="25" TextWrapping="Wrap"/>
+            <TextBlock x:Name="Second" FontFamily="Yu Gothic UI" FontSize="25" TextWrapping="Wrap" Margin="0,18,0,0"/>
+        </StackPanel>
+        <DockPanel Grid.Row="2" LastChildFill="False">
+            <Button DockPanel.Dock="Left" x:Name="Flip" Click="TurnPage" Content="Next page"/>
+            <Button DockPanel.Dock="Right" x:Name="Login" Click="ChangePrivacy" Background="#F3EBD9" Content="Sign in"/>
+        </DockPanel>
+    </Grid>
+</Window>

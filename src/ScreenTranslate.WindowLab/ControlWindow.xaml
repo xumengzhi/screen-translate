@@ -1,0 +1,52 @@
+<Window x:Class="ScreenTranslate.WindowLab.ControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="屏幕翻译 · 动态字幕 04" Width="544" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#FFFCF6" Foreground="#163F35"
+        FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+    <StackPanel Margin="21,18,21,21">
+        <DockPanel Margin="3,0,3,15">
+            <TextBlock Text="本机运行　·　动态字幕 04" DockPanel.Dock="Right" VerticalAlignment="Center"
+                       Foreground="#716351" FontSize="13"/>
+            <TextBlock Text="屏幕翻译" FontWeight="Bold" FontSize="22"/>
+        </DockPanel>
+        <Border Height="146" CornerRadius="13">
+            <Border.Background>
+                <ImageBrush ImageSource="Assets/teahouse.png" Stretch="UniformToFill" AlignmentY="Center"/>
+            </Border.Background>
+        </Border>
+        <DockPanel Margin="3,21,3,8">
+            <Border DockPanel.Dock="Right" Padding="12,6" CornerRadius="7" Background="#F3EBD9">
+                <TextBlock Text="Ctrl + Shift + F9" FontWeight="SemiBold" FontSize="16"/>
+            </Border>
+            <TextBlock Text="翻译当前窗口" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Margin="3,0,3,14" TextWrapping="Wrap" Foreground="#465F57" LineHeight="23"
+                   Text="切到要看的窗口，按一次开启，再按一次还原。自动跟随字幕和翻页，切换窗口时会收起译文。"/>
+        <Border Background="#EDF3EB" CornerRadius="10" Padding="14,12">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#496656" Text="已开启 0 个窗口"/>
+                    <TextBlock x:Name="State" Text="准备就绪" FontWeight="Bold" AutomationProperties.AutomationId="State"/>
+                </DockPanel>
+                <TextBlock x:Name="Message" Text="点「试译动态字幕」，看列车驶过港口时的英日对白。" AutomationProperties.AutomationId="Message"
+                           TextWrapping="Wrap" Foreground="#365B51" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+        <Grid Margin="0,16,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Button Content="试译动态字幕" x:Name="TryMotion" Click="OpenSample" Background="#106452" Foreground="White"
+                    AutomationProperties.AutomationId="TryMotion" FontSize="16" FontWeight="SemiBold"/>
+            <Button Content="试译静态页面" x:Name="TrySample" Click="OpenSample" Grid.Column="1" Margin="9,0"
+                    AutomationProperties.AutomationId="TrySample" FontSize="14" FontWeight="SemiBold"/>
+            <Button Content="全部停止" Grid.Column="2" x:Name="StopAll" Click="StopAllWindows" IsEnabled="False"/>
+        </Grid>
+        <Expander Header="回看刚才的字幕" x:Name="Replay" Expanded="ShowReplay" Collapsed="ClearReplay" Margin="3,0,3,12">
+            <ScrollViewer MaxHeight="115" VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="Recent" TextWrapping="Wrap" LineHeight="21" Margin="4,8,8,4" />
+            </ScrollViewer>
+        </Expander>
+        <TextBlock TextWrapping="Wrap" Foreground="#775944" FontSize="13" LineHeight="20" Margin="3,0"
+                   Text="实验版会误译，也可能漏判敏感页面。请仅在公开内容上试用，登录或支付前请先停止翻译。"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.4.0-alpha.1</Version>
+    <ApplicationManifest>../ScreenTranslate.Prototype/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Resource Include="../ScreenTranslate.DialogueLab/Assets/teahouse.png" Link="Assets/teahouse.png"/>
+    <Compile Include="../ScreenTranslate.DialogueLab/LocalTranslator.cs" Link="LocalTranslator.cs" />
+    <Compile Include="../ScreenTranslate.Prototype/SubtitleSession.cs" Link="SubtitleSession.cs" />
+    <Compile Include="../ScreenTranslate.Prototype/NativeMethods.cs" Link="NativeMethods.cs" />
+    <Compile Include="../ScreenTranslate.Prototype/ScreenOcr.cs" Link="ScreenOcr.cs" />
+    <Compile Include="../ScreenTranslate.Prototype/TranslationOverlay.xaml.cs" Link="TranslationOverlay.xaml.cs" />
+    <Page Include="../ScreenTranslate.Prototype/TranslationOverlay.xaml" Link="TranslationOverlay.xaml" />
+  </ItemGroup>
+</Project>

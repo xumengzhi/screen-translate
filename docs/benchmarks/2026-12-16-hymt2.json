@@ -1,0 +1,3473 @@
+{
+  "date": "2026-12-16",
+  "engine": "llama.cpp b13332 Windows x64 CPU",
+  "blind_seed": 61216,
+  "runs": [
+    {
+      "model": "Hy-MT2-1.8B-Q4_K_M.gguf",
+      "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+      "threads": 4,
+      "ready_ms": 1022.84,
+      "median_ms": 338.47,
+      "p95_ms": 700.52,
+      "peak_working_mib": 2060.1,
+      "private_commit_mib": 1088.1,
+      "rows": [
+        {
+          "id": "JA01",
+          "source": "次回から表示しない",
+          "previous": "",
+          "output": "从下一次开始不再显示",
+          "elapsed_ms": 286.12,
+          "stop": "stop",
+          "tokens": 6,
+          "blind": "42",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "EN01",
+          "source": "Don't show this again",
+          "previous": "",
+          "output": "不要再显示这个了",
+          "elapsed_ms": 260.14,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "06",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "EN05",
+          "source": "The update may take up to 5 minutes.",
+          "previous": "",
+          "output": "更新过程可能需要长达5分钟。",
+          "elapsed_ms": 354.57,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "02",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "JA02",
+          "source": "変更を保存せずに閉じますか？",
+          "previous": "",
+          "output": "不保存更改就关闭吗？",
+          "elapsed_ms": 385.26,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "28",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "Every time I opened a file, the app would freeze and close.",
+          "output": "直到更新之后，崩溃才停止。",
+          "elapsed_ms": 458.29,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "03",
+          "position": "A",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 228.04,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "34",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA07",
+          "source": "詳細は https://example.com/help を参照してください。",
+          "previous": "",
+          "output": "详情请访问 https://example.com/help。",
+          "elapsed_ms": 490.84,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "24",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "Would you like another coffee?",
+          "output": "我没事。",
+          "elapsed_ms": 244.64,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "09",
+          "position": "B",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "EN06",
+          "source": "Could not open config.yaml (error 0x80070005).",
+          "previous": "",
+          "output": "无法打开 config.yaml 文件（错误代码 0x80070005）。",
+          "elapsed_ms": 700.52,
+          "stop": "stop",
+          "tokens": 17,
+          "blind": "21",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "I got everyone out safely!",
+          "output": "干得好。",
+          "elapsed_ms": 255.02,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "16",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 190.51,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "19",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 209.85,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "39",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 258.8,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "12",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "",
+          "output": "其实，也不是在等待啊。",
+          "elapsed_ms": 373.59,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "29",
+          "position": "B",
+          "reviews": [
+            "111",
+            "110"
+          ]
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "I just deleted our only backup.",
+          "output": "干得不错。",
+          "elapsed_ms": 286.48,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "44",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "JA06",
+          "source": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+          "previous": "",
+          "output": "无法读取配置文件 config.yaml（错误代码 0x80070005）。",
+          "elapsed_ms": 700.69,
+          "stop": "stop",
+          "tokens": 17,
+          "blind": "37",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN02",
+          "source": "Your session has expired. Please sign in again.",
+          "previous": "",
+          "output": "您的会话已过期。请重新登录。",
+          "elapsed_ms": 427.59,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "41",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "What a week. I’m exhausted.",
+          "output": "可以再这么说。",
+          "elapsed_ms": 289.29,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "46",
+          "position": "A",
+          "reviews": [
+            "010",
+            "010"
+          ]
+        },
+        {
+          "id": "JA04",
+          "source": "再起動するまで変更は反映されません。",
+          "previous": "",
+          "output": "直到重新启动后，更改才会生效。",
+          "elapsed_ms": 446.24,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "15",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "けがはありませんか？",
+          "output": "没受伤吗？",
+          "elapsed_ms": 277.55,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "33",
+          "position": "B",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "",
+          "output": "你可以再说一遍。",
+          "elapsed_ms": 255.35,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "36",
+          "position": "B",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "ごめん、雨の中ずっと待っててくれたの？",
+          "output": "其实，也不是在等你的啦。",
+          "elapsed_ms": 468.18,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "47",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "",
+          "output": "直到更新之后，崩溃才停止了。",
+          "elapsed_ms": 455.55,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "14",
+          "position": "A",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 193.61,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "35",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN04",
+          "source": "Not all changes could be saved.",
+          "previous": "",
+          "output": "并非所有更改都能被保存。",
+          "elapsed_ms": 365.77,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "43",
+          "position": "B",
+          "reviews": [
+            "121",
+            "111"
+          ]
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "あのときのこと、本当にごめんね。何度謝っても足りないよ。",
+          "output": "没关系了。",
+          "elapsed_ms": 299.87,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "10",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "お荷物、お持ちしましょうか？",
+          "output": "没关系。",
+          "elapsed_ms": 217.58,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "11",
+          "position": "B",
+          "reviews": [
+            "020",
+            "021"
+          ]
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 255.11,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "49",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA03",
+          "source": "効果がないとは言い切れない。",
+          "previous": "",
+          "output": "不能断言完全没有效果。",
+          "elapsed_ms": 298.81,
+          "stop": "stop",
+          "tokens": 6,
+          "blind": "04",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "しつこいって言われても、納得するまで何度でも聞くからね。",
+          "output": "够了，不用再说了。",
+          "elapsed_ms": 399.58,
+          "stop": "stop",
+          "tokens": 7,
+          "blind": "01",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 231.36,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "27",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "That was quite a fall. Are you hurt?",
+          "output": "我没事。",
+          "elapsed_ms": 250.34,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "23",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 193.73,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "17",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN07",
+          "source": "Press Ctrl+S to save the file.",
+          "previous": "",
+          "output": "按 Ctrl+S 保存文件。",
+          "elapsed_ms": 359.66,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "22",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA05",
+          "source": "無料期間が終了する前に解約すれば、料金はかかりません。",
+          "previous": "",
+          "output": "如果在免费期结束前取消订阅，则无需支付费用。",
+          "elapsed_ms": 598.75,
+          "stop": "stop",
+          "tokens": 14,
+          "blind": "48",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH01",
+          "source": "Cancel upload? Files already uploaded won't be removed.",
+          "previous": "",
+          "output": "取消上传？已上传的文件不会被删除。",
+          "elapsed_ms": 442.35,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "32",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH02",
+          "source": "If no one joins within 90 seconds, the lobby will close.",
+          "previous": "",
+          "output": "如果90秒内没有人加入，大厅将关闭。",
+          "elapsed_ms": 482.45,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "30",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH03",
+          "source": "Pairing failed (BT-007). Try again.",
+          "previous": "",
+          "output": "配对失败（BT-007）。请重新尝试。",
+          "elapsed_ms": 504.27,
+          "stop": "stop",
+          "tokens": 12,
+          "blind": "38",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "ENH04",
+          "source": "Hold Shift to walk instead of running.",
+          "previous": "",
+          "output": "按住Shift键以步行代替奔跑。",
+          "elapsed_ms": 388.88,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "08",
+          "position": "A",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "ENH05",
+          "source": "I'm down.",
+          "previous": "Anyone up for one more round?",
+          "output": "我同意。",
+          "elapsed_ms": 251.19,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "31",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "ENH06",
+          "source": "I'm down.",
+          "previous": "Who needs a revive? I've got one charge left.",
+          "output": "我没电了。",
+          "elapsed_ms": 322.37,
+          "stop": "stop",
+          "tokens": 6,
+          "blind": "18",
+          "position": "B",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "JAH01",
+          "source": "選択を解除しても写真は削除されません。",
+          "previous": "",
+          "output": "即使取消选择，照片也不会被删除。",
+          "elapsed_ms": 458.97,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "07",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JAH02",
+          "source": "出発の10分前を過ぎると、予約は変更できません。",
+          "previous": "",
+          "output": "在出发前10分钟之后，预订就无法更改了。",
+          "elapsed_ms": 558.09,
+          "stop": "stop",
+          "tokens": 13,
+          "blind": "26",
+          "position": "B",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "JAH03",
+          "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+          "previous": "",
+          "output": "在同期时失败了（E-0042）。草稿仍保存在终端上。",
+          "elapsed_ms": 702.77,
+          "stop": "stop",
+          "tokens": 17,
+          "blind": "20",
+          "position": "B",
+          "reviews": [
+            "010",
+            "010"
+          ]
+        },
+        {
+          "id": "JAH04",
+          "source": "回復薬は一度に2個まで使えます。",
+          "previous": "",
+          "output": "回复药一次最多可使用2个。",
+          "elapsed_ms": 416.46,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "40",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JAH05",
+          "source": "落ちたよ。",
+          "previous": "急にロビーから消えたけど、どうしたの？",
+          "output": "掉下去了。",
+          "elapsed_ms": 303.3,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "45",
+          "position": "B",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "JAH06",
+          "source": "落ちたよ。",
+          "previous": "今のボス、レア装備出た？",
+          "output": "掉下来了。",
+          "elapsed_ms": 264.07,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "13",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "JP01",
+          "source": "夜が明けたら、港で会おう。",
+          "previous": "",
+          "output": "天亮后，在港口见面吧。",
+          "elapsed_ms": 476.85,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "50",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JP02",
+          "source": "えっ、もう行くの？",
+          "previous": "",
+          "output": "啊，已经要走了吗？",
+          "elapsed_ms": 390.04,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "05",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JP03",
+          "source": "字幕の大きさを変える",
+          "previous": "",
+          "output": "调整字幕的大小",
+          "elapsed_ms": 269.59,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "25",
+          "position": "A",
+          "reviews": [
+            "122",
+            "121"
+          ]
+        }
+      ],
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.6,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "seed": 20261215,
+        "max_tokens": 128,
+        "stream": false,
+        "cache_prompt": false
+      },
+      "compact": false
+    },
+    {
+      "model": "Hy-MT2-1.8B-Q4_K_M.gguf",
+      "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+      "threads": 2,
+      "ready_ms": 1059.54,
+      "median_ms": 594.79,
+      "p95_ms": 1169.71,
+      "peak_working_mib": 2058.9,
+      "private_commit_mib": 1086.9,
+      "rows": [
+        {
+          "id": "JA01",
+          "source": "次回から表示しない",
+          "previous": "",
+          "output": "从下一次开始不再显示",
+          "elapsed_ms": 563.62,
+          "stop": "stop",
+          "tokens": 6
+        },
+        {
+          "id": "EN01",
+          "source": "Don't show this again",
+          "previous": "",
+          "output": "不要再显示这个了",
+          "elapsed_ms": 489.61,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "EN05",
+          "source": "The update may take up to 5 minutes.",
+          "previous": "",
+          "output": "更新过程可能需要长达5分钟。",
+          "elapsed_ms": 642.31,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "JA02",
+          "source": "変更を保存せずに閉じますか？",
+          "previous": "",
+          "output": "不保存更改就关闭吗？",
+          "elapsed_ms": 654.62,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "Every time I opened a file, the app would freeze and close.",
+          "output": "直到更新之后，崩溃才停止。",
+          "elapsed_ms": 802.04,
+          "stop": "stop",
+          "tokens": 9
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 373.16,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "JA07",
+          "source": "詳細は https://example.com/help を参照してください。",
+          "previous": "",
+          "output": "详情请访问 https://example.com/help。",
+          "elapsed_ms": 835.39,
+          "stop": "stop",
+          "tokens": 11
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "Would you like another coffee?",
+          "output": "我没事。",
+          "elapsed_ms": 434.77,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "EN06",
+          "source": "Could not open config.yaml (error 0x80070005).",
+          "previous": "",
+          "output": "无法打开 config.yaml 文件（错误代码 0x80070005）。",
+          "elapsed_ms": 1169.71,
+          "stop": "stop",
+          "tokens": 17
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "I got everyone out safely!",
+          "output": "干得好。",
+          "elapsed_ms": 422.32,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 327.83,
+          "stop": "stop",
+          "tokens": 3
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 332.13,
+          "stop": "stop",
+          "tokens": 3
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 439.27,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "",
+          "output": "其实，也不是在等待啊。",
+          "elapsed_ms": 676.74,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "I just deleted our only backup.",
+          "output": "干得不错。",
+          "elapsed_ms": 502.26,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JA06",
+          "source": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+          "previous": "",
+          "output": "无法读取配置文件 config.yaml（错误代码 0x80070005）。",
+          "elapsed_ms": 1243.36,
+          "stop": "stop",
+          "tokens": 17
+        },
+        {
+          "id": "EN02",
+          "source": "Your session has expired. Please sign in again.",
+          "previous": "",
+          "output": "您的会话已过期。请重新登录。",
+          "elapsed_ms": 770.72,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "What a week. I’m exhausted.",
+          "output": "可以再这么说。",
+          "elapsed_ms": 515.3,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JA04",
+          "source": "再起動するまで変更は反映されません。",
+          "previous": "",
+          "output": "直到重新启动后，更改才会生效。",
+          "elapsed_ms": 768.68,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "けがはありませんか？",
+          "output": "没受伤吗？",
+          "elapsed_ms": 497.42,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "",
+          "output": "你可以再说一遍。",
+          "elapsed_ms": 438.61,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "ごめん、雨の中ずっと待っててくれたの？",
+          "output": "其实，也不是在等你的啦。",
+          "elapsed_ms": 808.94,
+          "stop": "stop",
+          "tokens": 9
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "",
+          "output": "直到更新之后，崩溃才停止了。",
+          "elapsed_ms": 768.57,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 330.07,
+          "stop": "stop",
+          "tokens": 3
+        },
+        {
+          "id": "EN04",
+          "source": "Not all changes could be saved.",
+          "previous": "",
+          "output": "并非所有更改都能被保存。",
+          "elapsed_ms": 621.24,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "あのときのこと、本当にごめんね。何度謝っても足りないよ。",
+          "output": "没关系了。",
+          "elapsed_ms": 532.32,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "お荷物、お持ちしましょうか？",
+          "output": "没关系。",
+          "elapsed_ms": 386.7,
+          "stop": "stop",
+          "tokens": 3
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 435.85,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JA03",
+          "source": "効果がないとは言い切れない。",
+          "previous": "",
+          "output": "不能断言完全没有效果。",
+          "elapsed_ms": 521.11,
+          "stop": "stop",
+          "tokens": 6
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "しつこいって言われても、納得するまで何度でも聞くからね。",
+          "output": "够了，不用再说了。",
+          "elapsed_ms": 706.84,
+          "stop": "stop",
+          "tokens": 7
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 397.97,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "That was quite a fall. Are you hurt?",
+          "output": "我没事。",
+          "elapsed_ms": 444.77,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 319.55,
+          "stop": "stop",
+          "tokens": 3
+        },
+        {
+          "id": "EN07",
+          "source": "Press Ctrl+S to save the file.",
+          "previous": "",
+          "output": "按 Ctrl+S 保存文件。",
+          "elapsed_ms": 643.2,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "JA05",
+          "source": "無料期間が終了する前に解約すれば、料金はかかりません。",
+          "previous": "",
+          "output": "如果在免费期结束前取消订阅，则无需支付费用。",
+          "elapsed_ms": 1049.13,
+          "stop": "stop",
+          "tokens": 14
+        },
+        {
+          "id": "ENH01",
+          "source": "Cancel upload? Files already uploaded won't be removed.",
+          "previous": "",
+          "output": "取消上传？已上传的文件不会被删除。",
+          "elapsed_ms": 789.54,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "ENH02",
+          "source": "If no one joins within 90 seconds, the lobby will close.",
+          "previous": "",
+          "output": "如果90秒内没有人加入，大厅将关闭。",
+          "elapsed_ms": 866.57,
+          "stop": "stop",
+          "tokens": 11
+        },
+        {
+          "id": "ENH03",
+          "source": "Pairing failed (BT-007). Try again.",
+          "previous": "",
+          "output": "配对失败（BT-007）。请重新尝试。",
+          "elapsed_ms": 918.6,
+          "stop": "stop",
+          "tokens": 12
+        },
+        {
+          "id": "ENH04",
+          "source": "Hold Shift to walk instead of running.",
+          "previous": "",
+          "output": "按住Shift键以步行代替奔跑。",
+          "elapsed_ms": 708.99,
+          "stop": "stop",
+          "tokens": 9
+        },
+        {
+          "id": "ENH05",
+          "source": "I'm down.",
+          "previous": "Anyone up for one more round?",
+          "output": "我同意。",
+          "elapsed_ms": 449.42,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "ENH06",
+          "source": "I'm down.",
+          "previous": "Who needs a revive? I've got one charge left.",
+          "output": "我没电了。",
+          "elapsed_ms": 568.34,
+          "stop": "stop",
+          "tokens": 6
+        },
+        {
+          "id": "JAH01",
+          "source": "選択を解除しても写真は削除されません。",
+          "previous": "",
+          "output": "即使取消选择，照片也不会被删除。",
+          "elapsed_ms": 804.14,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "JAH02",
+          "source": "出発の10分前を過ぎると、予約は変更できません。",
+          "previous": "",
+          "output": "在出发前10分钟之后，预订就无法更改了。",
+          "elapsed_ms": 980.06,
+          "stop": "stop",
+          "tokens": 13
+        },
+        {
+          "id": "JAH03",
+          "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+          "previous": "",
+          "output": "在同期时失败了（E-0042）。草稿仍保存在终端上。",
+          "elapsed_ms": 1260.51,
+          "stop": "stop",
+          "tokens": 17
+        },
+        {
+          "id": "JAH04",
+          "source": "回復薬は一度に2個まで使えます。",
+          "previous": "",
+          "output": "回复药一次最多可使用2个。",
+          "elapsed_ms": 710.31,
+          "stop": "stop",
+          "tokens": 9
+        },
+        {
+          "id": "JAH05",
+          "source": "落ちたよ。",
+          "previous": "急にロビーから消えたけど、どうしたの？",
+          "output": "掉下去了。",
+          "elapsed_ms": 529.83,
+          "stop": "stop",
+          "tokens": 5
+        },
+        {
+          "id": "JAH06",
+          "source": "落ちたよ。",
+          "previous": "今のボス、レア装備出た？",
+          "output": "掉下来了。",
+          "elapsed_ms": 478.77,
+          "stop": "stop",
+          "tokens": 4
+        },
+        {
+          "id": "JP01",
+          "source": "夜が明けたら、港で会おう。",
+          "previous": "",
+          "output": "天亮后，在港口见面吧。",
+          "elapsed_ms": 792.97,
+          "stop": "stop",
+          "tokens": 10
+        },
+        {
+          "id": "JP02",
+          "source": "えっ、もう行くの？",
+          "previous": "",
+          "output": "啊，已经要走了吗？",
+          "elapsed_ms": 663.54,
+          "stop": "stop",
+          "tokens": 8
+        },
+        {
+          "id": "JP03",
+          "source": "字幕の大きさを変える",
+          "previous": "",
+          "output": "调整字幕的大小",
+          "elapsed_ms": 468.22,
+          "stop": "stop",
+          "tokens": 5
+        }
+      ],
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.6,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "seed": 20261215,
+        "max_tokens": 128,
+        "stream": false,
+        "cache_prompt": false
+      },
+      "compact": false
+    },
+    {
+      "model": "Hy-MT2-1.8B-Q4_K_M.gguf",
+      "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+      "threads": 4,
+      "ready_ms": 600.92,
+      "median_ms": 337.3,
+      "p95_ms": 618.52,
+      "peak_working_mib": 1185.7,
+      "private_commit_mib": 161.7,
+      "rows": [
+        {
+          "id": "JA01",
+          "source": "次回から表示しない",
+          "previous": "",
+          "output": "下次不再显示",
+          "elapsed_ms": 230.54,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "supplement": "10"
+        },
+        {
+          "id": "EN01",
+          "source": "Don't show this again",
+          "previous": "",
+          "output": "不要再显示这个了",
+          "elapsed_ms": 258.69,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN05",
+          "source": "The update may take up to 5 minutes.",
+          "previous": "",
+          "output": "更新过程可能需要长达5分钟。",
+          "elapsed_ms": 337.33,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA02",
+          "source": "変更を保存せずに閉じますか？",
+          "previous": "",
+          "output": "不保存更改就关闭吗？",
+          "elapsed_ms": 394.1,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "Every time I opened a file, the app would freeze and close.",
+          "output": "直到更新之后，崩溃才停止。",
+          "elapsed_ms": 461.24,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 237.21,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA07",
+          "source": "詳細は https://example.com/help を参照してください。",
+          "previous": "",
+          "output": "详情请访问 https://example.com/help。",
+          "elapsed_ms": 478.79,
+          "stop": "stop",
+          "tokens": 11,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "Would you like another coffee?",
+          "output": "我很好。",
+          "elapsed_ms": 275.0,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "supplement": "14"
+        },
+        {
+          "id": "EN06",
+          "source": "Could not open config.yaml (error 0x80070005).",
+          "previous": "",
+          "output": "无法打开 config.yaml 文件（错误代码 0x80070005）。",
+          "elapsed_ms": 618.52,
+          "stop": "stop",
+          "tokens": 17,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "I got everyone out safely!",
+          "output": "干得好。",
+          "elapsed_ms": 286.71,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 211.3,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 208.13,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 258.96,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "",
+          "output": "其实也不是在等啊。",
+          "elapsed_ms": 361.62,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "121",
+            "111"
+          ],
+          "supplement": "04"
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "I just deleted our only backup.",
+          "output": "干得不错。",
+          "elapsed_ms": 316.19,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA06",
+          "source": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+          "previous": "",
+          "output": "无法读取配置文件 config.yaml（错误代码 0x80070005）。",
+          "elapsed_ms": 635.86,
+          "stop": "stop",
+          "tokens": 17,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN02",
+          "source": "Your session has expired. Please sign in again.",
+          "previous": "",
+          "output": "您的会话已过期。请重新登录。",
+          "elapsed_ms": 389.57,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "What a week. I’m exhausted.",
+          "output": "可以再这么说。",
+          "elapsed_ms": 315.66,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "010",
+            "010"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA04",
+          "source": "再起動するまで変更は反映されません。",
+          "previous": "",
+          "output": "直到重新启动后，更改才会生效。",
+          "elapsed_ms": 439.32,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "けがはありませんか？",
+          "output": "没受伤吗？",
+          "elapsed_ms": 319.12,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "",
+          "output": "你可以再说一遍。",
+          "elapsed_ms": 265.72,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "ごめん、雨の中ずっと待っててくれたの？",
+          "output": "其实，也不是在等着啊。",
+          "elapsed_ms": 453.67,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "121",
+            "111"
+          ],
+          "supplement": "02"
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "",
+          "output": "直到更新之后，崩溃才停止。",
+          "elapsed_ms": 411.73,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "supplement": "09"
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 207.25,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN04",
+          "source": "Not all changes could be saved.",
+          "previous": "",
+          "output": "并非所有更改都能被保存。",
+          "elapsed_ms": 337.27,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "121",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "あのときのこと、本当にごめんね。何度謝っても足りないよ。",
+          "output": "不用了。",
+          "elapsed_ms": 331.41,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "020",
+            "121"
+          ],
+          "supplement": "12"
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "お荷物、お持ちしましょうか？",
+          "output": "没关系。",
+          "elapsed_ms": 259.98,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "020",
+            "021"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 265.25,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA03",
+          "source": "効果がないとは言い切れない。",
+          "previous": "",
+          "output": "不能断言其无效。",
+          "elapsed_ms": 292.66,
+          "stop": "stop",
+          "tokens": 6,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "supplement": "11"
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "しつこいって言われても、納得するまで何度でも聞くからね。",
+          "output": "够了，不用再说了。",
+          "elapsed_ms": 423.5,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我很好。",
+          "elapsed_ms": 219.81,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "That was quite a fall. Are you hurt?",
+          "output": "我没事。",
+          "elapsed_ms": 291.79,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没关系。",
+          "elapsed_ms": 218.21,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN07",
+          "source": "Press Ctrl+S to save the file.",
+          "previous": "",
+          "output": "按 Ctrl+S 保存文件。",
+          "elapsed_ms": 333.67,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA05",
+          "source": "無料期間が終了する前に解約すれば、料金はかかりません。",
+          "previous": "",
+          "output": "如果在免费期结束前取消订阅，则无需支付费用。",
+          "elapsed_ms": 577.51,
+          "stop": "stop",
+          "tokens": 14,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH01",
+          "source": "Cancel upload? Files already uploaded won't be removed.",
+          "previous": "",
+          "output": "取消上传？已上传的文件不会被删除。",
+          "elapsed_ms": 445.2,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH02",
+          "source": "If no one joins within 90 seconds, the lobby will close.",
+          "previous": "",
+          "output": "如果90秒内没有人加入，大厅将关闭。",
+          "elapsed_ms": 492.61,
+          "stop": "stop",
+          "tokens": 12,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH03",
+          "source": "Pairing failed (BT-007). Try again.",
+          "previous": "",
+          "output": "配对失败（BT-007）。请重新尝试。",
+          "elapsed_ms": 495.03,
+          "stop": "stop",
+          "tokens": 12,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH04",
+          "source": "Hold Shift to walk instead of running.",
+          "previous": "",
+          "output": "按住Shift键以步行代替奔跑。",
+          "elapsed_ms": 369.16,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH05",
+          "source": "I'm down.",
+          "previous": "Anyone up for one more round?",
+          "output": "我同意。",
+          "elapsed_ms": 290.63,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH06",
+          "source": "I'm down.",
+          "previous": "Who needs a revive? I've got one charge left.",
+          "output": "我没电了。",
+          "elapsed_ms": 353.51,
+          "stop": "stop",
+          "tokens": 6,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH01",
+          "source": "選択を解除しても写真は削除されません。",
+          "previous": "",
+          "output": "即使取消选择，照片也不会被删除。",
+          "elapsed_ms": 461.29,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH02",
+          "source": "出発の10分前を過ぎると、予約は変更できません。",
+          "previous": "",
+          "output": "在出发前10分钟之后，预订就无法更改了。",
+          "elapsed_ms": 540.83,
+          "stop": "stop",
+          "tokens": 13,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH03",
+          "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+          "previous": "",
+          "output": "该任务在同期失败了（E-0042）。草稿仍保存在终端上。",
+          "elapsed_ms": 712.72,
+          "stop": "stop",
+          "tokens": 18,
+          "reviews": [
+            "010",
+            "010"
+          ],
+          "supplement": "01"
+        },
+        {
+          "id": "JAH04",
+          "source": "回復薬は一度に2個まで使えます。",
+          "previous": "",
+          "output": "回复药一次最多可使用2个。",
+          "elapsed_ms": 458.64,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH05",
+          "source": "落ちたよ。",
+          "previous": "急にロビーから消えたけど、どうしたの？",
+          "output": "掉下去了。",
+          "elapsed_ms": 371.88,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH06",
+          "source": "落ちたよ。",
+          "previous": "今のボス、レア装備出た？",
+          "output": "掉下来了。",
+          "elapsed_ms": 323.41,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP01",
+          "source": "夜が明けたら、港で会おう。",
+          "previous": "",
+          "output": "天亮后，在港口见面吧。",
+          "elapsed_ms": 479.29,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP02",
+          "source": "えっ、もう行くの？",
+          "previous": "",
+          "output": "啊，已经要走了吗？",
+          "elapsed_ms": 366.51,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP03",
+          "source": "字幕の大きさを変える",
+          "previous": "",
+          "output": "调整字幕的大小",
+          "elapsed_ms": 276.21,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "121"
+          ],
+          "same_as_base": true
+        }
+      ],
+      "compact": true,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.6,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "seed": 20261215,
+        "max_tokens": 128,
+        "stream": false,
+        "cache_prompt": false
+      }
+    },
+    {
+      "model": "Hy-MT3-1.8B-Q4_K_M.gguf",
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+      "threads": 4,
+      "ready_ms": 856.57,
+      "median_ms": 360.41,
+      "p95_ms": 674.02,
+      "peak_working_mib": 1986.0,
+      "private_commit_mib": 808.5,
+      "rows": [
+        {
+          "id": "JA01",
+          "source": "次回から表示しない",
+          "previous": "",
+          "output": "下次起不再显示",
+          "elapsed_ms": 337.29,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "42",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN01",
+          "source": "Don't show this again",
+          "previous": "",
+          "output": "不要再显示这个了",
+          "elapsed_ms": 339.7,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "06",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "EN05",
+          "source": "The update may take up to 5 minutes.",
+          "previous": "",
+          "output": "更新可能需要长达5分钟。",
+          "elapsed_ms": 419.81,
+          "stop": "stop",
+          "tokens": 7,
+          "blind": "02",
+          "position": "B",
+          "reviews": [
+            "121",
+            "122"
+          ]
+        },
+        {
+          "id": "JA02",
+          "source": "変更を保存せずに閉じますか？",
+          "previous": "",
+          "output": "是否不保存更改而关闭？",
+          "elapsed_ms": 455.06,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "28",
+          "position": "A",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "Every time I opened a file, the app would freeze and close.",
+          "output": "只有在更新之后，崩溃现象才停止了。",
+          "elapsed_ms": 608.34,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "03",
+          "position": "B",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我没事。",
+          "elapsed_ms": 261.74,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "34",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA07",
+          "source": "詳細は https://example.com/help を参照してください。",
+          "previous": "",
+          "output": "详情请参见 https://example.com/help。",
+          "elapsed_ms": 547.21,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "24",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "Would you like another coffee?",
+          "output": "我没事。",
+          "elapsed_ms": 291.5,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "09",
+          "position": "A",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "EN06",
+          "source": "Could not open config.yaml (error 0x80070005).",
+          "previous": "",
+          "output": "无法打开 config.yaml（错误 0x80070005）。",
+          "elapsed_ms": 674.02,
+          "stop": "stop",
+          "tokens": 14,
+          "blind": "21",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "I got everyone out safely!",
+          "output": "干得不错。",
+          "elapsed_ms": 341.59,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "16",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 242.66,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "19",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 226.74,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "39",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 309.89,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "12",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "",
+          "output": "其实也不是在等啊。",
+          "elapsed_ms": 412.18,
+          "stop": "stop",
+          "tokens": 7,
+          "blind": "29",
+          "position": "A",
+          "reviews": [
+            "121",
+            "111"
+          ]
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "I just deleted our only backup.",
+          "output": "干得漂亮。",
+          "elapsed_ms": 340.97,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "44",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA06",
+          "source": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+          "previous": "",
+          "output": "无法加载配置文件 config.yaml（错误 0x80070005）。",
+          "elapsed_ms": 744.34,
+          "stop": "stop",
+          "tokens": 15,
+          "blind": "37",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN02",
+          "source": "Your session has expired. Please sign in again.",
+          "previous": "",
+          "output": "您的会话已过期。请重新登录。",
+          "elapsed_ms": 489.41,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "41",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "What a week. I’m exhausted.",
+          "output": "完全同意。",
+          "elapsed_ms": 324.01,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "46",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA04",
+          "source": "再起動するまで変更は反映されません。",
+          "previous": "",
+          "output": "更改不会生效，直到重新启动为止。",
+          "elapsed_ms": 506.0,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "15",
+          "position": "A",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "けがはありませんか？",
+          "output": "我没事。",
+          "elapsed_ms": 308.36,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "33",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "",
+          "output": "这话没错。",
+          "elapsed_ms": 266.25,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "36",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "ごめん、雨の中ずっと待っててくれたの？",
+          "output": "其实，也不是一直在等你啦。",
+          "elapsed_ms": 513.04,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "47",
+          "position": "B",
+          "reviews": [
+            "021",
+            "022"
+          ]
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "",
+          "output": "直到更新之后，崩溃现象才停止。",
+          "elapsed_ms": 519.31,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "14",
+          "position": "B",
+          "reviews": [
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没问题。",
+          "elapsed_ms": 232.9,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "35",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN04",
+          "source": "Not all changes could be saved.",
+          "previous": "",
+          "output": "并非所有更改都能保存。",
+          "elapsed_ms": 361.29,
+          "stop": "stop",
+          "tokens": 7,
+          "blind": "43",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "あのときのこと、本当にごめんね。何度謝っても足りないよ。",
+          "output": "够了。",
+          "elapsed_ms": 351.95,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "10",
+          "position": "A",
+          "reviews": [
+            "020",
+            "121"
+          ]
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "お荷物、お持ちしましょうか？",
+          "output": "没问题。",
+          "elapsed_ms": 275.71,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "11",
+          "position": "A",
+          "reviews": [
+            "020",
+            "020"
+          ]
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 292.86,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "49",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA03",
+          "source": "効果がないとは言い切れない。",
+          "previous": "",
+          "output": "不能说完全没有效果。",
+          "elapsed_ms": 321.07,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "04",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "しつこいって言われても、納得するまで何度でも聞くからね。",
+          "output": "够了啦。",
+          "elapsed_ms": 376.83,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "01",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我没事。",
+          "elapsed_ms": 275.11,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "27",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "That was quite a fall. Are you hurt?",
+          "output": "我没事。",
+          "elapsed_ms": 327.95,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "23",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没问题。",
+          "elapsed_ms": 217.54,
+          "stop": "stop",
+          "tokens": 3,
+          "blind": "17",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "EN07",
+          "source": "Press Ctrl+S to save the file.",
+          "previous": "",
+          "output": "按 Ctrl+S 保存文件。",
+          "elapsed_ms": 426.32,
+          "stop": "stop",
+          "tokens": 8,
+          "blind": "22",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JA05",
+          "source": "無料期間が終了する前に解約すれば、料金はかかりません。",
+          "previous": "",
+          "output": "如果在免费期结束前取消，则无需付费。",
+          "elapsed_ms": 648.63,
+          "stop": "stop",
+          "tokens": 12,
+          "blind": "48",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH01",
+          "source": "Cancel upload? Files already uploaded won't be removed.",
+          "previous": "",
+          "output": "取消上传？已上传的文件将无法删除。",
+          "elapsed_ms": 525.14,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "32",
+          "position": "B",
+          "reviews": [
+            "020",
+            "021"
+          ]
+        },
+        {
+          "id": "ENH02",
+          "source": "If no one joins within 90 seconds, the lobby will close.",
+          "previous": "",
+          "output": "如果90秒内无人加入，大厅将会关闭。",
+          "elapsed_ms": 572.74,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "30",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH03",
+          "source": "Pairing failed (BT-007). Try again.",
+          "previous": "",
+          "output": "配对失败（BT-007）。请重试。",
+          "elapsed_ms": 565.09,
+          "stop": "stop",
+          "tokens": 11,
+          "blind": "38",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "ENH04",
+          "source": "Hold Shift to walk instead of running.",
+          "previous": "",
+          "output": "按住Shift键即可行走而非奔跑。",
+          "elapsed_ms": 488.18,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "08",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "ENH05",
+          "source": "I'm down.",
+          "previous": "Anyone up for one more round?",
+          "output": "我同意。",
+          "elapsed_ms": 323.66,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "31",
+          "position": "B",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "ENH06",
+          "source": "I'm down.",
+          "previous": "Who needs a revive? I've got one charge left.",
+          "output": "我倒下了。",
+          "elapsed_ms": 359.53,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "18",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JAH01",
+          "source": "選択を解除しても写真は削除されません。",
+          "previous": "",
+          "output": "即使取消选择，照片也不会被删除。",
+          "elapsed_ms": 553.22,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "07",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JAH02",
+          "source": "出発の10分前を過ぎると、予約は変更できません。",
+          "previous": "",
+          "output": "超过出发前10分钟后，无法更改预订。",
+          "elapsed_ms": 627.55,
+          "stop": "stop",
+          "tokens": 12,
+          "blind": "26",
+          "position": "A",
+          "reviews": [
+            "110",
+            "111"
+          ]
+        },
+        {
+          "id": "JAH03",
+          "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+          "previous": "",
+          "output": "同期失败（E-0042）。草稿仍保存在设备上。",
+          "elapsed_ms": 720.71,
+          "stop": "stop",
+          "tokens": 14,
+          "blind": "20",
+          "position": "A",
+          "reviews": [
+            "011",
+            "021"
+          ]
+        },
+        {
+          "id": "JAH04",
+          "source": "回復薬は一度に2個まで使えます。",
+          "previous": "",
+          "output": "回复药每次最多可使用2个。",
+          "elapsed_ms": 510.17,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "40",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JAH05",
+          "source": "落ちたよ。",
+          "previous": "急にロビーから消えたけど、どうしたの？",
+          "output": "掉了哦。",
+          "elapsed_ms": 351.48,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "45",
+          "position": "A",
+          "reviews": [
+            "121",
+            "121"
+          ]
+        },
+        {
+          "id": "JAH06",
+          "source": "落ちたよ。",
+          "previous": "今のボス、レア装備出た？",
+          "output": "掉了哦。",
+          "elapsed_ms": 353.1,
+          "stop": "stop",
+          "tokens": 4,
+          "blind": "13",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JP01",
+          "source": "夜が明けたら、港で会おう。",
+          "previous": "",
+          "output": "天亮后，在港口见面吧。",
+          "elapsed_ms": 549.64,
+          "stop": "stop",
+          "tokens": 10,
+          "blind": "50",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JP02",
+          "source": "えっ、もう行くの？",
+          "previous": "",
+          "output": "诶，已经要走了吗？",
+          "elapsed_ms": 481.79,
+          "stop": "stop",
+          "tokens": 9,
+          "blind": "05",
+          "position": "A",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        },
+        {
+          "id": "JP03",
+          "source": "字幕の大きさを変える",
+          "previous": "",
+          "output": "更改字幕大小",
+          "elapsed_ms": 320.82,
+          "stop": "stop",
+          "tokens": 5,
+          "blind": "25",
+          "position": "B",
+          "reviews": [
+            "122",
+            "122"
+          ]
+        }
+      ],
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.6,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "seed": 20261215,
+        "max_tokens": 128,
+        "stream": false,
+        "cache_prompt": false
+      },
+      "compact": false
+    },
+    {
+      "model": "Hy-MT3-1.8B-Q4_K_M.gguf",
+      "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+      "threads": 4,
+      "ready_ms": 708.63,
+      "median_ms": 416.41,
+      "p95_ms": 659.91,
+      "peak_working_mib": 1390.9,
+      "private_commit_mib": 162.0,
+      "rows": [
+        {
+          "id": "JA01",
+          "source": "次回から表示しない",
+          "previous": "",
+          "output": "下次起不再显示",
+          "elapsed_ms": 321.33,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN01",
+          "source": "Don't show this again",
+          "previous": "",
+          "output": "不要再显示这个了",
+          "elapsed_ms": 317.3,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN05",
+          "source": "The update may take up to 5 minutes.",
+          "previous": "",
+          "output": "更新可能需要长达5分钟。",
+          "elapsed_ms": 388.31,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "121",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA02",
+          "source": "変更を保存せずに閉じますか？",
+          "previous": "",
+          "output": "是否不保存更改而关闭？",
+          "elapsed_ms": 452.95,
+          "stop": "stop",
+          "tokens": 8,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "Every time I opened a file, the app would freeze and close.",
+          "output": "直到更新之后，崩溃现象才停止。",
+          "elapsed_ms": 610.52,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "supplement": "03"
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我没事。",
+          "elapsed_ms": 282.29,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA07",
+          "source": "詳細は https://example.com/help を参照してください。",
+          "previous": "",
+          "output": "详情请参见 https://example.com/help。",
+          "elapsed_ms": 559.1,
+          "stop": "stop",
+          "tokens": 11,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN11",
+          "source": "I'm good.",
+          "previous": "Would you like another coffee?",
+          "output": "我没事。",
+          "elapsed_ms": 343.84,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN06",
+          "source": "Could not open config.yaml (error 0x80070005).",
+          "previous": "",
+          "output": "无法打开 config.yaml（错误 0x80070005）。",
+          "elapsed_ms": 817.88,
+          "stop": "stop",
+          "tokens": 14,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "I got everyone out safely!",
+          "output": "干得不错。",
+          "elapsed_ms": 436.9,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 275.81,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "",
+          "output": "够了。",
+          "elapsed_ms": 286.83,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN10",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 354.5,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "",
+          "output": "其实也不是在等啊。",
+          "elapsed_ms": 499.06,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "121",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "I just deleted our only backup.",
+          "output": "干得漂亮。",
+          "elapsed_ms": 418.28,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA06",
+          "source": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+          "previous": "",
+          "output": "无法加载配置文件 config.yaml（错误 0x80070005）。",
+          "elapsed_ms": 782.06,
+          "stop": "stop",
+          "tokens": 15,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN02",
+          "source": "Your session has expired. Please sign in again.",
+          "previous": "",
+          "output": "您的会话已过期。请重新登录。",
+          "elapsed_ms": 479.96,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "What a week. I’m exhausted.",
+          "output": "完全同意。",
+          "elapsed_ms": 344.33,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA04",
+          "source": "再起動するまで変更は反映されません。",
+          "previous": "",
+          "output": "更改不会生效，直到重新启动为止。",
+          "elapsed_ms": 506.3,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "けがはありませんか？",
+          "output": "我没事。",
+          "elapsed_ms": 325.24,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN08",
+          "source": "You can say that again.",
+          "previous": "",
+          "output": "这话没错。",
+          "elapsed_ms": 269.28,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA08",
+          "source": "別に、待ってたわけじゃないけど。",
+          "previous": "ごめん、雨の中ずっと待っててくれたの？",
+          "output": "也不是特意等着的啦。",
+          "elapsed_ms": 495.46,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "supplement": "13"
+        },
+        {
+          "id": "EN03",
+          "source": "It was only after the update that the crashes stopped.",
+          "previous": "",
+          "output": "直到更新之后，崩溃才停止。",
+          "elapsed_ms": 484.17,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "supplement": "08"
+        },
+        {
+          "id": "JA12",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没问题。",
+          "elapsed_ms": 243.55,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN04",
+          "source": "Not all changes could be saved.",
+          "previous": "",
+          "output": "并非所有更改都能保存。",
+          "elapsed_ms": 375.71,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA09",
+          "source": "もういいよ。",
+          "previous": "あのときのこと、本当にごめんね。何度謝っても足りないよ。",
+          "output": "好了，不用再说了。",
+          "elapsed_ms": 494.82,
+          "stop": "stop",
+          "tokens": 7,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "supplement": "06"
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "お荷物、お持ちしましょうか？",
+          "output": "没问题。",
+          "elapsed_ms": 314.15,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "020",
+            "020"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN09",
+          "source": "Nice going.",
+          "previous": "",
+          "output": "干得不错。",
+          "elapsed_ms": 290.53,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA03",
+          "source": "効果がないとは言い切れない。",
+          "previous": "",
+          "output": "不能说完全没有效果。",
+          "elapsed_ms": 313.45,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA10",
+          "source": "もういいよ。",
+          "previous": "しつこいって言われても、納得するまで何度でも聞くからね。",
+          "output": "够了啦。",
+          "elapsed_ms": 414.54,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "",
+          "output": "我没事。",
+          "elapsed_ms": 270.95,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN12",
+          "source": "I'm good.",
+          "previous": "That was quite a fall. Are you hurt?",
+          "output": "我没事。",
+          "elapsed_ms": 329.68,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JA11",
+          "source": "大丈夫です。",
+          "previous": "",
+          "output": "没问题。",
+          "elapsed_ms": 242.09,
+          "stop": "stop",
+          "tokens": 3,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "EN07",
+          "source": "Press Ctrl+S to save the file.",
+          "previous": "",
+          "output": "按下 Ctrl+S 以保存文件。",
+          "elapsed_ms": 451.83,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "supplement": "05"
+        },
+        {
+          "id": "JA05",
+          "source": "無料期間が終了する前に解約すれば、料金はかかりません。",
+          "previous": "",
+          "output": "如果在免费期结束前取消，则无需付费。",
+          "elapsed_ms": 598.79,
+          "stop": "stop",
+          "tokens": 12,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH01",
+          "source": "Cancel upload? Files already uploaded won't be removed.",
+          "previous": "",
+          "output": "取消上传？已上传的文件将无法删除。",
+          "elapsed_ms": 508.83,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "020",
+            "021"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH02",
+          "source": "If no one joins within 90 seconds, the lobby will close.",
+          "previous": "",
+          "output": "如果90秒内无人加入，大厅将会关闭。",
+          "elapsed_ms": 552.56,
+          "stop": "stop",
+          "tokens": 11,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH03",
+          "source": "Pairing failed (BT-007). Try again.",
+          "previous": "",
+          "output": "配对失败（BT-007）。请重试。",
+          "elapsed_ms": 601.93,
+          "stop": "stop",
+          "tokens": 11,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH04",
+          "source": "Hold Shift to walk instead of running.",
+          "previous": "",
+          "output": "按住Shift键以行走而非奔跑。",
+          "elapsed_ms": 444.52,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "111",
+            "111"
+          ],
+          "supplement": "07"
+        },
+        {
+          "id": "ENH05",
+          "source": "I'm down.",
+          "previous": "Anyone up for one more round?",
+          "output": "我同意。",
+          "elapsed_ms": 329.71,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "ENH06",
+          "source": "I'm down.",
+          "previous": "Who needs a revive? I've got one charge left.",
+          "output": "我倒下了。",
+          "elapsed_ms": 377.12,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH01",
+          "source": "選択を解除しても写真は削除されません。",
+          "previous": "",
+          "output": "即使取消选择，照片也不会被删除。",
+          "elapsed_ms": 526.75,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH02",
+          "source": "出発の10分前を過ぎると、予約は変更できません。",
+          "previous": "",
+          "output": "超过出发前10分钟后，无法更改预订。",
+          "elapsed_ms": 586.55,
+          "stop": "stop",
+          "tokens": 12,
+          "reviews": [
+            "110",
+            "111"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH03",
+          "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+          "previous": "",
+          "output": "同期失败（E-0042）。草稿仍保存在设备上。",
+          "elapsed_ms": 659.91,
+          "stop": "stop",
+          "tokens": 14,
+          "reviews": [
+            "011",
+            "021"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH04",
+          "source": "回復薬は一度に2個まで使えます。",
+          "previous": "",
+          "output": "回复药每次最多可使用2个。",
+          "elapsed_ms": 486.16,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH05",
+          "source": "落ちたよ。",
+          "previous": "急にロビーから消えたけど、どうしたの？",
+          "output": "掉了哦。",
+          "elapsed_ms": 345.83,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "121",
+            "121"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JAH06",
+          "source": "落ちたよ。",
+          "previous": "今のボス、レア装備出た？",
+          "output": "掉了哦。",
+          "elapsed_ms": 341.29,
+          "stop": "stop",
+          "tokens": 4,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP01",
+          "source": "夜が明けたら、港で会おう。",
+          "previous": "",
+          "output": "天亮后，在港口见面吧。",
+          "elapsed_ms": 533.52,
+          "stop": "stop",
+          "tokens": 10,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP02",
+          "source": "えっ、もう行くの？",
+          "previous": "",
+          "output": "诶，已经要走了吗？",
+          "elapsed_ms": 454.25,
+          "stop": "stop",
+          "tokens": 9,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        },
+        {
+          "id": "JP03",
+          "source": "字幕の大きさを変える",
+          "previous": "",
+          "output": "更改字幕大小",
+          "elapsed_ms": 307.8,
+          "stop": "stop",
+          "tokens": 5,
+          "reviews": [
+            "122",
+            "122"
+          ],
+          "same_as_base": true
+        }
+      ],
+      "compact": true,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.6,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "seed": 20261215,
+        "max_tokens": 128,
+        "stream": false,
+        "cache_prompt": false
+      }
+    }
+  ],
+  "supplement_seed": 20261217
+}

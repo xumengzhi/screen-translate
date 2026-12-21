@@ -1,0 +1,954 @@
+{
+  "worker_batch_ms": 2789.59,
+  "load_ms": 487.77,
+  "frames": [
+    {
+      "file": "01-bottom.png",
+      "expected": "夜が明けたら、港で会おう。",
+      "text": "夜が明けたら、港で会おう。",
+      "located": true,
+      "route": "ja",
+      "display": "明天晚上,我们在港口见面。"
+    },
+    {
+      "file": "02-overhead.png",
+      "expected": "夜が明けたら、港で会おう。",
+      "text": "夜が明けたら、港で会おう。",
+      "located": true,
+      "route": "ja",
+      "display": "明天晚上,我们在港口见面。"
+    },
+    {
+      "file": "03-reply.png",
+      "expected": "えっ、もう行くの？",
+      "text": "えっ、もう行くの?",
+      "located": true,
+      "route": "ja",
+      "display": "是的,你去了吗?"
+    },
+    {
+      "file": "04-menu.png",
+      "expected": "字幕の大きさを変える",
+      "text": "字幕の大きさを変える",
+      "located": true,
+      "route": "ja",
+      "display": "改变字幕大小"
+    },
+    {
+      "file": "05-kanji.png",
+      "expected": "所持金",
+      "text": "所持金",
+      "located": true,
+      "route": null,
+      "display": null
+    },
+    {
+      "file": "06-action.png",
+      "expected": "装備変更",
+      "text": "装備変更",
+      "located": true,
+      "route": null,
+      "display": null
+    }
+  ],
+  "peak_mib": 865.3,
+  "compute": "int8_float32",
+  "rows": [
+    {
+      "id": "JA01",
+      "expected": "次回から表示しない",
+      "text": "次回から表示しない",
+      "route": "ja",
+      "display": "不会下次显示。",
+      "raw": "不会下次显示。",
+      "blind": "15",
+      "position": "B",
+      "reviews": [
+        "010",
+        "000"
+      ],
+      "control": "下次起不再显示",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA02",
+      "expected": "変更を保存せずに閉じますか？",
+      "text": "変更を保存せずに閉じますか?",
+      "route": "ja",
+      "display": "您是否会保留不保存的更改?",
+      "raw": "您是否会保留不保存的更改?",
+      "blind": "02",
+      "position": "B",
+      "reviews": [
+        "010",
+        "010"
+      ],
+      "control": "是否不保存更改而关闭？",
+      "control_reviews": [
+        "121",
+        "112"
+      ],
+      "fp32": "您是否会保留不保存的更改?"
+    },
+    {
+      "id": "JA03",
+      "expected": "効果がないとは言い切れない。",
+      "text": "効果がないとは言い切れない。",
+      "route": "ja",
+      "display": "不能说它没有效果。",
+      "raw": "不能说它没有效果。",
+      "blind": "24",
+      "position": "B",
+      "reviews": [
+        "121",
+        "121"
+      ],
+      "control": "不能说完全没有效果。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA04",
+      "expected": "再起動するまで変更は反映されません。",
+      "text": "再起動するまで変更は反映されません。",
+      "route": "ja",
+      "display": "直到重新启动为止,不会出现任何变化。",
+      "raw": "直到重新启动为止,不会出现任何变化。",
+      "blind": "04",
+      "position": "A",
+      "reviews": [
+        "011",
+        "021"
+      ],
+      "control": "更改不会生效，直到重新启动为止。",
+      "control_reviews": [
+        "111",
+        "111"
+      ]
+    },
+    {
+      "id": "JA05",
+      "expected": "無料期間が終了する前に解約すれば、料金はかかりません。",
+      "text": "無料期間が終了する前に解約すれば、料金はかかりません。",
+      "route": "ja",
+      "display": "如果在免费期限结束之前取消订单,则不会收取任何费用。",
+      "raw": "如果在免费期限结束之前取消订单,则不会收取任何费用。",
+      "blind": "09",
+      "position": "A",
+      "reviews": [
+        "021",
+        "021"
+      ],
+      "control": "如果在免费期结束前取消，则无需付费。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA06",
+      "expected": "設定ファイル config.yaml を読み込めません（エラー 0x80070005）。",
+      "text": "設定ファイル config.yaml を読み込めません(エラー 0x80070005)。",
+      "route": "ja",
+      "display": "无法下载 config.yaml 设置文件(错误 0x80070005)。",
+      "raw": "无法下载 config.yaml 设置文件(错误 0x80070005)。",
+      "blind": "17",
+      "position": "B",
+      "reviews": [
+        "021",
+        "021"
+      ],
+      "control": "无法加载配置文件 config.yaml（错误 0x80070005）。",
+      "control_reviews": [
+        "122",
+        "122"
+      ],
+      "fp32": "无法下载 config.yaml 设置文件(错误 0x80070005)。"
+    },
+    {
+      "id": "JA07",
+      "expected": "詳細は https://example.com/help を参照してください。",
+      "text": "詳細は https://example.com/help を参照してください。",
+      "route": "ja",
+      "display": "有关详细信息,请参阅 https://example.com/help。",
+      "raw": "有关详细信息,请参阅 https://example.com/help。",
+      "blind": "22",
+      "position": "A",
+      "reviews": [
+        "121",
+        "121"
+      ],
+      "control": "详情请参见 https://example.com/help。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA08",
+      "expected": "別に、待ってたわけじゃないけど。",
+      "text": "別に、待ってたわけじゃないけど。",
+      "route": "ja",
+      "display": "但是,我没有等待。",
+      "raw": "但是,我没有等待。",
+      "blind": "11",
+      "position": "A",
+      "reviews": [
+        "110",
+        "010"
+      ],
+      "control": "其实也不是在等啊。",
+      "control_reviews": [
+        "121",
+        "122"
+      ],
+      "fp32": "但是,我没有等待。"
+    },
+    {
+      "id": "JA09",
+      "expected": "もういいよ。",
+      "text": "もういいよ。",
+      "route": "ja",
+      "display": "现在好吧。",
+      "raw": "现在好吧。",
+      "blind": "16",
+      "position": "A",
+      "reviews": [
+        "010",
+        "000"
+      ],
+      "control": "够了。",
+      "control_reviews": [
+        "122",
+        "122"
+      ],
+      "fp32": "现在好吧。"
+    },
+    {
+      "id": "JA10",
+      "expected": "もういいよ。",
+      "text": "もういいよ。",
+      "route": "ja",
+      "display": "现在好吧。",
+      "raw": "现在好吧。",
+      "blind": "14",
+      "position": "A",
+      "reviews": [
+        "010",
+        "000"
+      ],
+      "control": "够了。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA11",
+      "expected": "大丈夫です。",
+      "text": "大丈夫です。",
+      "route": "ja",
+      "display": "没事了。",
+      "raw": "没事了。",
+      "blind": "13",
+      "position": "A",
+      "reviews": [
+        "122",
+        "122"
+      ],
+      "control": "没问题。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "JA12",
+      "expected": "大丈夫です。",
+      "text": "大丈夫です。",
+      "route": "ja",
+      "display": "没事了。",
+      "raw": "没事了。",
+      "blind": "05",
+      "position": "B",
+      "reviews": [
+        "122",
+        "122"
+      ],
+      "control": "没问题。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN01",
+      "expected": "Don't show this again",
+      "text": "Don't show this again",
+      "route": "en",
+      "display": "不要再展示这一点",
+      "raw": "不要再展示这一点",
+      "blind": "03",
+      "position": "A",
+      "reviews": [
+        "110",
+        "110"
+      ],
+      "control": "不要再显示这个了",
+      "control_reviews": [
+        "121",
+        "121"
+      ]
+    },
+    {
+      "id": "EN02",
+      "expected": "Your session has expired. Please sign in again.",
+      "text": "Your session has expired. Please sign in again.",
+      "route": "en",
+      "display": "您的会议已结束,请重新登录。",
+      "raw": "您的会议已结束,请重新登录。",
+      "blind": "01",
+      "position": "A",
+      "reviews": [
+        "021",
+        "020"
+      ],
+      "control": "您的会话已过期。请重新登录。",
+      "control_reviews": [
+        "122",
+        "122"
+      ],
+      "fp32": "您的会议已结束,请重新登录。"
+    },
+    {
+      "id": "EN03",
+      "expected": "It was only after the update that the crashes stopped.",
+      "text": "It was only after the update that the crashes stopped.",
+      "route": "en",
+      "display": "直到更新之后,事故就停止了。",
+      "raw": "直到更新之后,事故就停止了。",
+      "blind": "23",
+      "position": "B",
+      "reviews": [
+        "010",
+        "010"
+      ],
+      "control": "直到更新之后，崩溃现象才停止。",
+      "control_reviews": [
+        "121",
+        "121"
+      ],
+      "fp32": "直到更新之后,事故就停止了。"
+    },
+    {
+      "id": "EN04",
+      "expected": "Not all changes could be saved.",
+      "text": "Not all changes could be saved.",
+      "route": "en",
+      "display": "不是所有的变化都能得到拯救。",
+      "raw": "不是所有的变化都能得到拯救。",
+      "blind": "19",
+      "position": "A",
+      "reviews": [
+        "020",
+        "010"
+      ],
+      "control": "并非所有更改都能保存。",
+      "control_reviews": [
+        "122",
+        "122"
+      ],
+      "fp32": "不是所有的变化都能得到拯救。"
+    },
+    {
+      "id": "EN05",
+      "expected": "The update may take up to 5 minutes.",
+      "text": "The update may take up to 5 minutes.",
+      "route": "en",
+      "display": "更新可能需要多达5分钟。",
+      "raw": "更新可能需要多达5分钟。",
+      "blind": "20",
+      "position": "A",
+      "reviews": [
+        "111",
+        "111"
+      ],
+      "control": "更新可能需要长达5分钟。",
+      "control_reviews": [
+        "121",
+        "122"
+      ]
+    },
+    {
+      "id": "EN06",
+      "expected": "Could not open config.yaml (error 0x80070005).",
+      "text": "Could not open config.yaml (error 0x80070005).",
+      "route": "en",
+      "display": "无法打开 config.yaml (错误 0x80070005)。",
+      "raw": "无法打开 config.yaml (错误 0x80070005)。",
+      "blind": "21",
+      "position": "B",
+      "reviews": [
+        "121",
+        "121"
+      ],
+      "control": "无法打开 config.yaml（错误 0x80070005）。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN07",
+      "expected": "Press Ctrl+S to save the file.",
+      "text": "Press Ctrl+S to save the file.",
+      "route": "en",
+      "display": "按 Ctrl+S 保存文件。",
+      "raw": "按 Ctrl + S 保存文件。",
+      "blind": "18",
+      "position": "A",
+      "reviews": [
+        "122",
+        "122"
+      ],
+      "control": "按 Ctrl+S 保存文件。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN08",
+      "expected": "You can say that again.",
+      "text": "You can say that again.",
+      "route": "en",
+      "display": "你可以再说一次。",
+      "raw": "你可以再说一次。",
+      "blind": "07",
+      "position": "A",
+      "reviews": [
+        "020",
+        "020"
+      ],
+      "control": "这话没错。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN09",
+      "expected": "Nice going.",
+      "text": "Nice going.",
+      "route": "en",
+      "display": "好走。",
+      "raw": "好走。",
+      "blind": "10",
+      "position": "A",
+      "reviews": [
+        "020",
+        "020"
+      ],
+      "control": "干得不错。",
+      "control_reviews": [
+        "122",
+        "122"
+      ],
+      "fp32": "好走。"
+    },
+    {
+      "id": "EN10",
+      "expected": "Nice going.",
+      "text": "Nice going.",
+      "route": "en",
+      "display": "好走。",
+      "raw": "好走。",
+      "blind": "08",
+      "position": "B",
+      "reviews": [
+        "020",
+        "020"
+      ],
+      "control": "干得不错。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN11",
+      "expected": "I'm good.",
+      "text": "I'm good.",
+      "route": "en",
+      "display": "我好。",
+      "raw": "我好。",
+      "blind": "12",
+      "position": "B",
+      "reviews": [
+        "110",
+        "110"
+      ],
+      "control": "我没事。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "EN12",
+      "expected": "I'm good.",
+      "text": "I'm good.",
+      "route": "en",
+      "display": "我好。",
+      "raw": "我好。",
+      "blind": "06",
+      "position": "B",
+      "reviews": [
+        "110",
+        "110"
+      ],
+      "control": "我没事。",
+      "control_reviews": [
+        "122",
+        "122"
+      ]
+    },
+    {
+      "id": "MX01",
+      "expected": "Keep the previous copy.",
+      "text": "Keep the previous copy.",
+      "route": "en",
+      "display": "保持前一张副本。"
+    },
+    {
+      "id": "MX02",
+      "expected": "チケットをえらぶ",
+      "text": "チケットをえらぶ",
+      "route": "ja",
+      "display": "拿出门票。"
+    },
+    {
+      "id": "MX03",
+      "expected": "無料",
+      "text": "無料",
+      "route": null,
+      "display": null
+    },
+    {
+      "id": "MX04",
+      "expected": "Sync: 一時停止中",
+      "text": "Sync:一時停止中",
+      "route": null,
+      "display": null
+    },
+    {
+      "id": "MX05",
+      "expected": "已连接 Wi-Fi，剩余 3 项待同步。",
+      "text": "Wi-Fi,剰余 3 項待同歩。",
+      "route": null,
+      "display": null
+    },
+    {
+      "id": "MX06",
+      "expected": "12:40 | 75% | 08/16",
+      "text": "",
+      "route": null,
+      "display": null
+    },
+    {
+      "id": "MX07",
+      "expected": "保存",
+      "text": "保存",
+      "route": null,
+      "display": null
+    },
+    {
+      "id": "MX08",
+      "expected": "エラー E-071：詳細は https://example.net/guide?ref=07 を参照。",
+      "text": "エラー E-071:詳細は https://example.net/guide?ref=07 を参照。",
+      "route": "ja",
+      "display": "错误 E-071: 有关详细信息,请参阅 https://example.net/guide?ref=07。"
+    }
+  ],
+  "requests": [
+    {
+      "round": 1,
+      "id": "EN11",
+      "ms": 75.576
+    },
+    {
+      "round": 1,
+      "id": "JA07",
+      "ms": 305.47
+    },
+    {
+      "round": 1,
+      "id": "JA03",
+      "ms": 141.818
+    },
+    {
+      "round": 1,
+      "id": "EN10",
+      "ms": 111.843
+    },
+    {
+      "round": 1,
+      "id": "JA10",
+      "ms": 123.292
+    },
+    {
+      "round": 1,
+      "id": "JA06",
+      "ms": 368.48
+    },
+    {
+      "round": 1,
+      "id": "EN06",
+      "ms": 322.883
+    },
+    {
+      "round": 1,
+      "id": "JA01",
+      "ms": 123.101
+    },
+    {
+      "round": 1,
+      "id": "EN12",
+      "ms": 77.144
+    },
+    {
+      "round": 1,
+      "id": "EN01",
+      "ms": 119.142
+    },
+    {
+      "round": 1,
+      "id": "EN03",
+      "ms": 185.947
+    },
+    {
+      "round": 1,
+      "id": "EN07",
+      "ms": 183.726
+    },
+    {
+      "round": 1,
+      "id": "EN09",
+      "ms": 104.22
+    },
+    {
+      "round": 1,
+      "id": "JA02",
+      "ms": 212.206
+    },
+    {
+      "round": 1,
+      "id": "EN02",
+      "ms": 218.97
+    },
+    {
+      "round": 1,
+      "id": "JA08",
+      "ms": 153.304
+    },
+    {
+      "round": 1,
+      "id": "JA05",
+      "ms": 329.187
+    },
+    {
+      "round": 1,
+      "id": "JA11",
+      "ms": 107.346
+    },
+    {
+      "round": 1,
+      "id": "EN08",
+      "ms": 120.246
+    },
+    {
+      "round": 1,
+      "id": "EN05",
+      "ms": 169.447
+    },
+    {
+      "round": 1,
+      "id": "JA09",
+      "ms": 122.089
+    },
+    {
+      "round": 1,
+      "id": "EN04",
+      "ms": 165.59
+    },
+    {
+      "round": 1,
+      "id": "JA04",
+      "ms": 247.252
+    },
+    {
+      "round": 1,
+      "id": "JA12",
+      "ms": 101.759
+    },
+    {
+      "round": 2,
+      "id": "JA09",
+      "ms": 124.663
+    },
+    {
+      "round": 2,
+      "id": "JA06",
+      "ms": 376.457
+    },
+    {
+      "round": 2,
+      "id": "JA02",
+      "ms": 241.381
+    },
+    {
+      "round": 2,
+      "id": "JA12",
+      "ms": 112.93
+    },
+    {
+      "round": 2,
+      "id": "EN09",
+      "ms": 113.177
+    },
+    {
+      "round": 2,
+      "id": "EN11",
+      "ms": 82.769
+    },
+    {
+      "round": 2,
+      "id": "EN12",
+      "ms": 107.296
+    },
+    {
+      "round": 2,
+      "id": "EN05",
+      "ms": 202.686
+    },
+    {
+      "round": 2,
+      "id": "JA11",
+      "ms": 126.437
+    },
+    {
+      "round": 2,
+      "id": "EN06",
+      "ms": 357.828
+    },
+    {
+      "round": 2,
+      "id": "JA01",
+      "ms": 127.528
+    },
+    {
+      "round": 2,
+      "id": "EN04",
+      "ms": 181.742
+    },
+    {
+      "round": 2,
+      "id": "EN10",
+      "ms": 118.042
+    },
+    {
+      "round": 2,
+      "id": "JA04",
+      "ms": 261.222
+    },
+    {
+      "round": 2,
+      "id": "EN07",
+      "ms": 202.889
+    },
+    {
+      "round": 2,
+      "id": "JA07",
+      "ms": 325.143
+    },
+    {
+      "round": 2,
+      "id": "JA05",
+      "ms": 375.735
+    },
+    {
+      "round": 2,
+      "id": "JA03",
+      "ms": 154.015
+    },
+    {
+      "round": 2,
+      "id": "EN01",
+      "ms": 135.693
+    },
+    {
+      "round": 2,
+      "id": "EN03",
+      "ms": 223.843
+    },
+    {
+      "round": 2,
+      "id": "EN02",
+      "ms": 235.517
+    },
+    {
+      "round": 2,
+      "id": "JA10",
+      "ms": 144.241
+    },
+    {
+      "round": 2,
+      "id": "EN08",
+      "ms": 137.901
+    },
+    {
+      "round": 2,
+      "id": "JA08",
+      "ms": 171.445
+    },
+    {
+      "round": 3,
+      "id": "JA05",
+      "ms": 357.827
+    },
+    {
+      "round": 3,
+      "id": "EN01",
+      "ms": 136.077
+    },
+    {
+      "round": 3,
+      "id": "EN10",
+      "ms": 117.908
+    },
+    {
+      "round": 3,
+      "id": "EN12",
+      "ms": 85.87
+    },
+    {
+      "round": 3,
+      "id": "EN06",
+      "ms": 362.457
+    },
+    {
+      "round": 3,
+      "id": "JA09",
+      "ms": 136.715
+    },
+    {
+      "round": 3,
+      "id": "JA11",
+      "ms": 121.599
+    },
+    {
+      "round": 3,
+      "id": "EN09",
+      "ms": 111.7
+    },
+    {
+      "round": 3,
+      "id": "JA10",
+      "ms": 130.772
+    },
+    {
+      "round": 3,
+      "id": "EN03",
+      "ms": 203.158
+    },
+    {
+      "round": 3,
+      "id": "JA06",
+      "ms": 401.811
+    },
+    {
+      "round": 3,
+      "id": "EN04",
+      "ms": 196.041
+    },
+    {
+      "round": 3,
+      "id": "EN07",
+      "ms": 222.27
+    },
+    {
+      "round": 3,
+      "id": "EN08",
+      "ms": 139.819
+    },
+    {
+      "round": 3,
+      "id": "JA08",
+      "ms": 187.759
+    },
+    {
+      "round": 3,
+      "id": "JA12",
+      "ms": 120.708
+    },
+    {
+      "round": 3,
+      "id": "JA03",
+      "ms": 162.54
+    },
+    {
+      "round": 3,
+      "id": "JA07",
+      "ms": 327.371
+    },
+    {
+      "round": 3,
+      "id": "JA04",
+      "ms": 278.388
+    },
+    {
+      "round": 3,
+      "id": "JA02",
+      "ms": 293.928
+    },
+    {
+      "round": 3,
+      "id": "JA01",
+      "ms": 171.058
+    },
+    {
+      "round": 3,
+      "id": "EN11",
+      "ms": 111.151
+    },
+    {
+      "round": 3,
+      "id": "EN05",
+      "ms": 244.401
+    },
+    {
+      "round": 3,
+      "id": "EN02",
+      "ms": 286.969
+    }
+  ],
+  "metadata": {
+    "date": "2026-12-16",
+    "model": "facebook/m2m100_418M",
+    "runtime": "CTranslate2 4.9.1",
+    "cpu_threads": 2,
+    "beam": 3,
+    "int8_sha256": "590e9c7e229e84de8affe7b15487660a286d3d76e44a4ca10e33099b198d9a76",
+    "raw_input": "expected",
+    "display_input": "text",
+    "display_null": "no overlay",
+    "control": "Hy-MT3 official, no previous",
+    "review_fields": "faithfulness (0/1), fluency (0-2), style (0-2)",
+    "blind_seed": 20261216
+  }
+}

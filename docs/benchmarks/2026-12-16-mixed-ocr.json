@@ -1,0 +1,1250 @@
+{
+  "baseline": {
+    "summary": {
+      "total": 18,
+      "located": 18,
+      "tight": 14,
+      "exact": 13,
+      "normalized": 15,
+      "extra": 0
+    },
+    "results": [
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "旅の記録",
+          "x": 142,
+          "y": 90,
+          "width": 107,
+          "height": 28
+        },
+        "text": "旅の記録",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 142,
+            "Y": 87
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 107,
+            "Height": 41
+          },
+          "X": 142,
+          "Y": 87,
+          "Width": 107,
+          "Height": 41,
+          "Left": 142,
+          "Top": 87,
+          "Right": 249,
+          "Bottom": 128,
+          "IsEmpty": false
+        },
+        "iou": 0.6829268292682927
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "地図を開く",
+          "x": 148,
+          "y": 161,
+          "width": 96,
+          "height": 22
+        },
+        "text": "地図を開く",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 149,
+            "Y": 150
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 95,
+            "Height": 46
+          },
+          "X": 149,
+          "Y": 150,
+          "Width": 95,
+          "Height": 46,
+          "Left": 149,
+          "Top": 150,
+          "Right": 244,
+          "Bottom": 196,
+          "IsEmpty": false
+        },
+        "iou": 0.47586520947176686
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "持ち物を見る",
+          "x": 138,
+          "y": 219,
+          "width": 116,
+          "height": 22
+        },
+        "text": "持ち物を見る",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 137,
+            "Y": 208
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 119,
+            "Height": 46
+          },
+          "X": 137,
+          "Y": 208,
+          "Width": 119,
+          "Height": 46,
+          "Left": 137,
+          "Top": 208,
+          "Right": 256,
+          "Bottom": 254,
+          "IsEmpty": false
+        },
+        "iou": 0.46620387285348924
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "装備を変える",
+          "x": 138,
+          "y": 277,
+          "width": 117,
+          "height": 22
+        },
+        "text": "装備を変える",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 137,
+            "Y": 266
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 119,
+            "Height": 46
+          },
+          "X": 137,
+          "Y": 266,
+          "Width": 119,
+          "Height": 46,
+          "Left": 137,
+          "Top": 266,
+          "Right": 256,
+          "Bottom": 312,
+          "IsEmpty": false
+        },
+        "iou": 0.47022287175739863
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "small",
+          "text": "戻る",
+          "x": 100,
+          "y": 356,
+          "width": 28,
+          "height": 16
+        },
+        "text": "戻る",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 101,
+            "Y": 357
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 26,
+            "Height": 13
+          },
+          "X": 101,
+          "Y": 357,
+          "Width": 26,
+          "Height": 13,
+          "Left": 101,
+          "Top": 357,
+          "Right": 127,
+          "Bottom": 370,
+          "IsEmpty": false
+        },
+        "iou": 0.7544642857142857
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "small",
+          "text": "決定",
+          "x": 256,
+          "y": 356,
+          "width": 32,
+          "height": 16
+        },
+        "text": "決定",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 260,
+            "Y": 357
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 27,
+            "Height": 14
+          },
+          "X": 260,
+          "Y": 357,
+          "Width": 27,
+          "Height": 14,
+          "Left": 260,
+          "Top": 357,
+          "Right": 287,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.73828125
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "hud",
+          "text": "現在地：東の森",
+          "x": 1048,
+          "y": 55,
+          "width": 123,
+          "height": 18
+        },
+        "text": "現在地:ROR",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1048,
+            "Y": 51
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 124,
+            "Height": 30
+          },
+          "X": 1048,
+          "Y": 51,
+          "Width": 124,
+          "Height": 30,
+          "Left": 1048,
+          "Top": 51,
+          "Right": 1172,
+          "Bottom": 81,
+          "IsEmpty": false
+        },
+        "iou": 0.5951612903225807
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "subtitle",
+          "text": "夜が明けたら、港で会おう。",
+          "x": 468,
+          "y": 588,
+          "width": 343,
+          "height": 32
+        },
+        "text": "夜が明けたら、港で会おう。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 465,
+            "Y": 583
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 341,
+            "Height": 48
+          },
+          "X": 465,
+          "Y": 583,
+          "Width": 341,
+          "Height": 48,
+          "Left": 465,
+          "Top": 583,
+          "Right": 806,
+          "Bottom": 631,
+          "IsEmpty": false
+        },
+        "iou": 0.6544046466602129
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "subtitle",
+          "text": "ここで少し休もう。",
+          "x": 558,
+          "y": 648,
+          "width": 165,
+          "height": 24
+        },
+        "text": "<で少し体もう。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 557,
+            "Y": 638
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 161,
+            "Height": 46
+          },
+          "X": 557,
+          "Y": 638,
+          "Width": 161,
+          "Height": 46,
+          "Left": 557,
+          "Top": 638,
+          "Right": 718,
+          "Bottom": 684,
+          "IsEmpty": false
+        },
+        "iou": 0.5102311985118256
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "表示設定",
+          "x": 1028,
+          "y": 90,
+          "width": 112,
+          "height": 28
+        },
+        "text": "表示設定",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1030,
+            "Y": 91
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 108,
+            "Height": 25
+          },
+          "X": 1030,
+          "Y": 91,
+          "Width": 108,
+          "Height": 25,
+          "Left": 1030,
+          "Top": 91,
+          "Right": 1138,
+          "Bottom": 116,
+          "IsEmpty": false
+        },
+        "iou": 0.860969387755102
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "字幕の大きさ",
+          "x": 1026,
+          "y": 161,
+          "width": 115,
+          "height": 22
+        },
+        "text": "字幕の大きさ",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1027,
+            "Y": 158
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 117,
+            "Height": 33
+          },
+          "X": 1027,
+          "Y": 158,
+          "Width": 117,
+          "Height": 33,
+          "Left": 1027,
+          "Top": 158,
+          "Right": 1144,
+          "Bottom": 191,
+          "IsEmpty": false
+        },
+        "iou": 0.6458923512747875
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "画面の明るさ",
+          "x": 1026,
+          "y": 219,
+          "width": 116,
+          "height": 22
+        },
+        "text": "画面の明るさ",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1027,
+            "Y": 216
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 117,
+            "Height": 33
+          },
+          "X": 1027,
+          "Y": 216,
+          "Width": 117,
+          "Height": 33,
+          "Left": 1027,
+          "Top": 216,
+          "Right": 1144,
+          "Bottom": 249,
+          "IsEmpty": false
+        },
+        "iou": 0.6515580736543909
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "音量を調整する",
+          "x": 1014,
+          "y": 277,
+          "width": 139,
+          "height": 22
+        },
+        "text": "音量調整する",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1013,
+            "Y": 266
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 142,
+            "Height": 46
+          },
+          "X": 1013,
+          "Y": 266,
+          "Width": 142,
+          "Height": 46,
+          "Left": 1013,
+          "Top": 266,
+          "Right": 1155,
+          "Bottom": 312,
+          "IsEmpty": false
+        },
+        "iou": 0.468156766687079
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "small",
+          "text": "取消",
+          "x": 985,
+          "y": 356,
+          "width": 34,
+          "height": 17
+        },
+        "text": "取消",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 986,
+            "Y": 356
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 31,
+            "Height": 15
+          },
+          "X": 986,
+          "Y": 356,
+          "Width": 31,
+          "Height": 15,
+          "Left": 986,
+          "Top": 356,
+          "Right": 1017,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.8044982698961938
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "small",
+          "text": "保存",
+          "x": 1143,
+          "y": 356,
+          "width": 34,
+          "height": 17
+        },
+        "text": "保存",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1145,
+            "Y": 356
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 31,
+            "Height": 15
+          },
+          "X": 1145,
+          "Y": 356,
+          "Width": 31,
+          "Height": 15,
+          "Left": 1145,
+          "Top": 356,
+          "Right": 1176,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.8044982698961938
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "hud",
+          "text": "次の目的地：港",
+          "x": 108,
+          "y": 55,
+          "width": 123,
+          "height": 18
+        },
+        "text": "次の目的地:港",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 108,
+            "Y": 50
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 126,
+            "Height": 31
+          },
+          "X": 108,
+          "Y": 50,
+          "Width": 126,
+          "Height": 31,
+          "Left": 108,
+          "Top": 50,
+          "Right": 234,
+          "Bottom": 81,
+          "IsEmpty": false
+        },
+        "iou": 0.5668202764976958
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "subtitle",
+          "text": "もうすぐ船が出るよ。",
+          "x": 522,
+          "y": 589,
+          "width": 237,
+          "height": 30
+        },
+        "text": "もうすぐ船が出るよ。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 520,
+            "Y": 585
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 231,
+            "Height": 45
+          },
+          "X": 520,
+          "Y": 585,
+          "Width": 231,
+          "Height": 45,
+          "Left": 520,
+          "Top": 585,
+          "Right": 751,
+          "Bottom": 630,
+          "IsEmpty": false
+        },
+        "iou": 0.6459802538787024
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "subtitle",
+          "text": "みんな、準備はできた？",
+          "x": 527,
+          "y": 648,
+          "width": 226,
+          "height": 24
+        },
+        "text": "みんな、準備はできた?",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 526,
+            "Y": 644
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 227,
+            "Height": 36
+          },
+          "X": 526,
+          "Y": 644,
+          "Width": 227,
+          "Height": 36,
+          "Left": 526,
+          "Top": 644,
+          "Right": 753,
+          "Bottom": 680,
+          "IsEmpty": false
+        },
+        "iou": 0.6637298091042585
+      }
+    ]
+  },
+  "results": {
+    "summary": {
+      "total": 18,
+      "located": 18,
+      "tight": 18,
+      "exact": 14,
+      "normalized": 16,
+      "extra": 0
+    },
+    "results": [
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "旅の記録",
+          "x": 142,
+          "y": 90,
+          "width": 107,
+          "height": 28
+        },
+        "text": "旅の記録",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 142,
+            "Y": 91
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 107,
+            "Height": 25
+          },
+          "X": 142,
+          "Y": 91,
+          "Width": 107,
+          "Height": 25,
+          "Left": 142,
+          "Top": 91,
+          "Right": 249,
+          "Bottom": 116,
+          "IsEmpty": false
+        },
+        "iou": 0.8928571428571429
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "地図を開く",
+          "x": 148,
+          "y": 161,
+          "width": 96,
+          "height": 22
+        },
+        "text": "地図を開く",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 149,
+            "Y": 162
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 95,
+            "Height": 20
+          },
+          "X": 149,
+          "Y": 162,
+          "Width": 95,
+          "Height": 20,
+          "Left": 149,
+          "Top": 162,
+          "Right": 244,
+          "Bottom": 182,
+          "IsEmpty": false
+        },
+        "iou": 0.8996212121212122
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "持ち物を見る",
+          "x": 138,
+          "y": 219,
+          "width": 116,
+          "height": 22
+        },
+        "text": "持ち物を見る",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 137,
+            "Y": 220
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 116,
+            "Height": 20
+          },
+          "X": 137,
+          "Y": 220,
+          "Width": 116,
+          "Height": 20,
+          "Left": 137,
+          "Top": 220,
+          "Right": 253,
+          "Bottom": 240,
+          "IsEmpty": false
+        },
+        "iou": 0.8942457231726283
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "menu",
+          "text": "装備を変える",
+          "x": 138,
+          "y": 277,
+          "width": 117,
+          "height": 22
+        },
+        "text": "装備を変える",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 137,
+            "Y": 278
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 117,
+            "Height": 20
+          },
+          "X": 137,
+          "Y": 278,
+          "Width": 117,
+          "Height": 20,
+          "Left": 137,
+          "Top": 278,
+          "Right": 254,
+          "Bottom": 298,
+          "IsEmpty": false
+        },
+        "iou": 0.8943716268311488
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "small",
+          "text": "戻る",
+          "x": 100,
+          "y": 356,
+          "width": 28,
+          "height": 16
+        },
+        "text": "戻る",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 101,
+            "Y": 357
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 26,
+            "Height": 13
+          },
+          "X": 101,
+          "Y": 357,
+          "Width": 26,
+          "Height": 13,
+          "Left": 101,
+          "Top": 357,
+          "Right": 127,
+          "Bottom": 370,
+          "IsEmpty": false
+        },
+        "iou": 0.7544642857142857
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "small",
+          "text": "決定",
+          "x": 256,
+          "y": 356,
+          "width": 32,
+          "height": 16
+        },
+        "text": "決定",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 260,
+            "Y": 357
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 27,
+            "Height": 14
+          },
+          "X": 260,
+          "Y": 357,
+          "Width": 27,
+          "Height": 14,
+          "Left": 260,
+          "Top": 357,
+          "Right": 287,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.73828125
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "hud",
+          "text": "現在地：東の森",
+          "x": 1048,
+          "y": 55,
+          "width": 123,
+          "height": 18
+        },
+        "text": "現在地:ROR",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1048,
+            "Y": 55
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 124,
+            "Height": 16
+          },
+          "X": 1048,
+          "Y": 55,
+          "Width": 124,
+          "Height": 16,
+          "Left": 1048,
+          "Top": 55,
+          "Right": 1172,
+          "Bottom": 71,
+          "IsEmpty": false
+        },
+        "iou": 0.8825112107623319
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "subtitle",
+          "text": "夜が明けたら、港で会おう。",
+          "x": 468,
+          "y": 588,
+          "width": 343,
+          "height": 32
+        },
+        "text": "夜が明けたら、港で会おう。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 465,
+            "Y": 587
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 341,
+            "Height": 31
+          },
+          "X": 465,
+          "Y": 587,
+          "Width": 341,
+          "Height": 31,
+          "Left": 465,
+          "Top": 587,
+          "Right": 806,
+          "Bottom": 618,
+          "IsEmpty": false
+        },
+        "iou": 0.8889278513193652
+      },
+      {
+        "label": {
+          "file": "01-night.png",
+          "kind": "subtitle",
+          "text": "ここで少し休もう。",
+          "x": 558,
+          "y": 648,
+          "width": 165,
+          "height": 24
+        },
+        "text": "<で少し体もう。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 557,
+            "Y": 648
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 160,
+            "Height": 22
+          },
+          "X": 557,
+          "Y": 648,
+          "Width": 160,
+          "Height": 22,
+          "Left": 557,
+          "Top": 648,
+          "Right": 717,
+          "Bottom": 670,
+          "IsEmpty": false
+        },
+        "iou": 0.8784530386740331
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "表示設定",
+          "x": 1028,
+          "y": 90,
+          "width": 112,
+          "height": 28
+        },
+        "text": "表示設定",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1030,
+            "Y": 91
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 108,
+            "Height": 25
+          },
+          "X": 1030,
+          "Y": 91,
+          "Width": 108,
+          "Height": 25,
+          "Left": 1030,
+          "Top": 91,
+          "Right": 1138,
+          "Bottom": 116,
+          "IsEmpty": false
+        },
+        "iou": 0.860969387755102
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "字幕の大きさ",
+          "x": 1026,
+          "y": 161,
+          "width": 115,
+          "height": 22
+        },
+        "text": "字幕の大きさ",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1027,
+            "Y": 162
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 114,
+            "Height": 20
+          },
+          "X": 1027,
+          "Y": 162,
+          "Width": 114,
+          "Height": 20,
+          "Left": 1027,
+          "Top": 162,
+          "Right": 1141,
+          "Bottom": 182,
+          "IsEmpty": false
+        },
+        "iou": 0.9011857707509882
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "画面の明るさ",
+          "x": 1026,
+          "y": 219,
+          "width": 116,
+          "height": 22
+        },
+        "text": "画面の明るさ",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1027,
+            "Y": 220
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 114,
+            "Height": 19
+          },
+          "X": 1027,
+          "Y": 220,
+          "Width": 114,
+          "Height": 19,
+          "Left": 1027,
+          "Top": 220,
+          "Right": 1141,
+          "Bottom": 239,
+          "IsEmpty": false
+        },
+        "iou": 0.8487460815047022
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "menu",
+          "text": "音量を調整する",
+          "x": 1014,
+          "y": 277,
+          "width": 139,
+          "height": 22
+        },
+        "text": "音量を調整する",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1013,
+            "Y": 278
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 140,
+            "Height": 20
+          },
+          "X": 1013,
+          "Y": 278,
+          "Width": 140,
+          "Height": 20,
+          "Left": 1013,
+          "Top": 278,
+          "Right": 1153,
+          "Bottom": 298,
+          "IsEmpty": false
+        },
+        "iou": 0.9031838856400259
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "small",
+          "text": "取消",
+          "x": 985,
+          "y": 356,
+          "width": 34,
+          "height": 17
+        },
+        "text": "取消",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 986,
+            "Y": 356
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 31,
+            "Height": 15
+          },
+          "X": 986,
+          "Y": 356,
+          "Width": 31,
+          "Height": 15,
+          "Left": 986,
+          "Top": 356,
+          "Right": 1017,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.8044982698961938
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "small",
+          "text": "保存",
+          "x": 1143,
+          "y": 356,
+          "width": 34,
+          "height": 17
+        },
+        "text": "保存",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 1145,
+            "Y": 356
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 31,
+            "Height": 15
+          },
+          "X": 1145,
+          "Y": 356,
+          "Width": 31,
+          "Height": 15,
+          "Left": 1145,
+          "Top": 356,
+          "Right": 1176,
+          "Bottom": 371,
+          "IsEmpty": false
+        },
+        "iou": 0.8044982698961938
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "hud",
+          "text": "次の目的地：港",
+          "x": 108,
+          "y": 55,
+          "width": 123,
+          "height": 18
+        },
+        "text": "次の目的地:港",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 108,
+            "Y": 55
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 123,
+            "Height": 16
+          },
+          "X": 108,
+          "Y": 55,
+          "Width": 123,
+          "Height": 16,
+          "Left": 108,
+          "Top": 55,
+          "Right": 231,
+          "Bottom": 71,
+          "IsEmpty": false
+        },
+        "iou": 0.8888888888888888
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "subtitle",
+          "text": "もうすぐ船が出るよ。",
+          "x": 522,
+          "y": 589,
+          "width": 237,
+          "height": 30
+        },
+        "text": "もうすぐ船が出るよ。",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 520,
+            "Y": 589
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 231,
+            "Height": 29
+          },
+          "X": 520,
+          "Y": 589,
+          "Width": 231,
+          "Height": 29,
+          "Left": 520,
+          "Top": 589,
+          "Right": 751,
+          "Bottom": 618,
+          "IsEmpty": false
+        },
+        "iou": 0.9264787946428571
+      },
+      {
+        "label": {
+          "file": "02-day.png",
+          "kind": "subtitle",
+          "text": "みんな、準備はできた？",
+          "x": 527,
+          "y": 648,
+          "width": 226,
+          "height": 24
+        },
+        "text": "みんな、準備はできた?",
+        "box": {
+          "Location": {
+            "IsEmpty": false,
+            "X": 526,
+            "Y": 648
+          },
+          "Size": {
+            "IsEmpty": false,
+            "Width": 223,
+            "Height": 22
+          },
+          "X": 526,
+          "Y": 648,
+          "Width": 223,
+          "Height": 22,
+          "Left": 526,
+          "Top": 648,
+          "Right": 749,
+          "Bottom": 670,
+          "IsEmpty": false
+        },
+        "iou": 0.8968049944913699
+      }
+    ]
+  }
+}

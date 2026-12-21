@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ENH01",
+    "source": "Cancel upload? Files already uploaded won't be removed.",
+    "previous": "",
+    "criterion": "询问是否取消上传，明确已上传的文件会保留。"
+  },
+  {
+    "id": "ENH02",
+    "source": "If no one joins within 90 seconds, the lobby will close.",
+    "previous": "",
+    "criterion": "90 秒内无人加入时，游戏大厅将关闭，保留触发条件和时间。"
+  },
+  {
+    "id": "ENH03",
+    "source": "Pairing failed (BT-007). Try again.",
+    "previous": "",
+    "criterion": "配对失败并提示重试，原样保留 BT-007，包括两个前导零。"
+  },
+  {
+    "id": "ENH04",
+    "source": "Hold Shift to walk instead of running.",
+    "previous": "",
+    "criterion": "按住 Shift 时由跑步改为步行，保留键名和持续按住的动作。"
+  },
+  {
+    "id": "ENH05",
+    "source": "I'm down.",
+    "previous": "Anyone up for one more round?",
+    "criterion": "说话人愿意再来一局，语气随意。"
+  },
+  {
+    "id": "ENH06",
+    "source": "I'm down.",
+    "previous": "Who needs a revive? I've got one charge left.",
+    "criterion": "说话人报告自己已倒地，需要队友救援。"
+  },
+  {
+    "id": "JAH01",
+    "source": "選択を解除しても写真は削除されません。",
+    "previous": "",
+    "criterion": "取消选中不会删除照片，区分取消选择和删除操作。"
+  },
+  {
+    "id": "JAH02",
+    "source": "出発の10分前を過ぎると、予約は変更できません。",
+    "previous": "",
+    "criterion": "过了出发前 10 分钟这个截止时间就不能更改预订，时间基准是出发前。"
+  },
+  {
+    "id": "JAH03",
+    "source": "同期に失敗しました（E-0042）。下書きは端末に残っています。",
+    "previous": "",
+    "criterion": "同步失败，草稿仍保留在本机，错误码 E-0042 完整不变。"
+  },
+  {
+    "id": "JAH04",
+    "source": "回復薬は一度に2個まで使えます。",
+    "previous": "",
+    "criterion": "每次最多能用两个恢复药，数量限制针对单次使用。"
+  },
+  {
+    "id": "JAH05",
+    "source": "落ちたよ。",
+    "previous": "急にロビーから消えたけど、どうしたの？",
+    "criterion": "说话人解释自己掉线或游戏掉了，不擅自断定故障原因。"
+  },
+  {
+    "id": "JAH06",
+    "source": "落ちたよ。",
+    "previous": "今のボス、レア装備出た？",
+    "criterion": "肯定刚才的首领掉落了稀有装备，可简短回答“出了”。"
+  }
+]

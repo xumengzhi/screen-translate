@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.2.0-lab.2</Version>
+    <ApplicationManifest>../ScreenTranslate.Prototype/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets/teahouse.png" />
+    <Compile Include="../ScreenTranslate.Prototype/SubtitleSession.cs" Link="SubtitleSession.cs" />
+  </ItemGroup>
+</Project>

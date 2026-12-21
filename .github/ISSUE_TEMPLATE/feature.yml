@@ -1,0 +1,16 @@
+name: 建议改进
+description: 讲讲你希望更轻松地看懂哪些内容
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 你想完成什么？
+      description: 用虚构或可公开的内容描述一个具体场景，请勿提供真实聊天、账号或支付信息。
+      placeholder: 我玩游戏时常有两个人同时说话，想知道每句是谁说的。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样才算解决了？
+      description: 说说你希望在屏幕上看到的效果或想省去的操作。

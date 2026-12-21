@@ -1,0 +1,29 @@
+name: 使用中遇到问题
+description: 反馈识别、翻译、显示、快捷键或性能问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容可能公开。请用内置示例或自编短句复现，无需上传截图、录像或完整日志。
+        如涉及意外读取其他窗口或内容泄露，请按 SECURITY.md 私下报告。
+  - type: input
+    id: environment
+    attributes:
+      label: 使用环境
+      description: 填写程序版本、Windows 版本和显示缩放比例。不了解的项目可以留空。
+      placeholder: 窗口实验版，Windows 11，150%
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 做了什么，遇到了什么？
+      description: 可写明是视频、游戏还是普通窗口，文字出现的位置、语言和持续时间。
+      placeholder: 在内置示例中，字幕从下方移到上方，旧译文仍停留了约一秒。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你希望看到什么？
+      description: 不懂原文也可以描述哪里让你感到困惑。

@@ -1,24 +1,51 @@
 # Screen Translate · 屏幕翻译
 
-**在 Windows 窗口里直接读中文。** 切到想看的窗口，按一次 **Ctrl + Shift + F9**，英文和日文会在原文位置换成简体中文。再按一次恢复。识别和翻译都在本机完成。
+**我们想给没有中文版的游戏、视频、网页和软件加一个「中文开关」。**
 
-[从源码构建](docs/BUILD.md) · [试用步骤](docs/testing/MOTION-LAB.md) · [实测记录](docs/benchmarks/2026-12-21-motion.md) · [反馈问题](CONTRIBUTING.md)
+一句对白只停留两秒，来不及截图查词。我们希望你按一次快捷键，中文就出现在原文的位置。剧情继续播放，字幕跟着更新。切到网页查攻略，同一个快捷键也能翻译正文和菜单，原来的按钮照样能点。
 
-![港口列车动画中，原本在画面上方的日文字幕被译为“火车马上就要到了。”](docs/benchmarks/2026-12-21-motion.png)
+**Windows x64 实验版 04**　·　英语、日语 → 简体中文　·　本机识别与翻译　·　目前仅提供源码
 
-*图中是独立测试窗口的画面和真实翻译覆盖层。日文原句为「もうすぐ電車が来ます。」。背景中的列车一直在移动。*
+| 原画面 | 开启翻译 |
+| :---: | :---: |
+| ![列车驶过海湾，上方显示日文字幕「もうすぐ電車が来ます。」](docs/images/harbor-ja.png) | ![同一帧画面，原字幕位置显示「火车马上就要到了。」](docs/images/harbor-zh.png) |
+| もうすぐ電車が来ます。 | 火车马上就要到了。 |
 
-## 现在可以试什么
+*同一帧港口列车测试动画。程序从画面中识别日文，右图是本机模型的实际译文。*
 
-- **看字幕**　画面持续变化时寻找横排字幕。字还在，译文就留在原位。字幕换句或消失时收起旧译文。同一句跳到别处时，尝试复用已有结果。
-- **看页面**　画面稳定后逐行翻译。纯色区域尝试匹配背景，鼠标可穿过覆盖层。识别为网址、代码和快捷键的内容尽量保留。
-- **切窗口**　各窗口独立记住开关。切回控制窗可回看上一个已启用窗口的字幕。停止翻译或关闭对应窗口后清空记录。
+[从源码构建](docs/BUILD.md) · [试用指南](docs/testing/MOTION-LAB.md) · [实测记录](docs/benchmarks/2026-12-21-motion.md) · [开发者入口](#开发者从哪里开始) · [反馈问题](https://github.com/xumengzhi/screen-translate/issues/new/choose)
 
-这是 **Windows x64 的早期实验版 04**。仓库发布源码、界面素材和测试，不提供安装器、模型权重或打包好的运行时。已在合成画面和独立 WPF 动画窗口上验证，真实游戏、浏览器视频、独占全屏和受保护画面仍可能无法读取。对白可能生硬或误译，尤其是短句、讽刺和专有名词。
+## 按下翻译键之后
 
-## 本地运行
+启动程序，切到想看的窗口，按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> 开启持续翻译。再按一次停止。每个窗口分别记住自己的开关。
 
-在 Windows x64 上安装 .NET 10 SDK、PowerShell 7.2+ 和 7-Zip。进入仓库根目录，在 PowerShell 中运行下列命令。第二步会从上游下载约 1.2 GB 的依赖，已有离线副本时可按[构建指南](docs/BUILD.md)导入。
+- **看对白**　程序识别画面中已有的字幕，不做语音转写。字幕换位置，译文跟着走。下一句出现后，迟到的上一句只进回看，不盖住新台词。
+- **读页面**　滚动或翻页后，等画面稳定下来再识别。鼠标可以穿过译文，直接点原来的按钮。程序会尽量保留代码、网址和快捷键。
+- **切换窗口**　切去查攻略时，游戏上的译文先隐藏。切回游戏后自动恢复识别。想补看漏掉的台词，可以在控制窗展开「回看刚才的字幕」。
+
+**字幕只停两秒，来得及读吗？** 在[一次本机动画测试](docs/benchmarks/2026-12-21-motion.md)中，首次显示中文用了 1.68 秒。随后三句各停留两秒，译文分别在 0.89、0.76 和 0.75 秒后出现。真实游戏、浏览器视频和不同配置电脑上的表现还有待验证。
+
+动态画面优先识别对比度高的横排英文和含假名的日文，最多同时显示两行。复杂特效、纯汉字日文和短暂出现的字幕仍可能漏译。独占全屏或受保护的画面可能读不到。
+
+## 怎样才算翻得好
+
+即使你完全不懂原文，也应该能从中文里听出角色的语气，看懂一个按钮会做什么。我们的目标是让程序自己识别语言、结合场景选词，让第一次使用的人也能直接读懂。
+
+| 场景 | 04 实测译文 | 我们希望读到的中文 |
+| --- | --- | --- |
+| 同伴提议一起休息「ここで少し休もう。」 | 在这里稍作休息。 | 在这儿歇会儿吧。 |
+| 朋友约你碰面 “Meet me at the station.” | 在车站见我。 | 我们在车站见吧。 |
+
+右栏是人工写的目标示例。当前模型逐句翻译，还容易丢掉上下文里的语气。界面翻译则要把操作后果讲清楚。比如「从列表移除」和「从设备删除」，读完中文就该知道哪一个会删掉文件。[查看译文验收标准](docs/testing/ACCEPTANCE.md)
+
+## 想自己试试
+
+目前没有现成的安装包。完整试译需要在 Windows x64 上[从源码构建](docs/BUILD.md)，单独准备约 1.2 GB 的模型和识别组件。准备好后，识别和翻译都在本机完成，无需云端 API 密钥。
+
+<details>
+<summary><strong>展开构建命令</strong>（PowerShell 7.2+、.NET 10 SDK、7-Zip）</summary>
+
+在仓库根目录运行。第二条命令会下载依赖，已有离线副本可改用[离线导入](docs/BUILD.md#导入离线副本)。
 
 ```powershell
 dotnet build .\src\ScreenTranslate.WindowLab -c Release -warnaserror
@@ -26,24 +53,43 @@ dotnet build .\src\ScreenTranslate.WindowLab -c Release -warnaserror
 .\tools\publish-dialogue.ps1 -WindowLab
 ```
 
-按[校验与解压步骤](docs/BUILD.md#3-生成和验证本机-zip)核对 `artifacts` 下的 ZIP，解压后启动 `ScreenTranslate.WindowLab.exe`。点击 **试译动态字幕**，让港口列车示例保持在前台。模型首次载入需要一点时间。也可点 **试译静态页面** 体验翻页和模拟登录暂停。
+按[构建指南第 3 步](docs/BUILD.md#3-生成和验证本机-zip)校验并解压 `artifacts` 下的 ZIP，启动 `ScreenTranslate.WindowLab.exe`。
 
-只想看测试动画时，完成第一步后运行 `dotnet run --project .\src\ScreenTranslate.WindowLab -c Release --no-build -- --motion`。单独播放动画不会加载识别器或翻译模型。
+</details>
 
-## 隐私和使用边界
+第一次建议点 **试译动态字幕**，让列车窗口保持在前台，看看字幕换位置时中文怎么跟过去。再点 **试译静态页面**，直接点击翻译后的「下一页」。
 
-程序只读取已开启翻译的前台窗口客户区。读不到画面时不会自动改抓整屏。OCR 使用 Tesseract，本机 Hy-MT2 量化模型通过仅监听回环地址的 llama.cpp 运行。字幕历史在内存里按窗口保留，最多 128 条。工具不主动把画面或翻译记录写入文件。
+> [!IMPORTANT]
+> **请先用可以公开的内容试用。** 程序只读取已开启翻译的前台窗口，读不到时不会改抓整屏。每个窗口最多在内存里保留 128 条字幕，停止翻译或关窗后清空。登录和支付页面的自动暂停可能漏判，打开私聊、输入密码或付款前请主动停止。涉及隐私问题请按[安全说明](SECURITY.md)私下报告。
 
-**请先用可公开的内容试验。** 登录和支付暂停依赖窗口标题和识别文字，可能漏判。进入敏感页面前请主动停止翻译。隐私问题请按[安全报告说明](SECURITY.md)处理，避免提交私人截图。
+## 开发者从哪里开始
 
-## 项目导航
+[![Windows 构建与测试](https://github.com/xumengzhi/screen-translate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xumengzhi/screen-translate/actions/workflows/ci.yml)
 
-| 想了解 | 入口 |
-| --- | --- |
-| 当前窗口翻译实现 | [WindowLab](src/ScreenTranslate.WindowLab) · [识别与跟踪](src/ScreenTranslate.WindowLab/MotionReader.cs) |
-| 如何判断译文够不够准确 | [验收用例](docs/testing/ACCEPTANCE.md) · [模型对照](docs/benchmarks/2026-12-16-hymt2.md) |
-| 如何复测和参与贡献 | [构建与复测](docs/BUILD.md) · [贡献指南](CONTRIBUTING.md) |
-| 下一步计划 | [路线图](ROADMAP.md) · [产品原则](PRODUCT.md) · [需求规格](docs/requirements/SRS.md) |
-| 历史原型 | [英文快照](docs/testing/ENGLISH-PREVIEW.md) · [双语 01](docs/testing/BILINGUAL-TRIAL.md) · [对白 02](docs/testing/DIALOGUE-LAB.md) · [窗口 03](docs/testing/WINDOW-LAB.md) |
+当前入口是 [WindowLab](src/ScreenTranslate.WindowLab)（C# / WPF）。程序读取当前窗口，用 Tesseract 找出文字和位置，再通过本机的 llama.cpp 调用 Hy-MT2 1.8B 量化模型。结果返回时，程序会核对原来的字是否还在，避免把旧译文贴到新画面上。
 
-项目原创代码使用 [MIT 许可证](LICENSE)。模型、运行库和 OCR 组件沿用各自许可，详见[第三方说明](THIRD_PARTY_NOTICES.md)。
+| 想解决的问题 | 从这里读代码 | 如何复测 |
+| --- | --- | --- |
+| 背景在动时，为什么漏掉一行字幕？ | [字幕识别](src/ScreenTranslate.WindowLab/MotionOcr.cs) | [英日文画面测试](tests/MotionOcrChecks) |
+| 换句后旧译文还在，或回看里多了一条？ | [跟踪与更新](src/ScreenTranslate.WindowLab/MotionReader.cs) · [字幕记录](src/ScreenTranslate.Prototype/SubtitleSession.cs) | [字幕时序测试](tests/SubtitleChecks) |
+| 字认对了，为什么台词还是不像人说的话？ | [本机翻译](src/ScreenTranslate.DialogueLab/LocalTranslator.cs) | [对照语料](docs/testing/TRANSLATION-INPUTS.md) · [模型实测](docs/benchmarks/2026-12-16-hymt2.md) |
+
+在 Windows x64 上安装 .NET 10 SDK 后，可以先在仓库根目录运行下面两条命令。第一条检查字幕时序，第二条单独播放原文动画。两者都无需模型，也不会生成译文。
+
+```powershell
+dotnet run --project .\tests\SubtitleChecks -c Release
+dotnet run --project .\src\ScreenTranslate.WindowLab -c Release -- --motion
+```
+
+下一步优先验证真实游戏和播放器里的双行字幕、低配置电脑上的流畅度，以及上下文对译文的帮助。即使不会写代码，也欢迎用自编台词告诉我们，哪句话让你读完还得猜。
+
+[贡献指南](CONTRIBUTING.md) · [产品原则](PRODUCT.md) · [路线图](ROADMAP.md) · [需求规格](docs/requirements/SRS.md) · [本机模型选型](docs/decisions/0001-local-translation.md)
+
+<details>
+<summary>早期原型和试验记录</summary>
+
+[英文快照](docs/testing/ENGLISH-PREVIEW.md) · [双语识别 01](docs/testing/BILINGUAL-TRIAL.md) · [对白翻译 02](docs/testing/DIALOGUE-LAB.md) · [窗口翻译 03](docs/testing/WINDOW-LAB.md)
+
+</details>
+
+项目原创代码采用 [MIT 许可证](LICENSE)。模型、运行库和 OCR 组件各自的许可见[第三方说明](THIRD_PARTY_NOTICES.md)。

@@ -4,6 +4,18 @@
         Title="Harbor lights" Width="976" Height="579" WindowStartupLocation="CenterScreen"
         Background="#101F33" MinWidth="480" MinHeight="310">
     <Window.Resources>
+        <Style x:Key="CaptionPanel" TargetType="Border">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Background" Value="#E3091421"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="19,7"/>
+        </Style>
+        <Style x:Key="CaptionText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI, Yu Gothic UI"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
         <DrawingImage x:Key="Coach">
             <DrawingImage.Drawing>
                 <DrawingGroup>
@@ -106,13 +118,22 @@
                 <Path Fill="#0D1B2E" Data="M0,540 V466 L33,448 80,483 97,478 131,512 206,540Z
                         M835,540 L914,513 960,484 V540Z"/>
             </Canvas>
-            <Border x:Name="Caption" HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Background="#E3091421" CornerRadius="7" Padding="19,7">
+            <Border x:Name="Caption" Style="{StaticResource CaptionPanel}">
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="CaptionOffset"/>
                 </Border.RenderTransform>
-                <TextBlock x:Name="Subtitle" AutomationProperties.AutomationId="Subtitle"
-                           FontFamily="Segoe UI, Yu Gothic UI" FontSize="28" Foreground="White"/>
+                <Grid>
+                    <TextBlock x:Name="Subtitle" AutomationProperties.AutomationId="Subtitle" Style="{StaticResource CaptionText}"
+                               HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    <TextBlock x:Name="Continuation" AutomationProperties.AutomationId="Continuation" Style="{StaticResource CaptionText}"
+                               HorizontalAlignment="Center" Margin="0,34,0,0" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border x:Name="LowerCaption" Style="{StaticResource CaptionPanel}" Visibility="Hidden">
+                <Border.RenderTransform>
+                    <TranslateTransform Y="184"/>
+                </Border.RenderTransform>
+                <TextBlock x:Name="LowerSubtitle" AutomationProperties.AutomationId="LowerSubtitle" Style="{StaticResource CaptionText}"/>
             </Border>
         </Grid>
     </Viewbox>

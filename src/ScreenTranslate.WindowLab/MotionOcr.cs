@@ -47,7 +47,8 @@ internal static class MotionOcr
                 }
                 sheet.Save(png, ImageFormat.Png);
             }
-            var rows = await ScreenOcr.ReadImageAsync(png, new Rectangle(0, 0, width, height), token);
+            var rows = await ScreenOcr.ReadImageAsync(png, new Rectangle(0, 0, width, height), token,
+                separateBlocks: strips.Count > 1);
             var lines = new List<ScreenText>();
             foreach (var row in rows)
             {
@@ -82,7 +83,7 @@ internal static class MotionOcr
     private readonly record struct StrokeRow(int Left, int Right, int Pattern, int Polarity);
 
     // Group nearby edges. Distant high-contrast lights or a horizon are not a line of text.
-    private static StrokeRow? FindStrokes(ReadOnlySpan<int> pixels)
+    private static StrokeRow? FindStrokes(ReadOnlySpan<int> pixels, int minTransitions = 6)
     {
         int left = pixels.Length, right = 0, pattern = 0, polarity = 0;
         int count = 0, previous = 0, edge = -10, start = 0, end = 0;
@@ -99,7 +100,7 @@ internal static class MotionOcr
                 if (x - end > 24) count = 0;
                 if (count++ == 0) { start = edge; before = balance; }
                 end = x;
-                if (count >= 6 && end - start < count * 13)
+                if (count >= minTransitions && end - start < count * 13)
                 {
                     pattern = unchecked(pattern * 31 + end);
                     left = Math.Min(left, start);
@@ -123,8 +124,8 @@ internal static class MotionOcr
         var data = image.LockBits(frame, ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
         try
         {
-            int first = -1, last = -1, left = image.Width, right = 0, next = Padding;
-            int firstPattern = 0;
+            int first = -1, last = -1, left = image.Width, right = 0;
+            int firstPattern = 0, previousInkBottom = 0, lastStroke = -1;
             bool varies = false;
             long polarity = 0;
             for (int y = 0; y <= image.Height; y++)
@@ -141,11 +142,20 @@ internal static class MotionOcr
                         left = Math.Min(left, row.Left);
                         right = Math.Max(right, row.Right);
                         polarity += row.Polarity;
-                        last = y;
+                        last = lastStroke = y;
                         continue;
                     }
                 }
-                if (first < 0 || y < image.Height && y - last <= 3) continue;
+                if (first < 0) continue;
+                // In large glyphs, horizontal strokes can leave a narrow band with
+                // fewer edges. Bridge only continuous ink inside this text span.
+                if (y < image.Height && y - last <= 6 && y == lastStroke + 1 &&
+                    FindStrokes(pixels.AsSpan(left, right - left + 1), minTransitions: 4) != null)
+                {
+                    lastStroke = y;
+                    continue;
+                }
+                if (y < image.Height && y - last <= 3) continue;
                 int h = last - first + 1;
                 if (varies && h is >= 6 and <= 160 && right - left >= 18)
                 {
@@ -155,9 +165,21 @@ internal static class MotionOcr
                     var rect = Rectangle.FromLTRB(left - horizontal, first - vertical,
                         right + horizontal, last + 1 + vertical);
                     rect.Intersect(frame);
-                    var strip = new Strip(rect, polarity < 0, h < 24 ? 2 : 1, next);
-                    strips.Add(strip);
-                    next = strip.Bottom + Padding * 2;
+                    // On tightly spaced captions the padding can copy strokes from
+                    // the other line. Divide the gap between their actual ink bands.
+                    if (strips.Count > 0 && strips[^1].Source.IntersectsWith(rect))
+                    {
+                        var prior = strips[^1].Source;
+                        int split = Math.Clamp((previousInkBottom + first) / 2, rect.Top, prior.Bottom);
+                        prior.Height = split - prior.Top;
+                        strips[^1] = strips[^1] with { Source = prior };
+                        // Avoid pulling background texture from below a subtitle panel.
+                        int bottom = Math.Min(rect.Bottom, last + 1 + Math.Max(6, h / 3));
+                        rect = Rectangle.FromLTRB(rect.Left, split, rect.Right, bottom);
+                    }
+                    int next = strips.Count == 0 ? Padding : strips[^1].Bottom + Padding * 2;
+                    strips.Add(new Strip(rect, polarity < 0, h < 24 ? 2 : 1, next));
+                    previousInkBottom = last + 1;
                 }
                 first = -1;
                 varies = false;

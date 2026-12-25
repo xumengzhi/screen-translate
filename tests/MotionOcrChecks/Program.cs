@@ -13,6 +13,8 @@ using Imaging = System.Windows.Media.Imaging;
 string artifacts = Path.GetFullPath("../../../../../artifacts", AppContext.BaseDirectory);
 string ocr = args.Length > 0 ? Path.GetFullPath(args[0]) : new[]
 {
+    Path.Combine(artifacts, "Motion-Lab-06", "ocr"),
+    Path.Combine(artifacts, "Motion-Lab-05", "ocr"),
     Path.Combine(artifacts, "Motion-Lab-04", "ocr"),
     Path.Combine(artifacts, "Window-Lab-03", "ocr"),
     Path.Combine(artifacts, "benchmarks", "bilingual", "ocr")
@@ -73,20 +75,32 @@ foreach (string theme in new[] { "empty", "light", "dark", "outline", "shade" })
 // Render to an offscreen WPF bitmap, without a desktop capture or a live window.
 foreach (double scale in new[] { 1.0, 1.25, 1.5, 2.0 })
 {
-    var cases = new[]
-    {
-        ("Meet me at the station.", 480, 454),
-        ("もうすぐ電車が来ます。", 480, 86),
-        ("The last train", 250, 259),
-        ("The last train", 710, 140),
-        ("", 480, 270)
-    };
+    (string Text, int X, int Y)[][] cases =
+    [
+        [("Meet me at the station.", 480, 454)],
+        [("もうすぐ電車が来ます。", 480, 86)],
+        [("The last train", 250, 259)],
+        [("The last train", 710, 140)],
+        [],
+        // A second row changes while the first stays put. Check the position of
+        // each line independently, including when both speakers say the same thing.
+        [("The last train", 480, 416), ("もうすぐ電車が来ます。", 480, 448)],
+        [("The last train", 480, 416), ("Meet me at the station.", 480, 448)],
+        [("The last train", 480, 416), ("The last train", 480, 448)],
+        [("もうすぐ電車が来ます。", 480, 83), ("ここで少し休もう。", 480, 115)],
+        // In a shared OCR paragraph the Latin first row can bias the second row.
+        [("Wait here.", 480, 394), ("ここで少し休もう。", 480, 454)],
+        [("もうすぐ電車が来ます。", 480, 394), ("Meet me at the station.", 480, 454)],
+        [("Meet me at the", 480, 416), ("station before sunset.", 480, 450)],
+        [("Meet me at the", 480, 416), ("bridge before sunrise.", 480, 450)],
+        [("夜が明けたら、", 480, 416), ("港で会おう。", 480, 450)]
+    ];
     int step = 0;
-    foreach (var (text, x, y) in cases)
+    foreach (var cues in cases)
     {
-        using var image = MakeFrame(text, x, y, scale, step++);
-        await Check($"WPF {scale:P0} #{step}", image, text == "" ? [] : [text],
-            center: new Point((int)(x * scale), (int)(y * scale)));
+        using var image = MakeFrame(cues, scale, step++);
+        await Check($"WPF {scale:P0} #{step}", image, cues.Select(c => c.Text).ToArray(),
+            centers: cues.Select(c => new Point((int)(c.X * scale), (int)(c.Y * scale))).ToArray());
     }
 }
 
@@ -110,7 +124,7 @@ catch (OperationCanceledException) { Console.WriteLine("PASS pre-cancelled"); }
 Console.WriteLine($"Frames passed: {frames - failures}/{frames} (mixed pages score subtitle lines only).");
 return failures;
 
-async Task Check(string name, Bitmap bitmap, string[] expected, bool allowMenu = false, Point? center = null)
+async Task Check(string name, Bitmap bitmap, string[] expected, bool allowMenu = false, Point[]? centers = null)
 {
     frames++;
     var area = new Rectangle(new Point(-500, 103), bitmap.Size);
@@ -119,18 +133,23 @@ async Task Check(string name, Bitmap bitmap, string[] expected, bool allowMenu =
     timer.Stop();
     bool ok = expected.All(t => lines.Any(l => l.Text.Replace('?', '？') == t)) &&
         (allowMenu || lines.Count == expected.Length);
-    if (center.HasValue && expected.Length > 0 && lines.Count == 1)
+    if (centers != null && lines.Count == centers.Length)
     {
-        var b = lines.Single().Bounds;
-        ok &= Math.Abs(b.X + b.Width / 2 - area.X - center.Value.X) < b.Height
-            && Math.Abs(b.Y + b.Height / 2 - area.Y - center.Value.Y) < b.Height / 2;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var b = lines[i].Bounds;
+            ok &= lines[i].Text == expected[i]
+                && Math.Abs(b.X + b.Width / 2 - area.X - centers[i].X) < b.Height
+                && Math.Abs(b.Y + b.Height / 2 - area.Y - centers[i].Y) < b.Height / 2
+                && (i == 0 || lines[i - 1].Bounds.Y + lines[i - 1].Bounds.Height <= b.Y);
+        }
     }
     if (!ok) failures++;
     Console.WriteLine($"{(ok ? "PASS" : "FAIL")} {name} {timer.ElapsedMilliseconds} ms " +
         string.Join(" | ", lines.Select(l => l.Text + " @ " + l.Bounds)));
 }
 
-static Bitmap MakeFrame(string text, int x, int y, double scale, int step)
+static Bitmap MakeFrame((string Text, int X, int Y)[] cues, double scale, int step)
 {
     var image = new Bitmap((int)(960 * scale), (int)(540 * scale), PixelFormat.Format32bppRgb);
     var thread = new Thread(() =>
@@ -151,15 +170,19 @@ static Bitmap MakeFrame(string text, int x, int y, double scale, int step)
             for (int n = 0; n < 8; n++)
                 g.DrawRectangle(Media.Brushes.LightGoldenrodYellow, null,
                     new Wpf.Rect((step * 63) + n * 24, 325, 19, 14));
-            if (text.Length > 0)
+            var paper = new Media.SolidColorBrush(Media.Color.FromArgb(227, 9, 20, 33));
+            if (cues.Length > 1)
+                g.DrawRoundedRectangle(paper, null, new Wpf.Rect(235, cues[0].Y - 25, 490,
+                    cues[^1].Y - cues[0].Y + 50), 7, 7);
+            foreach (var (text, x, y) in cues)
             {
                 var label = new Media.FormattedText(text, CultureInfo.GetCultureInfo("en-US"),
                     Wpf.FlowDirection.LeftToRight, new Media.Typeface("Segoe UI, Yu Gothic UI"), 28,
                     Media.Brushes.White, scale);
                 var start = new Wpf.Point(x - label.Width / 2, y - label.Height / 2);
-                var paper = new Media.SolidColorBrush(Media.Color.FromArgb(227, 9, 20, 33));
-                g.DrawRoundedRectangle(paper, null, new Wpf.Rect(start.X - 19, start.Y - 7,
-                    label.Width + 38, label.Height + 14), 7, 7);
+                if (cues.Length == 1)
+                    g.DrawRoundedRectangle(paper, null, new Wpf.Rect(start.X - 19, start.Y - 7,
+                        label.Width + 38, label.Height + 14), 7, 7);
                 g.DrawText(label, start);
             }
             g.Pop();

@@ -7,7 +7,7 @@ using System.Windows.Media;
 
 namespace ScreenTranslate.Prototype;
 
-internal sealed record LineStyle(Color Paper, Color Ink, bool Centered);
+internal sealed record LineStyle(Color Paper, Color Ink, bool Centered, bool Wrap = false);
 
 public partial class TranslationOverlay : Window
 {
@@ -37,7 +37,7 @@ public partial class TranslationOverlay : Window
                 Text = translations[i],
                 FontFamily = new FontFamily("Microsoft YaHei UI, Segoe UI"),
                 Foreground = style == null ? Brushes.White : new SolidColorBrush(style.Ink),
-                FontSize = Math.Clamp(height * 0.81, 7, 30),
+                FontSize = Math.Clamp(height * (style?.Wrap == true ? 0.36 : 0.81), 7, 30),
             };
             text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
@@ -55,6 +55,22 @@ public partial class TranslationOverlay : Window
                 : Math.Min((right - box.X) / dpi.DpiScaleX,
                     Math.Max(box.Width / dpi.DpiScaleX, text.DesiredSize.Width + 4));
             if (width < 1 || height < 1) continue;
+            if (style?.Wrap == true)
+            {
+                text.TextAlignment = TextAlignment.Center;
+                if (text.DesiredSize.Width > width - 2)
+                {
+                    // Prefer a natural pause to cutting a place name in half. Only the
+                    // rendered copy gets a line break, never the history or model text.
+                    string split = BreakAtPause(text.Text);
+                    if (split != text.Text) text.Text = split;
+                    else
+                    {
+                        text.MaxWidth = Math.Max(width - 2, text.DesiredSize.Width / 2 + text.FontSize);
+                        text.TextWrapping = TextWrapping.Wrap;
+                    }
+                }
+            }
 
             var label = new Border
             {
@@ -66,6 +82,18 @@ public partial class TranslationOverlay : Window
             Canvas.SetTop(label, (box.Y - screen.Y) / dpi.DpiScaleY);
             canvas.Children.Add(label);
         }
+    }
+
+    internal static string BreakAtPause(string text)
+    {
+        int split = 0;
+        for (int i = 1; i < text.Length; i++)
+        {
+            if (text[i - 1] is not ('，' or '。' or '！' or '？' or '；' or '：')) continue;
+            if (Math.Min(i, text.Length - i) * 3 < text.Length) continue;
+            if (Math.Abs(2 * i - text.Length) < Math.Abs(2 * split - text.Length)) split = i;
+        }
+        return split == 0 ? text : text.Insert(split, "\n");
     }
 
     protected override void OnSourceInitialized(EventArgs e)

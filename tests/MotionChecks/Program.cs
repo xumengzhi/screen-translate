@@ -40,7 +40,7 @@ internal static class Program
             int result = 0;
             try
             {
-                string? mode = args.SingleOrDefault(a => a is "--fast-cues" or "--dual-cues" or "--wrap-cues");
+                string? mode = args.SingleOrDefault(a => a is "--fast-cues" or "--dual-cues" or "--wrap-cues" or "--typewriter-cues");
                 await Run(control, focus, Path.GetFullPath(args[0]), int.Parse(args[1]), args.Contains("--preview"), mode);
             }
             catch (Exception error) { Console.Error.WriteLine(error); result = 1; }
@@ -93,7 +93,8 @@ internal static class Program
     private static async Task Run(ControlWindow control, Focus focus, string exe, int seconds, bool preview, string? mode)
     {
         if (!control.TryMotion.IsEnabled) throw new InvalidOperationException(control.Message.Text);
-        bool dual = mode == "--dual-cues", wrap = mode == "--wrap-cues", fast = mode == "--fast-cues";
+        bool typewriter = mode == "--typewriter-cues";
+        bool dual = mode == "--dual-cues", wrap = mode == "--wrap-cues" || typewriter, fast = mode == "--fast-cues";
         using var sample = Process.Start(new ProcessStartInfo(exe, "--motion --motion-check " + mode)
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
         try
@@ -122,6 +123,8 @@ internal static class Program
             if (!PostMessage(new WindowInteropHelper(control).Handle, NativeMethods.HotkeyMessage, 1, 0))
                 throw new InvalidOperationException("Toggle failed");
             var passes = new List<string>();
+            var prefixes = new HashSet<string>();
+            int partialFrames = 0;
             string previous = "", last = "";
             long started = 0, staleSince = -1, worst = 0;
             int gaps = 0;
@@ -144,9 +147,9 @@ internal static class Program
                 }
                 string key = source switch
                 {
-                    Sunset => "wrap-sunset",
+                    Sunset => typewriter ? "typewriter-sunset" : "wrap-sunset",
                     Sunrise => "wrap-sunrise",
-                    Harbor => "wrap-harbor",
+                    Harbor => typewriter ? "typewriter-harbor" : "wrap-harbor",
                     "Wait here." when lower == "もうすぐ電車が来ます。" => "dual-train",
                     "Wait here." when lower == "ここで少し休もう。" => "dual-rest",
                     "Wait here." when lower.Length == 0 => "dual-single",
@@ -157,8 +160,12 @@ internal static class Program
                     "もうすぐ電車が来ます。" => "train",
                     "The last train" => box.Left + box.Width / 2 < area.Left + area.Width / 2 ? "left" : "right",
                     "" => "blank",
+                    _ when typewriter && Sunset.StartsWith(source, StringComparison.Ordinal) => "typing-en",
+                    _ when typewriter && Harbor.StartsWith(source, StringComparison.Ordinal) => "typing-ja",
                     _ => throw new Exception($"Unexpected fixture text: {source} / {lower}")
                 };
+                bool typing = key is "typing-en" or "typing-ja";
+                if (typing) prefixes.Add(source);
                 long now = clock.ElapsedMilliseconds;
                 if (previous != key)
                 {
@@ -192,6 +199,9 @@ internal static class Program
                 }
                 string state = control.State.Text + labels;
                 if (state != last) Log(last = state);
+                // There is a blank interval before each typewriter sentence.
+                // Any label while letters are still appearing is a premature translation.
+                if (typing && labels.Length != 0) partialFrames++;
                 if (held && source == "Wait here." && !firstFound)
                     throw new Exception("Changing the lower line interrupted the upper one.");
                 held = source == "Wait here." && firstFound;
@@ -220,20 +230,33 @@ internal static class Program
             string history = control.Recent.Text;
             Log("History " + history.Replace("\n", " | "));
             int passed = dual || wrap ? passes.Count : passes.Distinct().Count();
-            Log($"Matched {passed}/{(dual ? 6 : 5)}. Longest stale interval {worst} ms. Gaps {gaps}.");
+            int expected = typewriter ? 4 : dual ? 6 : 5;
+            Log($"Matched {passed}/{expected}. Longest stale interval {worst} ms. Gaps {gaps}.");
             if (dual)
             {
                 if (!passes.SequenceEqual(["dual-train", "dual-rest", "dual-single", "blank", "boat", "blank"]))
                     throw new Exception("Expected two lines, replacement, one line, blank, new line and blank.");
                 CheckHistory(history, ["Wait here.", "もうすぐ電車が来ます。", "ここで少し休もう。", "もうすぐ船が出るよ。"]);
             }
-            if (wrap)
+            if (typewriter)
+            {
+                Log($"Observed {prefixes.Count} distinct prefixes, {partialFrames} premature overlay frames.");
+                foreach (var first in new[] { "Meet me at the", "夜が明けたら、" })
+                    if (!prefixes.Contains(first) ||
+                        !prefixes.Any(s => s.Length < first.Length && first.StartsWith(s, StringComparison.Ordinal)) ||
+                        !prefixes.Any(s => s.Length > first.Length && s.StartsWith(first, StringComparison.Ordinal)))
+                        throw new Exception("Did not observe both rows being typed and the pause between them.");
+                if (partialFrames != 0 || !passes.SequenceEqual(["typewriter-sunset", "blank", "typewriter-harbor", "blank"]))
+                    throw new Exception("Expected only complete English and Japanese sentences separated by blanks.");
+                CheckHistory(history, [Sunset, Harbor]);
+            }
+            else if (wrap)
             {
                 if (!passes.SequenceEqual(["wrap-sunset", "wrap-sunrise", "blank", "wrap-harbor", "blank"]))
                     throw new Exception("Expected two English sentences, blank, one Japanese sentence and blank.");
                 CheckHistory(history, [Sunset, Sunrise, Harbor]);
             }
-            if (seconds >= (fast ? 11 : 17) && (passed < 5 || gaps != 0 || worst > 600))
+            if (seconds >= (fast ? 11 : 17) && (passed < expected || gaps != 0 || worst > 600))
                 throw new Exception("Timeline missed, interrupted or stale.");
             if (mode == null && seconds is >= 17 and <= 20 && history.Split("The last train").Length != 2)
                 throw new Exception("Moving a line should keep one history entry.");
@@ -276,7 +299,7 @@ internal static class Program
         }
         var preview = new RenderTargetBitmap(rect.Width, rect.Height, 96, 96, PixelFormats.Pbgra32);
         preview.Render(drawing);
-        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion06", AppContext.BaseDirectory);
+        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion07", AppContext.BaseDirectory);
         Directory.CreateDirectory(folder);
         var png = new PngBitmapEncoder();
         png.Frames.Add(BitmapFrame.Create(preview));

@@ -23,6 +23,7 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        App.UseBundledOcr();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var focus = new Focus();
         var control = new ControlWindow(focus)
@@ -37,13 +38,13 @@ internal static class Program
         {
             control.ContentRendered -= Once;
             int result = 0;
-            try { await Run(control, focus, Path.GetFullPath(args.Single())); }
+            try { await Run(control, focus, Path.GetFullPath(args[0]), args.Contains("--offscreen")); }
             catch (Exception error) { Console.Error.WriteLine(error); result = 1; }
             finally { control.Close(); app.Shutdown(result); }
         }
     }
 
-    private static async Task Run(ControlWindow control, Focus focus, string exe)
+    private static async Task Run(ControlWindow control, Focus focus, string exe, bool offscreen)
     {
         var clock = Stopwatch.StartNew();
         TranslationOverlay? Overlay() => Application.Current.Windows.OfType<TranslationOverlay>().FirstOrDefault(o => o.IsVisible);
@@ -80,9 +81,34 @@ internal static class Program
 
         if (!control.TrySample.IsEnabled) throw new InvalidOperationException(control.Message.Text);
         var samples = new List<Process>();
+        async Task WaitForFixturePaint(nint handle)
+        {
+            if (!offscreen) return;
+            // A hidden WPF fixture can return a blank or the previous page on its first
+            // PrintWindow calls. Establish a stable input before testing an explicit
+            // toggle. A real frame change after the toggle must still revoke consent.
+            byte[]? previous = null;
+            for (int i = 0; i < 16; i++)
+            {
+                await Task.Delay(150);
+                var target = WindowTarget.Identify(handle);
+                if (!samples.Any(p => !p.HasExited && p.Id == target.ProcessId && p.MainWindowHandle == handle))
+                    throw new InvalidOperationException("Test fixture closed before rendering.");
+                if (WindowCapture.ClientArea(handle) is not { } area) break;
+                using var frame = await WindowCapture.ReadAsync(handle, area, default);
+                if (frame == null) { previous = null; continue; }
+                using var png = new MemoryStream();
+                frame.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+                var pixels = png.ToArray();
+                if (previous != null && pixels.AsSpan().SequenceEqual(previous)) return;
+                previous = pixels;
+            }
+            throw new TimeoutException("Offscreen test fixture did not produce two stable frames.");
+        }
+
         async Task<nint> NewSample()
         {
-            var process = Process.Start(new ProcessStartInfo(exe, "--sample")
+            var process = Process.Start(new ProcessStartInfo(exe, offscreen ? "--sample --window-check" : "--sample")
                 { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
             samples.Add(process);
             await Wait("sample ready", () =>
@@ -91,7 +117,7 @@ internal static class Program
                 return process.MainWindowHandle != 0 && WindowTarget.Identify(process.MainWindowHandle).ProcessId == process.Id;
             });
             var handle = process.MainWindowHandle;
-            int offset = samples.Count == 1 ? 50 : -9000;
+            int offset = samples.Count == 1 ? (offscreen ? -12000 : 50) : -9000;
             if (!NativeMethods.SetWindowPos(handle, NativeMethods.TopmostWindow, offset, offset, 0, 0, 0x11))
                 throw new InvalidOperationException("Cannot position test window.");
             await Task.Delay(500);
@@ -102,6 +128,7 @@ internal static class Program
             var a = await NewSample();
             var b = await NewSample();
             focus.Foreground = a;
+            await WaitForFixturePaint(a);
             Toggle();
             await Wait("English on first page", () => Labels().Contains("站"));
             await Wait("Japanese on first page", () => Labels().Split(" | ").Any(t =>
@@ -132,6 +159,7 @@ internal static class Program
             if (Labels().Contains("站")) throw new Exception("Stale page");
             focus.Foreground = b;
             await Wait("unselected B has no overlay", () => Overlay() == null, 1800);
+            await WaitForFixturePaint(b);
             Toggle();
             await Wait("independent window B", () => Labels().Contains("站") && control.Count.Text.Contains("2"));
             focus.Foreground = a;
@@ -152,6 +180,7 @@ internal static class Program
             await Wait("no override across visits", () => Overlay() == null && control.State.Text.Contains("登录"), 1800);
             await Task.Delay(550);
             if (Overlay() != null || !control.State.Text.Contains("登录")) throw new Exception("Stale private override");
+            await WaitForFixturePaint(a);
             Toggle();
             await Wait("resume sensitive page explicitly", () => Overlay() != null);
             Toggle();

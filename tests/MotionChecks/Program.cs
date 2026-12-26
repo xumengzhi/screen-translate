@@ -23,6 +23,7 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        App.UseBundledOcr();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var focus = new Focus();
         var control = new ControlWindow(focus)
@@ -37,16 +38,63 @@ internal static class Program
         {
             control.ContentRendered -= Once;
             int result = 0;
-            try { await Run(control, focus, Path.GetFullPath(args[0]), int.Parse(args[1]), args.Contains("--preview"), args.Contains("--fast-cues")); }
+            try
+            {
+                string? mode = args.SingleOrDefault(a => a is "--fast-cues" or "--dual-cues" or "--wrap-cues");
+                await Run(control, focus, Path.GetFullPath(args[0]), int.Parse(args[1]), args.Contains("--preview"), mode);
+            }
             catch (Exception error) { Console.Error.WriteLine(error); result = 1; }
             finally { control.Close(); app.Shutdown(result); }
         }
     }
 
-    private static async Task Run(ControlWindow control, Focus focus, string exe, int seconds, bool preview, bool fast)
+    private const string Sunset = "Meet me at the station before sunset.";
+    private const string Sunrise = "Meet me at the bridge before sunrise.";
+    private const string Harbor = "夜が明けたら、港で会おう。";
+
+    private static bool Matches(string source, string text) => source switch
+    {
+        Sunset => text.Contains("站") && (text.Contains("落") || text.Contains("黄昏") || text.Contains("下山") || text.Contains("天黑")),
+        Sunrise => text.Contains("桥") && (text.Contains("日出") || text.Contains("升") || text.Contains("天亮") || text.Contains("黎明") || text.Contains("破晓")),
+        Harbor => (text.Contains("港") || text.Contains("码头")) && (text.Contains("见") || text.Contains("会") || text.Contains("碰头")),
+        "Wait here." => text.Contains("等") || text.Contains("候"),
+        "We need to leave now." => text.Contains("离开") || text.Contains("走") || text.Contains("出发"),
+        "もうすぐ船が出るよ。" => text.Contains("船"),
+        "ここで少し休もう。" => text.Contains("休息") || text.Contains("歇"),
+        "Meet me at the station." => text.Contains("站"),
+        "もうすぐ電車が来ます。" => text.Contains("车") && (text.Contains("来") || text.Contains("到")),
+        "The last train" => text.Contains("车") && (text.Contains("末") || text.Contains("最后")),
+        _ => false
+    };
+
+    private static bool CoversBothRows(Border label, Point center, Rect upper, Rect lower)
+    {
+        if (upper.IsEmpty || lower.IsEmpty) return false;
+        static Point Middle(Rect box) => new(box.X + box.Width / 2, box.Y + box.Height / 2);
+        var bounds = new Rect(label.PointToScreen(new Point()), label.PointToScreen(new Point(label.ActualWidth, label.ActualHeight)));
+        var expected = Middle(Rect.Union(upper, lower));
+        return bounds.Contains(Middle(upper)) && bounds.Contains(Middle(lower))
+            && (center - expected).Length < Math.Min(upper.Height, lower.Height) / 2;
+    }
+
+    private static void CheckHistory(string history, string[] expected)
+    {
+        var entries = history.Split("\n\n");
+        if (entries.Length != expected.Length)
+            throw new Exception($"Expected one history item per sentence, got {entries.Length} instead of {expected.Length}.");
+        for (int i = 0; i < expected.Length; i++)
+        {
+            var pair = entries[i].Split('\n');
+            if (pair.Length != 2 || pair[0] != expected[i] || !Matches(expected[i], pair[1]))
+                throw new Exception($"Missing, misordered or incorrect history item {i + 1}.");
+        }
+    }
+
+    private static async Task Run(ControlWindow control, Focus focus, string exe, int seconds, bool preview, string? mode)
     {
         if (!control.TryMotion.IsEnabled) throw new InvalidOperationException(control.Message.Text);
-        using var sample = Process.Start(new ProcessStartInfo(exe, "--motion --motion-check" + (fast ? " --fast-cues" : ""))
+        bool dual = mode == "--dual-cues", wrap = mode == "--wrap-cues", fast = mode == "--fast-cues";
+        using var sample = Process.Start(new ProcessStartInfo(exe, "--motion --motion-check " + mode)
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
         try
         {
@@ -62,34 +110,54 @@ internal static class Program
                 throw new InvalidOperationException("Test window unavailable");
             var area = WindowCapture.ClientArea(handle)!.Value;
             var root = AutomationElement.FromHandle(handle);
-            var fixture = root.FindFirst(TreeScope.Descendants,
-                new PropertyCondition(AutomationElement.AutomationIdProperty, "Subtitle"))
-                ?? throw new Exception("Cannot inspect the sample timeline");
+            AutomationElement Find(string id) => root.FindFirst(TreeScope.Descendants,
+                new PropertyCondition(AutomationElement.AutomationIdProperty, id))
+                ?? throw new Exception($"Cannot inspect {id}. Rebuild the animation with this version of the tests.");
+            var fixture = Find("Subtitle");
+            var second = wrap ? Find("Continuation") : dual ? Find("LowerSubtitle") : null;
             Console.WriteLine($"Sample {area.Width}x{area.Height}");
             var clock = Stopwatch.StartNew();
             void Log(string message) => Console.WriteLine($"{clock.ElapsedMilliseconds,6} ms {message}");
             focus.Foreground = handle;
             if (!PostMessage(new WindowInteropHelper(control).Handle, NativeMethods.HotkeyMessage, 1, 0))
                 throw new InvalidOperationException("Toggle failed");
-            var passes = new HashSet<string>();
+            var passes = new List<string>();
             string previous = "", last = "";
             long started = 0, staleSince = -1, worst = 0;
             int gaps = 0;
-            bool visible = false;
+            bool visible = false, held = false;
 
             while (clock.Elapsed.TotalSeconds < seconds)
             {
+                if (WindowCapture.ClientArea(handle) != area)
+                    throw new Exception("Animation moved, resized or minimized during the test. Retry on an idle desktop.");
                 var source = fixture.Current.Name;
                 var box = fixture.Current.BoundingRectangle;
+                string lower = second?.Current.Name ?? "";
+                var lowerBox = second?.Current.BoundingRectangle ?? Rect.Empty;
+                if (wrap)
+                {
+                    // UI Automation properties are separate reads. Retry a transition
+                    // caught between two frames instead of inventing a partial sentence.
+                    if (source != fixture.Current.Name || lower != second!.Current.Name) continue;
+                    if (lower.Length > 0) source += (source.EndsWith('、') ? "" : " ") + lower;
+                }
                 string key = source switch
                 {
+                    Sunset => "wrap-sunset",
+                    Sunrise => "wrap-sunrise",
+                    Harbor => "wrap-harbor",
+                    "Wait here." when lower == "もうすぐ電車が来ます。" => "dual-train",
+                    "Wait here." when lower == "ここで少し休もう。" => "dual-rest",
+                    "Wait here." when lower.Length == 0 => "dual-single",
                     "We need to leave now." => "leave",
                     "もうすぐ船が出るよ。" => "boat",
                     "ここで少し休もう。" => "rest",
                     "Meet me at the station." => "station",
                     "もうすぐ電車が来ます。" => "train",
                     "The last train" => box.Left + box.Width / 2 < area.Left + area.Width / 2 ? "left" : "right",
-                    _ => "blank"
+                    "" => "blank",
+                    _ => throw new Exception($"Unexpected fixture text: {source} / {lower}")
                 };
                 long now = clock.ElapsedMilliseconds;
                 if (previous != key)
@@ -97,11 +165,11 @@ internal static class Program
                     started = now;
                     previous = key;
                     visible = false;
-                    Log($"Source {key} {box}");
+                    Log($"Source {key} {box}" + (lower.Length > 0 ? $" / {lowerBox}" : ""));
                 }
                 var surface = Application.Current.Windows.OfType<TranslationOverlay>().FirstOrDefault(o => o.IsVisible);
                 string labels = "";
-                bool matched = false;
+                bool firstFound = false, secondFound = false, stale = false;
                 if (surface?.Content is Canvas canvas)
                 {
                     foreach (Border label in canvas.Children.OfType<Border>())
@@ -109,30 +177,34 @@ internal static class Program
                         string text = ((TextBlock)((Viewbox)label.Child).Child).Text;
                         var point = label.PointToScreen(new Point(label.ActualWidth / 2, label.ActualHeight / 2));
                         labels += $" {text} ({point.X - area.Left:0},{point.Y - area.Top:0})";
-                        bool correct = key switch
+                        // Each sentence accepts exactly one translation. A missing result can be
+                        // warming up, but an extra or misplaced result is already stale.
+                        if (wrap)
                         {
-                            "leave" => text.Contains("离开") || text.Contains("走") || text.Contains("出发"),
-                            "boat" => text.Contains("船"),
-                            "rest" => text.Contains("休息") || text.Contains("歇"),
-                            "station" => text.Contains("站"),
-                            "train" => text.Contains("车") && (text.Contains("来") || text.Contains("到")),
-                            "left" or "right" => text.Contains("车") && (text.Contains("末") || text.Contains("最后")),
-                            _ => false
-                        };
-                        matched |= correct && !box.IsEmpty && box.Contains(point);
+                            if (!firstFound && CoversBothRows(label, point, box, lowerBox) && Matches(source, text))
+                                firstFound = secondFound = true;
+                            else stale = true;
+                        }
+                        else if (!firstFound && box.Contains(point) && Matches(source, text)) firstFound = true;
+                        else if (!secondFound && lowerBox.Contains(point) && Matches(lower, text)) secondFound = true;
+                        else stale = true;
                     }
                 }
                 string state = control.State.Text + labels;
                 if (state != last) Log(last = state);
-                if (key == "blank") matched = labels.Length == 0;
+                if (held && source == "Wait here." && !firstFound)
+                    throw new Exception("Changing the lower line interrupted the upper one.");
+                held = source == "Wait here." && firstFound;
+                bool matched = !stale && (source.Length == 0 || firstFound) && (lower.Length == 0 || secondFound);
                 if (matched && !visible)
                 {
                     visible = true;
                     Log($"PASS {key} in {now - started} ms");
-                    if (passes.Add(key) && preview && surface != null) await SaveSampleAsync(handle, surface, key);
+                    if (preview && surface != null && !passes.Contains(key)) await SaveSampleAsync(handle, surface, key);
+                    passes.Add(key);
                 }
                 if (visible && !matched) { gaps++; visible = false; }
-                if (!matched && labels.Length > 0)
+                if (stale)
                 {
                     if (staleSince < 0) staleSince = now;
                     worst = Math.Max(worst, now - staleSince);
@@ -147,10 +219,23 @@ internal static class Program
             control.Replay.IsExpanded = true;
             string history = control.Recent.Text;
             Log("History " + history.Replace("\n", " | "));
-            Log($"Matched {passes.Count}/5. Longest stale interval {worst} ms. Gaps {gaps}.");
-            if (seconds >= (fast ? 11 : 17) && (passes.Count < 5 || gaps != 0 || worst > 600))
+            int passed = dual || wrap ? passes.Count : passes.Distinct().Count();
+            Log($"Matched {passed}/{(dual ? 6 : 5)}. Longest stale interval {worst} ms. Gaps {gaps}.");
+            if (dual)
+            {
+                if (!passes.SequenceEqual(["dual-train", "dual-rest", "dual-single", "blank", "boat", "blank"]))
+                    throw new Exception("Expected two lines, replacement, one line, blank, new line and blank.");
+                CheckHistory(history, ["Wait here.", "もうすぐ電車が来ます。", "ここで少し休もう。", "もうすぐ船が出るよ。"]);
+            }
+            if (wrap)
+            {
+                if (!passes.SequenceEqual(["wrap-sunset", "wrap-sunrise", "blank", "wrap-harbor", "blank"]))
+                    throw new Exception("Expected two English sentences, blank, one Japanese sentence and blank.");
+                CheckHistory(history, [Sunset, Sunrise, Harbor]);
+            }
+            if (seconds >= (fast ? 11 : 17) && (passed < 5 || gaps != 0 || worst > 600))
                 throw new Exception("Timeline missed, interrupted or stale.");
-            if (!fast && seconds is >= 17 and <= 20 && history.Split("The last train").Length != 2)
+            if (mode == null && seconds is >= 17 and <= 20 && history.Split("The last train").Length != 2)
                 throw new Exception("Moving a line should keep one history entry.");
             sample.CloseMainWindow();
             await Task.Delay(500);
@@ -170,14 +255,13 @@ internal static class Program
     private static async Task SaveSampleAsync(nint sample, TranslationOverlay surface, string name)
     {
         // A deterministic UI preview, composed entirely from the synthetic test process.
-        var rect = WindowCapture.ClientArea(sample)!.Value;
+        if (WindowCapture.ClientArea(sample) is not { } rect || surface.Content is not FrameworkElement view) return;
         using var source = await WindowCapture.ReadAsync(sample, rect, default);
-        if (source == null) return;
+        if (source == null || surface.Content != view || !surface.IsVisible) return;
         using var stream = new MemoryStream();
         source.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
         stream.Position = 0;
         var bitmap = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-        var view = (FrameworkElement)surface.Content;
         view.UpdateLayout();
         var size = new Rect(0, 0, rect.Width, rect.Height);
         var drawing = new DrawingVisual();
@@ -192,7 +276,7 @@ internal static class Program
         }
         var preview = new RenderTargetBitmap(rect.Width, rect.Height, 96, 96, PixelFormats.Pbgra32);
         preview.Render(drawing);
-        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion04", AppContext.BaseDirectory);
+        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion06", AppContext.BaseDirectory);
         Directory.CreateDirectory(folder);
         var png = new PngBitmapEncoder();
         png.Frames.Add(BitmapFrame.Create(preview));

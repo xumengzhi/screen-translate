@@ -15,11 +15,12 @@ internal static partial class ScreenOcr
 {
     private const string TesseractOverride = "SCREEN_TRANSLATE_TESSERACT";
     internal static async Task<IReadOnlyList<ScreenText>> ReadImageAsync(
-        MemoryStream image, Rectangle bounds, CancellationToken token, bool japanese = true)
+        MemoryStream image, Rectangle bounds, CancellationToken token, bool japanese = true,
+        bool separateBlocks = false)
     {
         token.ThrowIfCancellationRequested();
         var executable = FindTesseract();
-        string output = await RecognizeImageAsync(executable, image, japanese, token).ConfigureAwait(false);
+        string output = await RecognizeImageAsync(executable, image, japanese, token, separateBlocks).ConfigureAwait(false);
         var lines = ReadTextLines(output, bounds);
         // A second full-resolution pass costs memory. Restrict it to empty, small frames.
         if (lines.Count != 0 || !japanese || (long)bounds.Width * bounds.Height > 1920 * 1200)
@@ -113,7 +114,8 @@ internal static partial class ScreenOcr
         throw new InvalidOperationException($"找不到 Tesseract。请安装英文 OCR 组件，或设置 {TesseractOverride}。");
     }
 
-    private static async Task<string> RecognizeImageAsync(string executable, MemoryStream image, bool japanese, CancellationToken token)
+    private static async Task<string> RecognizeImageAsync(string executable, MemoryStream image, bool japanese,
+        CancellationToken token, bool separateBlocks = false)
     {
         token.ThrowIfCancellationRequested();
 
@@ -129,10 +131,10 @@ internal static partial class ScreenOcr
             StandardErrorEncoding = Encoding.UTF8
         };
 
-        // The sparse layout detector drops short Japanese labels. Use horizontal rows
-        // for bilingual input and split widely spaced controls again in ReadTextLines.
+        // Keep short Japanese labels together on ordinary pages. Independently located
+        // captions may switch languages between lines, so avoid a shared paragraph.
         string[] options = japanese
-            ? ["-l", "jpn+eng", "--psm", "6", "-c", "textord_use_cjk_fp_model=1", "-c", "textord_noise_rejrows=0"]
+            ? ["-l", "jpn+eng", "--psm", separateBlocks ? "11" : "6", "-c", "textord_use_cjk_fp_model=1", "-c", "textord_noise_rejrows=0"]
             : ["-l", "eng", "--psm", "11"];
         string[] arguments = ["stdin", "stdout", .. options, "-c", "tessedit_create_tsv=1"];
         foreach (string argument in arguments)

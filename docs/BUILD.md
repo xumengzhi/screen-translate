@@ -1,4 +1,4 @@
-# 从源码构建 Windows 动态字幕实验版 04
+# 从源码构建 Windows 整句字幕实验版 06
 
 在 Windows x64 上从仓库根目录执行以下命令。只想看界面或检查源码时，完成第 1 步即可。需要本地识别和翻译时，再准备依赖并生成本机试用包。
 
@@ -14,7 +14,7 @@ dotnet run --project .\tests\SubtitleChecks -c Release
 dotnet run --project .\tests\StrokeChecks -c Release
 ```
 
-以上命令不需要下载翻译模型。运行 `dotnet run --project .\src\ScreenTranslate.WindowLab -c Release --no-build -- --motion` 可以单独查看模拟动态字幕。此窗口只播放测试素材。
+以上命令不需要下载翻译模型。运行 `dotnet run --project .\src\ScreenTranslate.WindowLab -c Release --no-build -- --motion --showcase` 可以单独查看 40 秒英日字幕原画面。将 `--showcase` 换成 `--wrap-cues`、`--dual-cues`、`--fast-cues` 可分别查看长句折行、两句独立对白和快速切句。只传 `--motion` 可看单行字幕移位。此窗口只播放测试素材。
 
 ## 2. 准备模型与识别器
 
@@ -73,12 +73,12 @@ hymt3\LICENSE-llama.cpp-b13332.txt
 运行下列命令核对本次构建的校验值，解压至新目录。打包时间、SDK 版本等可能改变 ZIP 的散列。
 
 ```powershell
-$zip = '.\artifacts\ScreenTranslate-Motion-Lab-04-win-x64.zip'
+$zip = '.\artifacts\ScreenTranslate-Motion-Lab-06-win-x64.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {
     throw 'ZIP SHA-256 mismatch'
 }
-$app = '.\artifacts\Motion-Lab-04'
+$app = '.\artifacts\Motion-Lab-06'
 if (Test-Path -LiteralPath $app) { throw 'Choose a new extraction directory' }
 Expand-Archive -LiteralPath $zip -DestinationPath $app
 & "$app\ScreenTranslate.WindowLab.exe"
@@ -91,10 +91,23 @@ Expand-Archive -LiteralPath $zip -DestinationPath $app
 退出其他占用 `Ctrl + Shift + F9` 的实例，也关闭第 3 步启动的主程序。使用空闲的 Windows 桌面，在同一 PowerShell 窗口执行以下命令。
 
 ```powershell
+.\tests\Test-Motion.ps1 -AppDirectory $app -Wrap
+.\tests\Test-Motion.ps1 -AppDirectory $app -Dual
 .\tests\Test-Motion.ps1 -AppDirectory $app
 .\tests\Test-Motion.ps1 -AppDirectory $app -Fast -Seconds 12
+.\tests\Test-Window.ps1 -AppDirectory $app -Offscreen
 ```
 
-测试会构建宿主，临时链接解压目录的识别器和翻译引擎，再用合成动画检查译文出现、换句、移位与消失。真实游戏、视频播放器和硬件兼容性还需单独验证。
+测试会构建宿主，临时链接解压目录的识别器和翻译引擎，再用包内程序播放合成动画。前四项分别验证整句翻译、双行独立更新、单行移位和快速换句。最后一项验证静态页面及窗口切换，`-Offscreen` 将两个测试窗口放到屏幕外，无法据此判断真实鼠标点击是否穿透。请逐项运行，避免争用快捷键。
+
+只验证 OCR 时，可跳过模型加载。在仓库根目录生成合成素材，再检查四档缩放下的文字和位置。
+
+```powershell
+.\tests\New-JapaneseProbes.ps1
+.\tests\New-MixedFrames.ps1
+dotnet run --project .\tests\MotionOcrChecks -c Release -- "$app\ocr"
+```
+
+也可将最后一个参数换成已准备好的 `artifacts\benchmarks\bilingual\ocr`。真实游戏、视频播放器和硬件兼容性还需单独验证。
 
 本页说明的是**本地构建**。`artifacts` 不进入源码版本库。依赖校验用于固定输入，不能替代对模型、OCR 随附动态库和其他二进制组件再分发条款的审核。

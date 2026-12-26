@@ -5,9 +5,14 @@ param(
     [string]$RuntimeDirectory = $AppDirectory,
     [ValidateRange(4,600)][int]$Seconds = 19,
     [switch]$Preview,
-    [switch]$Fast
+    [switch]$Fast,
+    [switch]$Dual,
+    [switch]$Wrap
 )
 $ErrorActionPreference = 'Stop'
+if (($Dual -or $Wrap) -and ($Fast -or ($Dual -and $Wrap) -or $Seconds -ne 19)) {
+    throw 'Use -Dual or -Wrap on its own with the default 19-second run.'
+}
 $project = Join-Path $PSScriptRoot 'MotionChecks'
 $exe = (Resolve-Path -LiteralPath (Join-Path $AppDirectory 'ScreenTranslate.WindowLab.exe')).ProviderPath
 $cache = Join-Path $env:USERPROFILE '.nuget\packages'
@@ -28,6 +33,8 @@ try {
     }
     $options = @($exe, $Seconds)
     if ($Fast) { $options += '--fast-cues' }
+    if ($Dual) { $options += '--dual-cues' }
+    if ($Wrap) { $options += '--wrap-cues' }
     if ($Preview) { $options += '--preview' }
     & $DotNetPath (Join-Path $bin 'MotionChecks.dll') @options
     if ($LASTEXITCODE) { throw 'Motion checks failed.' }

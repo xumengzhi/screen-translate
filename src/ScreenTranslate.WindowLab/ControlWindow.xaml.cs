@@ -29,7 +29,7 @@ public partial class ControlWindow : Window
     private readonly Forms.NotifyIcon tray = new()
     {
         Icon = System.Drawing.SystemIcons.Application,
-        Text = "屏幕翻译 · 动态字幕 04", Visible = true
+        Text = "屏幕翻译 · 整句字幕 06", Visible = true
     };
     private HwndSource? source;
     private WindowLifetime? lifetime;
@@ -48,6 +48,7 @@ public partial class ControlWindow : Window
     {
         this.desktop = desktop;
         InitializeComponent();
+        Activated += (_, _) => { if (Replay.IsExpanded) RefreshReplay(); };
         watch.Tick += (_, _) => Refresh();
         tray.DoubleClick += (_, _) => { WindowState = WindowState.Normal; Activate(); };
     }
@@ -326,12 +327,15 @@ public partial class ControlWindow : Window
 
     private void ClearReplay(object sender, RoutedEventArgs e) => Recent.Text = "";
 
-    private void ShowReplay(object sender, RoutedEventArgs e)
+    private void ShowReplay(object sender, RoutedEventArgs e) => RefreshReplay();
+
+    private void RefreshReplay()
     {
         var rows = lastSelection?.History.History;
         Recent.Text = rows is { Count: > 0 }
-            ? string.Join("\n\n", rows.Reverse().Select(row => row.Source + "\n" + (row.Translation ?? "暂无译文")))
+            ? string.Join("\n\n", rows.Select(row => row.Source + "\n" + (row.Translation ?? "暂无译文")))
             : "还没有字幕记录。停止翻译或关闭窗口后，记录会清空。";
+        ReplayScroll.ScrollToEnd();
     }
 
     private void StopAllWindows(object sender, RoutedEventArgs e)
@@ -347,7 +351,7 @@ public partial class ControlWindow : Window
         TryMotion.IsEnabled = TrySample.IsEnabled = false;
         try
         {
-            using var process = Process.Start(new ProcessStartInfo(Environment.ProcessPath!, sender == TryMotion ? "--motion" : "--sample")
+            using var process = Process.Start(new ProcessStartInfo(Environment.ProcessPath!, sender == TryMotion ? "--motion --showcase" : "--sample")
                 { UseShellExecute = false }) ?? throw new InvalidOperationException();
             for (int i = 0; i < 40 && !closed; i++)
             {

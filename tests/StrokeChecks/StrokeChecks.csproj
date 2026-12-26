@@ -8,6 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
-    <Compile Include="../../src/ScreenTranslate.WindowLab/GlyphStamp.cs" Link="GlyphStamp.cs" />
+    <ProjectReference Include="../../src/ScreenTranslate.WindowLab/ScreenTranslate.WindowLab.csproj" />
   </ItemGroup>
 </Project>

@@ -1,8 +1,9 @@
 [CmdletBinding()]
 param(
     [string]$DotNetPath = 'dotnet',
-    [string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-06'),
-    [switch]$Offscreen
+    [string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-07'),
+    [switch]$Offscreen,
+    [switch]$Natural
 )
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot 'WindowChecks'
@@ -23,6 +24,7 @@ try {
     }
     $options = @($exe)
     if ($Offscreen) { $options += '--offscreen' }
+    if ($Natural) { $options += '--natural' }
     & $DotNetPath (Join-Path $bin 'WindowChecks.dll') @options
     if ($LASTEXITCODE) { throw 'Window checks failed.' }
 }

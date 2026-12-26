@@ -2,7 +2,7 @@
 using namespace System.Windows.Automation
 
 [CmdletBinding()]
-param([string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-06'))
+param([string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-07'))
 
 # Only inspect our own offscreen animation. No foreground switch, input, OCR or model.
 $ErrorActionPreference = 'Stop'
@@ -15,7 +15,7 @@ function Test-ShowcaseRow([string]$id, [string]$expected) {
     if (!$row) { return !$expected }
     if ($row.Current.ProcessId -ne $sample.Id) { throw 'Unexpected caption owner' }
     $rect = $row.Current.BoundingRectangle
-    if (!$expected) { return !$row.Current.Name -and $rect.IsEmpty }
+    if (!$expected) { return !$row.Current.Name -and ($rect.IsEmpty -or $id -eq 'Continuation') }
     return $row.Current.Name -ceq $expected -and !$rect.IsEmpty
 }
 
@@ -53,14 +53,20 @@ try {
         throw 'Unexpected showcase window'
     }
     $clock.Restart()
-    Wait-ShowcaseCue     0 'Meet me at the' 'station before sunset.' ''
-    Wait-ShowcaseCue  6000 'Meet me at the' 'bridge before sunrise.' ''
+    Wait-ShowcaseCue  1500 'Meet me at the' '' ''
+    Wait-ShowcaseCue  4100 'Meet me at the' 'station before sunset.' ''
+    Wait-ShowcaseCue  8000 '' '' ''
+    Wait-ShowcaseCue 11200 '夜が明けたら、' '' ''
     Wait-ShowcaseCue 13000 '夜が明けたら、' '港で会おう。' ''
+    Wait-ShowcaseCue 18000 '' '' ''
     Wait-ShowcaseCue 20000 'Wait here.' '' 'もうすぐ電車が来ます。'
     Wait-ShowcaseCue 26000 'Wait here.' '' 'ここで少し休もう。'
     Wait-ShowcaseCue 30000 'Wait here.' '' ''
     Wait-ShowcaseCue 35000 'もうすぐ船が出るよ。' '' ''
     Wait-ShowcaseCue 40000 'Meet me at the' 'station before sunset.' ''
+    Wait-ShowcaseCue 46000 'Meet me at the' 'bridge before sunrise.' ''
+    Wait-ShowcaseCue 53000 '夜が明けたら、' '港で会おう。' ''
+    Wait-ShowcaseCue 61500 'Meet me at the' '' ''
 }
 finally {
     if (!$sample.HasExited) {

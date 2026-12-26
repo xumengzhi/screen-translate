@@ -23,6 +23,7 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.Contains("--natural")) return NaturalChecks.RunAsync().GetAwaiter().GetResult();
         App.UseBundledOcr();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var focus = new Focus();

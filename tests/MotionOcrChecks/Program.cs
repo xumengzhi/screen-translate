@@ -13,6 +13,7 @@ using Imaging = System.Windows.Media.Imaging;
 string artifacts = Path.GetFullPath("../../../../../artifacts", AppContext.BaseDirectory);
 string ocr = args.Length > 0 ? Path.GetFullPath(args[0]) : new[]
 {
+    Path.Combine(artifacts, "Motion-Lab-08", "ocr"),
     Path.Combine(artifacts, "Motion-Lab-07", "ocr"),
     Path.Combine(artifacts, "Motion-Lab-06", "ocr"),
     Path.Combine(artifacts, "Motion-Lab-05", "ocr"),

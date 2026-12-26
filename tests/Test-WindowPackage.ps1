@@ -1,6 +1,6 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([string]$Unpacked = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-07'))
+param([string]$Unpacked = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-08'))
 
 # Interactive desktop. No typing or screen capture from the test. Only invoke our own controls.
 $ErrorActionPreference = 'Stop'

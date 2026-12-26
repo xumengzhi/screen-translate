@@ -1,12 +1,12 @@
 <Window x:Class="ScreenTranslate.WindowLab.ControlWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="屏幕翻译 · 逐字对白 07" Width="544" SizeToContent="Height" ResizeMode="CanMinimize"
+        Title="屏幕翻译 · 对白语境 08" Width="544" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" Background="#FFFCF6" Foreground="#163F35"
         FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
     <StackPanel Margin="21,18,21,21">
         <DockPanel Margin="3,0,3,15">
-            <TextBlock Text="本机运行　·　逐字对白 07" DockPanel.Dock="Right" VerticalAlignment="Center"
+            <TextBlock Text="本机运行　·　对白语境 08" DockPanel.Dock="Right" VerticalAlignment="Center"
                        Foreground="#716351" FontSize="13"/>
             <TextBlock Text="屏幕翻译" FontWeight="Bold" FontSize="22"/>
         </DockPanel>
@@ -29,7 +29,7 @@
                     <TextBlock x:Name="Count" DockPanel.Dock="Right" Foreground="#496656" Text="已开启 0 个窗口"/>
                     <TextBlock x:Name="State" Text="准备就绪" FontWeight="Bold" AutomationProperties.AutomationId="State"/>
                 </DockPanel>
-                <TextBlock x:Name="Message" Text="点「试译动态字幕」，看看逐字出现的对白怎样译成一句中文。" AutomationProperties.AutomationId="Message"
+                <TextBlock x:Name="Message" Text="点「试译动态字幕」，看看 bank 什么时候指河岸，什么时候指银行。" AutomationProperties.AutomationId="Message"
                            TextWrapping="Wrap" Foreground="#365B51" Margin="0,5,0,0"/>
             </StackPanel>
         </Border>

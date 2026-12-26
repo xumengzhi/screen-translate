@@ -33,17 +33,22 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
     internal bool StillHere => !disposed && target.Current && desktop.Foreground == target.Handle && target.Title() == title
         && WindowCapture.ClientArea(target.Handle) == area;
 
+    // Single glyphs and impossibly wide words are often edges of the scene
+    // when the animation stops and full-page OCR resumes.
+    internal static bool PlausiblePageLine(ScreenText line) =>
+        line.Text.Length is >= 2 and <= 300 && line.Bounds.Width <= 1.6 * line.Bounds.Height * line.Text.Length;
+
     private sealed class Page(IReadOnlyList<ScreenText> lines, LineStyle?[] styles)
     {
         public readonly Dictionary<string, string?> Results = [];
-        public readonly Queue<string> Needed = new(lines.Select(line => line.Text)
-            .Where(text => text.Length <= 300 && TextPolicy.CanTranslate(text)).Distinct());
+        public readonly Queue<string> Needed = new(lines.Where(PlausiblePageLine)
+            .Select(line => line.Text).Where(TextPolicy.CanTranslate).Distinct());
         public bool Dirty = true;
 
         public Update Render()
         {
             Dirty = false;
-            var output = lines.Select(l => Results.GetValueOrDefault(l.Text) ?? l.Text).ToArray();
+            var output = lines.Select(l => PlausiblePageLine(l) ? Results.GetValueOrDefault(l.Text) ?? l.Text : l.Text).ToArray();
             if (!output.SequenceEqual(lines.Select(l => l.Text)))
                 return new Update(Phase.Display, lines, output, styles);
             return new Update(Needed.Count == 0 ? Phase.Empty : Phase.Working);
@@ -53,8 +58,8 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
     internal async Task RunAsync()
     {
         var token = lifetime.Token;
-        int misses = 0, changes = 0;
-        long lastChange = 0, nextFingerprint = 0;
+        int misses = 0;
+        long lastChange = -2000, priorChange = -2000, nextFingerprint = 0;
         bool grant = allowSensitive;
         byte[]? previous = null;
         try
@@ -69,7 +74,7 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                     current = null;
                     previous = null;
                     StopMotion();
-                    changes = 0;
+                    lastChange = priorChange = -2000;
                     grant = false;
                     if (++misses >= 3)
                     {
@@ -88,12 +93,16 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                 if (checkPage) nextFingerprint = Environment.TickCount64 + 340;
                 if (!StillHere) return;
                 bool changed = previous == null || !digest.AsSpan().SequenceEqual(previous);
+                long now = Environment.TickCount64;
+                // Slow typing has unchanged frames between letters. Count three
+                // distinct changes in a short window, not three adjacent frames.
+                bool moving = changed && now - priorChange <= 1150;
                 if (changed)
                 {
                     if (previous != null) grant = false;
                     previous = digest;
-                    lastChange = Environment.TickCount64;
-                    changes++;
+                    priorChange = lastChange;
+                    lastChange = now;
                     current = null;
                     if (!grant && TextPolicy.SensitiveTitle(title))
                     {
@@ -101,11 +110,7 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                         return;
                     }
                 }
-                else changes = 0;
-
-                // A constantly moving window will never pass the static two-frame check.
-                // Keep the subtitle path active across brief pauses in playback.
-                if (motion == null && changes >= 3)
+                if (motion == null && moving)
                 {
                     var visit = history.BeginPage(desktop.Foreground);
                     if (visit == null) return;
@@ -116,8 +121,9 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                     // Visual novels often stop moving once a line has been typed.
                     // Keep that translation until the scene changes instead of
                     // replacing it with separate page translations of each row.
-                    bool still = Environment.TickCount64 - lastChange >= 1500;
-                    if (!still || motion.KeepWhenStill)
+                    long idleMs = now - lastChange;
+                    bool still = idleMs >= 1500;
+                    if (!still || motion.KeepWhenStill(idleMs))
                     {
                         var result = motion.Step(bitmap, still);
                         if (result != null) report(this, result);
@@ -131,7 +137,9 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                 if (changed)
                 {
                     report(this, new(Phase.Reading));
-                    await Task.Delay(160, token);
+                    // After a scene change, sample across a slow keystroke before a
+                    // full page OCR pass can block the next motion observation.
+                    await Task.Delay(priorChange < 0 ? 160 : 330, token);
                     continue;
                 }
                 if (current == null)

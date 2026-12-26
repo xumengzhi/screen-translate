@@ -13,7 +13,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 if ($WindowLab) {
     $projectName = 'ScreenTranslate.WindowLab'
     $readme = Join-Path $repoRoot 'docs\testing\MOTION-LAB.md'
-    if (!$PSBoundParameters.ContainsKey('PackageName')) { $PackageName = 'ScreenTranslate-Motion-Lab-07' }
+    if (!$PSBoundParameters.ContainsKey('PackageName')) { $PackageName = 'ScreenTranslate-Motion-Lab-08' }
 } else {
     $projectName = 'ScreenTranslate.DialogueLab'
     $readme = Join-Path $repoRoot 'docs\testing\DIALOGUE-LAB.md'

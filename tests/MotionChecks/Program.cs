@@ -40,7 +40,8 @@ internal static class Program
             int result = 0;
             try
             {
-                string? mode = args.SingleOrDefault(a => a is "--fast-cues" or "--dual-cues" or "--wrap-cues" or "--typewriter-cues");
+                string? mode = args.SingleOrDefault(a => a is "--fast-cues" or "--dual-cues" or "--wrap-cues"
+                    or "--typewriter-cues" or "--slow-typing-cues" or "--context-cues" or "--showcase");
                 await Run(control, focus, Path.GetFullPath(args[0]), int.Parse(args[1]), args.Contains("--preview"), mode);
             }
             catch (Exception error) { Console.Error.WriteLine(error); result = 1; }
@@ -51,9 +52,20 @@ internal static class Program
     private const string Sunset = "Meet me at the station before sunset.";
     private const string Sunrise = "Meet me at the bridge before sunrise.";
     private const string Harbor = "夜が明けたら、港で会おう。";
+    private const string BoatQuestion = "Where did you leave the boat?";
+    private const string CashQuestion = "Where did you park near the cash machine?";
+    private const string BankAnswer = "It's by the bank.";
 
-    private static bool Matches(string source, string text) => source switch
+    private static bool Shore(string text) => text.Contains('岸') || text.Contains("河边") ||
+        text.Contains("河畔") || text.Contains("水边") || text.Contains("江边") || text.Contains("湖边");
+
+    private static bool Matches(string source, string text, string? previous = null) => source switch
     {
+        BoatQuestion => text.Contains('船') || text.Contains('艇') || text.Contains('舟'),
+        CashQuestion => text.Contains('停') && (text.Contains("取款") || text.Contains("提款") ||
+            text.Contains("现金") || text.Contains("ATM", StringComparison.OrdinalIgnoreCase)),
+        BankAnswer when previous == BoatQuestion => Shore(text) && !text.Contains("银行"),
+        BankAnswer when previous == CashQuestion => text.Contains("银行") && !Shore(text),
         Sunset => text.Contains("站") && (text.Contains("落") || text.Contains("黄昏") || text.Contains("下山") || text.Contains("天黑")),
         Sunrise => text.Contains("桥") && (text.Contains("日出") || text.Contains("升") || text.Contains("天亮") || text.Contains("黎明") || text.Contains("破晓")),
         Harbor => (text.Contains("港") || text.Contains("码头")) && (text.Contains("见") || text.Contains("会") || text.Contains("碰头")),
@@ -85,7 +97,7 @@ internal static class Program
         for (int i = 0; i < expected.Length; i++)
         {
             var pair = entries[i].Split('\n');
-            if (pair.Length != 2 || pair[0] != expected[i] || !Matches(expected[i], pair[1]))
+            if (pair.Length != 2 || pair[0] != expected[i] || !Matches(expected[i], pair[1], i > 0 ? expected[i - 1] : null))
                 throw new Exception($"Missing, misordered or incorrect history item {i + 1}.");
         }
     }
@@ -93,7 +105,10 @@ internal static class Program
     private static async Task Run(ControlWindow control, Focus focus, string exe, int seconds, bool preview, string? mode)
     {
         if (!control.TryMotion.IsEnabled) throw new InvalidOperationException(control.Message.Text);
-        bool typewriter = mode == "--typewriter-cues";
+        bool slow = mode == "--slow-typing-cues";
+        bool showcase = mode == "--showcase";
+        bool context = mode == "--context-cues";
+        bool typewriter = slow || mode == "--typewriter-cues";
         bool dual = mode == "--dual-cues", wrap = mode == "--wrap-cues" || typewriter, fast = mode == "--fast-cues";
         using var sample = Process.Start(new ProcessStartInfo(exe, "--motion --motion-check " + mode)
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
@@ -115,7 +130,8 @@ internal static class Program
                 new PropertyCondition(AutomationElement.AutomationIdProperty, id))
                 ?? throw new Exception($"Cannot inspect {id}. Rebuild the animation with this version of the tests.");
             var fixture = Find("Subtitle");
-            var second = wrap ? Find("Continuation") : dual ? Find("LowerSubtitle") : null;
+            var continuation = wrap || showcase ? Find("Continuation") : null;
+            var speaker = dual ? Find("LowerSubtitle") : null;
             Console.WriteLine($"Sample {area.Width}x{area.Height}");
             var clock = Stopwatch.StartNew();
             void Log(string message) => Console.WriteLine($"{clock.ElapsedMilliseconds,6} ms {message}");
@@ -124,8 +140,10 @@ internal static class Program
                 throw new InvalidOperationException("Toggle failed");
             var passes = new List<string>();
             var prefixes = new HashSet<string>();
+            var pauses = new Dictionary<string, (long Start, long End)>();
             int partialFrames = 0;
             string previous = "", last = "";
+            string? question = null;
             long started = 0, staleSince = -1, worst = 0;
             int gaps = 0;
             bool visible = false, held = false;
@@ -136,20 +154,35 @@ internal static class Program
                     throw new Exception("Animation moved, resized or minimized during the test. Retry on an idle desktop.");
                 var source = fixture.Current.Name;
                 var box = fixture.Current.BoundingRectangle;
-                string lower = second?.Current.Name ?? "";
+                // Hidden WPF panels can be absent from the automation tree
+                // until their first appearance in the combined animation.
+                if (showcase && source == "Wait here.") speaker ??= Find("LowerSubtitle");
+                string nextRow = continuation?.Current.Name ?? "";
+                bool joined = wrap || nextRow.Length > 0;
+                var second = joined ? continuation : speaker;
+                string lower = joined ? nextRow : speaker?.Current.Name ?? "";
                 var lowerBox = second?.Current.BoundingRectangle ?? Rect.Empty;
-                if (wrap)
+                if (joined)
                 {
                     // UI Automation properties are separate reads. Retry a transition
                     // caught between two frames instead of inventing a partial sentence.
                     if (source != fixture.Current.Name || lower != second!.Current.Name) continue;
                     if (lower.Length > 0) source += (source.EndsWith('、') ? "" : " ") + lower;
                 }
+                // The test oracle reads the visible prompt, never the model's output
+                // or replay. A blank must separate the two exchanges.
+                if ((context || showcase) && source != BankAnswer)
+                    question = source.Length == 0 ? null : source;
+                bool writing = typewriter || (showcase && passes.Count < 4);
                 string key = source switch
                 {
-                    Sunset => typewriter ? "typewriter-sunset" : "wrap-sunset",
+                    BoatQuestion => "boat-question",
+                    CashQuestion => "cash-question",
+                    BankAnswer when question == BoatQuestion => "river-bank",
+                    BankAnswer when question == CashQuestion => "financial-bank",
+                    Sunset => writing ? "typewriter-sunset" : "wrap-sunset",
                     Sunrise => "wrap-sunrise",
-                    Harbor => typewriter ? "typewriter-harbor" : "wrap-harbor",
+                    Harbor => writing ? "typewriter-harbor" : "wrap-harbor",
                     "Wait here." when lower == "もうすぐ電車が来ます。" => "dual-train",
                     "Wait here." when lower == "ここで少し休もう。" => "dual-rest",
                     "Wait here." when lower.Length == 0 => "dual-single",
@@ -160,13 +193,18 @@ internal static class Program
                     "もうすぐ電車が来ます。" => "train",
                     "The last train" => box.Left + box.Width / 2 < area.Left + area.Width / 2 ? "left" : "right",
                     "" => "blank",
-                    _ when typewriter && Sunset.StartsWith(source, StringComparison.Ordinal) => "typing-en",
-                    _ when typewriter && Harbor.StartsWith(source, StringComparison.Ordinal) => "typing-ja",
+                    _ when writing && Sunset.StartsWith(source, StringComparison.Ordinal) => "typing-en",
+                    _ when writing && Harbor.StartsWith(source, StringComparison.Ordinal) => "typing-ja",
                     _ => throw new Exception($"Unexpected fixture text: {source} / {lower}")
                 };
                 bool typing = key is "typing-en" or "typing-ja";
                 if (typing) prefixes.Add(source);
                 long now = clock.ElapsedMilliseconds;
+                if (slow && source is "Meet me at the" or "夜が明けたら、")
+                {
+                    long firstSeen = pauses.TryGetValue(source, out var span) ? span.Start : now;
+                    pauses[source] = (firstSeen, now);
+                }
                 if (previous != key)
                 {
                     started = now;
@@ -186,13 +224,13 @@ internal static class Program
                         labels += $" {text} ({point.X - area.Left:0},{point.Y - area.Top:0})";
                         // Each sentence accepts exactly one translation. A missing result can be
                         // warming up, but an extra or misplaced result is already stale.
-                        if (wrap)
+                        if (joined)
                         {
                             if (!firstFound && CoversBothRows(label, point, box, lowerBox) && Matches(source, text))
                                 firstFound = secondFound = true;
                             else stale = true;
                         }
-                        else if (!firstFound && box.Contains(point) && Matches(source, text)) firstFound = true;
+                        else if (!firstFound && box.Contains(point) && Matches(source, text, question)) firstFound = true;
                         else if (!secondFound && lowerBox.Contains(point) && Matches(lower, text)) secondFound = true;
                         else stale = true;
                     }
@@ -210,7 +248,8 @@ internal static class Program
                 {
                     visible = true;
                     Log($"PASS {key} in {now - started} ms");
-                    if (preview && surface != null && !passes.Contains(key)) await SaveSampleAsync(handle, surface, key);
+                    if (preview && surface != null && !passes.Contains(key))
+                        await SaveSampleAsync(handle, surface, slow ? "slow-" + key : key);
                     passes.Add(key);
                 }
                 if (visible && !matched) { gaps++; visible = false; }
@@ -229,9 +268,27 @@ internal static class Program
             control.Replay.IsExpanded = true;
             string history = control.Recent.Text;
             Log("History " + history.Replace("\n", " | "));
-            int passed = dual || wrap ? passes.Count : passes.Distinct().Count();
-            int expected = typewriter ? 4 : dual ? 6 : 5;
+            int passed = dual || wrap || context || showcase ? passes.Count : passes.Distinct().Count();
+            int expected = showcase ? 21 : typewriter ? 4 : dual || context ? 6 : 5;
             Log($"Matched {passed}/{expected}. Longest stale interval {worst} ms. Gaps {gaps}.");
+            if (showcase)
+            {
+                Log($"Observed {prefixes.Count} distinct prefixes, {partialFrames} premature overlay frames.");
+                if (partialFrames != 0 || prefixes.Count == 0 || !passes.SequenceEqual([
+                    "typewriter-sunset", "blank", "typewriter-harbor", "blank",
+                    "dual-train", "dual-rest", "dual-single", "blank", "boat", "blank",
+                    "wrap-sunset", "wrap-sunrise", "blank", "wrap-harbor", "blank",
+                    "boat-question", "river-bank", "blank", "cash-question", "financial-bank", "blank"]))
+                    throw new Exception("Unexpected sequence in the continuous showcase.");
+                CheckHistory(history, [Sunset, Harbor, "Wait here.", "もうすぐ電車が来ます。", "ここで少し休もう。",
+                    "もうすぐ船が出るよ。", Sunset, Sunrise, Harbor, BoatQuestion, BankAnswer, CashQuestion, BankAnswer]);
+            }
+            if (context)
+            {
+                if (!passes.SequenceEqual(["boat-question", "river-bank", "blank", "cash-question", "financial-bank", "blank"]))
+                    throw new Exception("Expected different bank meanings after the boat and cash-machine questions.");
+                CheckHistory(history, [BoatQuestion, BankAnswer, CashQuestion, BankAnswer]);
+            }
             if (dual)
             {
                 if (!passes.SequenceEqual(["dual-train", "dual-rest", "dual-single", "blank", "boat", "blank"]))
@@ -242,10 +299,19 @@ internal static class Program
             {
                 Log($"Observed {prefixes.Count} distinct prefixes, {partialFrames} premature overlay frames.");
                 foreach (var first in new[] { "Meet me at the", "夜が明けたら、" })
+                {
                     if (!prefixes.Contains(first) ||
                         !prefixes.Any(s => s.Length < first.Length && first.StartsWith(s, StringComparison.Ordinal)) ||
                         !prefixes.Any(s => s.Length > first.Length && s.StartsWith(first, StringComparison.Ordinal)))
                         throw new Exception("Did not observe both rows being typed and the pause between them.");
+                    if (slow)
+                    {
+                        var pause = pauses[first];
+                        Log($"Observed first row '{first}' for {pause.End - pause.Start} ms.");
+                        if (pause.End - pause.Start < 1500)
+                            throw new Exception("The inter-row pause did not exercise the long wait.");
+                    }
+                }
                 if (partialFrames != 0 || !passes.SequenceEqual(["typewriter-sunset", "blank", "typewriter-harbor", "blank"]))
                     throw new Exception("Expected only complete English and Japanese sentences separated by blanks.");
                 CheckHistory(history, [Sunset, Harbor]);
@@ -299,7 +365,7 @@ internal static class Program
         }
         var preview = new RenderTargetBitmap(rect.Width, rect.Height, 96, 96, PixelFormats.Pbgra32);
         preview.Render(drawing);
-        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion07", AppContext.BaseDirectory);
+        var folder = Path.GetFullPath("../../../../../artifacts/benchmarks/motion08", AppContext.BaseDirectory);
         Directory.CreateDirectory(folder);
         var png = new PngBitmapEncoder();
         png.Frames.Add(BitmapFrame.Create(preview));

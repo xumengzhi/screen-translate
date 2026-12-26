@@ -58,6 +58,15 @@ internal sealed class SubtitleSession(nint window)
         if (cue == current) current = null;
     }
 
+    // A longer reading revealed that this was a prefix, not a past line.
+    // Its in-flight translation must not update the replacement entry.
+    internal void Withdraw(Cue cue)
+    {
+        if (cue.Visit != active) return;
+        Disappear(cue);
+        history.RemoveAll(entry => entry.Id == cue);
+    }
+
     internal void Complete(Cue cue, string translation, bool refined = false)
     {
         if (cue.Visit != active || !Valid(translation)) return;

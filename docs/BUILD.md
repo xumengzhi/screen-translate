@@ -1,4 +1,4 @@
-# 从源码构建 Windows 逐字对白实验版 07
+# 从源码构建 Windows 对白语境实验版 08
 
 在 Windows x64 上从仓库根目录执行以下命令。只想看界面或检查源码时，完成第 1 步即可。需要本地识别和翻译时，再准备依赖并生成本机试用包。
 
@@ -14,7 +14,9 @@ dotnet run --project .\tests\SubtitleChecks -c Release
 dotnet run --project .\tests\StrokeChecks -c Release
 ```
 
-以上命令不需要下载翻译模型。运行 `dotnet run --project .\src\ScreenTranslate.WindowLab -c Release --no-build -- --motion --showcase` 可以单独查看 60 秒英日字幕原画面。将 `--showcase` 换成 `--typewriter-cues`、`--wrap-cues`、`--dual-cues`、`--fast-cues` 可分别查看逐字对白、长句折行、两句独立对白和快速切句。只传 `--motion` 可看单行字幕移位。此窗口只播放测试素材。
+以上命令不需要下载翻译模型。运行 `dotnet run --project .\src\ScreenTranslate.WindowLab -c Release --no-build -- --motion --showcase` 可以单独播放 80 秒英日字幕原画面。只看英文问答时，把 `--showcase` 换成 `--context-cues`。要检查换行前停顿 1.8 秒的逐字对白，用 `--slow-typing-cues`。
+
+还可以换成 `--typewriter-cues`、`--wrap-cues`、`--dual-cues`、`--fast-cues`，分别查看普通逐字对白、长句折行、两句独立对白和快速切句。只传 `--motion` 可看单行字幕移位。以上模式只播放测试素材，完整试译见第 4 步。
 
 ## 2. 准备模型与识别器
 
@@ -73,12 +75,12 @@ hymt3\LICENSE-llama.cpp-b13332.txt
 运行下列命令核对本次构建的校验值，解压至新目录。打包时间、SDK 版本等可能改变 ZIP 的散列。
 
 ```powershell
-$zip = '.\artifacts\ScreenTranslate-Motion-Lab-07-win-x64.zip'
+$zip = '.\artifacts\ScreenTranslate-Motion-Lab-08-win-x64.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {
     throw 'ZIP SHA-256 mismatch'
 }
-$app = '.\artifacts\Motion-Lab-07'
+$app = '.\artifacts\Motion-Lab-08'
 if (Test-Path -LiteralPath $app) { throw 'Choose a new extraction directory' }
 Expand-Archive -LiteralPath $zip -DestinationPath $app
 & "$app\ScreenTranslate.WindowLab.exe"
@@ -92,16 +94,26 @@ Expand-Archive -LiteralPath $zip -DestinationPath $app
 
 ```powershell
 .\tests\Test-Motion.ps1 -AppDirectory $app -Typewriter
+.\tests\Test-Motion.ps1 -AppDirectory $app -SlowTyping
+.\tests\Test-Motion.ps1 -AppDirectory $app -ContextCues
+.\tests\Test-Motion.ps1 -AppDirectory $app -Showcase
 .\tests\Test-Motion.ps1 -AppDirectory $app -Wrap
 .\tests\Test-Motion.ps1 -AppDirectory $app -Dual
 .\tests\Test-Motion.ps1 -AppDirectory $app
 .\tests\Test-Motion.ps1 -AppDirectory $app -Fast -Seconds 12
 .\tests\Test-Window.ps1 -AppDirectory $app -Offscreen
 .\tests\Test-Window.ps1 -AppDirectory $app -Natural
+.\tests\Test-Window.ps1 -AppDirectory $app -Context
 .\tests\Test-Showcase.ps1 -AppDirectory $app
 ```
 
-测试会构建宿主，临时链接解压目录的识别器和翻译引擎，再用包内程序播放合成动画。前五项分别验证逐字对白、整句翻译、双行独立更新、单行移位和快速换句。`-Offscreen` 在屏幕外验证静态页面及窗口切换，无法据此判断真实鼠标点击是否穿透。`-Natural` 用合成对白对照两种提示，不读取屏幕。最后一项只检查演示窗口的时间线和循环。请逐项运行，避免争用快捷键。
+测试脚本会构建宿主，临时链接解压目录的识别器和翻译引擎。请逐项运行，避免争用快捷键。
+
+- `Test-Motion.ps1` 用包内程序播放合成动画，检查字幕位置、译文与回看。`-SlowTyping` 检查停顿期间有没有提前显示半句。`-ContextCues` 检查同一句 “It's by the bank.” 在谈船和取款机时能否分别译出河岸和银行。
+- `Test-Motion.ps1 -Showcase` 让同一个翻译会话连续经历逐字、双人、折行和问答四段。它在第一轮结束前核对 21 个画面状态与 13 条回看，检查场景切换时有没有丢句或串用译文。
+- `Test-Window.ps1 -Offscreen` 在屏幕外验证静态页面及窗口切换，无法据此判断真实鼠标点击是否穿透。
+- `-Natural` 和 `-Context` 直接用合成对白调用模型，不读取屏幕。前者比较普通与口语提示，后者给同一句话分别提供两种前文，并与无前文结果对照。实验会主动提供前文，实际应用只对符合条件的英文短回答尝试参考上一句。详见[前文对照记录](benchmarks/2026-12-26-context.md)。
+- `Test-Showcase.ps1` 只检查 80 秒演示的原文时间线和循环，无需识别器或模型。
 
 只验证 OCR 时，可跳过模型加载。在仓库根目录生成合成素材，再检查四档缩放下的文字和位置。
 

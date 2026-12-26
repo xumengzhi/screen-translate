@@ -100,6 +100,18 @@ internal static class TextPolicy
         return Protected.Replace(plain, " ").Any(char.IsAsciiLetter);
     }
 
+    // Keep the neutral prompt for protected tokens and conditions: on a small
+    // model freer wording can turn "until" into "after" or lose a prerequisite.
+    private static readonly Regex Constraint = Labels(
+        @"\b(?:until|unless|without|except|if)\b|まで|なければ|ないと|ない限り|以外");
+    // Short English commands are especially easy to soften into suggestions.
+    private static readonly Regex Command = Labels(@"^[a-z]+(?: [a-z]+)?[.!]$|^(?:don['’]t|do not|never)\b");
+
+    internal static bool IsDialogue(string source) =>
+        source.TrimEnd() is [.., '.' or '?' or '!' or '。' or '？' or '！' or '…']
+        && !Protected.IsMatch(source) && !Constraint.IsMatch(source) && !Command.IsMatch(source)
+        && CanTranslate(source);
+
     internal static string? Guard(string source, string result)
     {
         result = result.Trim();

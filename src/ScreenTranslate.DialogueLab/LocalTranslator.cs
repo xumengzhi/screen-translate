@@ -41,7 +41,8 @@ internal sealed class LocalTranslator : IDisposable
         finally { serial.Release(); }
     }
 
-    internal async Task<string> TranslateAsync(string source, string previous, CancellationToken token)
+    internal async Task<string> TranslateAsync(string source, string previous, CancellationToken token,
+        bool dialogue = false)
     {
         using var request = CancellationTokenSource.CreateLinkedTokenSource(token, shutdown.Token);
         await serial.WaitAsync(request.Token).ConfigureAwait(false);
@@ -54,9 +55,7 @@ internal sealed class LocalTranslator : IDisposable
             var http = await GetClientAsync(request.Token);
             ready = true;
             request.CancelAfter(TimeSpan.FromSeconds(30));
-            var prompt = string.IsNullOrEmpty(previous)
-                ? $"将以下文本翻译为简体中文，注意只需要输出翻译后的结果，不要额外解释：\n\n{source}"
-                : $"【背景信息】\n{previous}\n\n请结合背景信息将以下文本翻译为简体中文。\n\n【待翻译文本】\n{source}";
+            var prompt = Prompt(source, previous, dialogue);
             var body = new
             {
                 temperature = 0.7, top_p = 0.6, top_k = 20, repeat_penalty = 1.05,
@@ -84,6 +83,15 @@ internal sealed class LocalTranslator : IDisposable
         {
             serial.Release();
         }
+    }
+
+    private static string Prompt(string source, string previous, bool dialogue)
+    {
+        if (!string.IsNullOrEmpty(previous))
+            return $"【背景信息】\n{previous}\n\n请结合背景信息将以下文本翻译为简体中文。\n\n【待翻译文本】\n{source}";
+        return dialogue
+            ? $"将以下游戏对白翻译为自然口语化的简体中文，只输出译文：\n\n{source}"
+            : $"将以下文本翻译为简体中文，注意只需要输出翻译后的结果，不要额外解释：\n\n{source}";
     }
 
     private async Task<HttpClient> GetClientAsync(CancellationToken token)

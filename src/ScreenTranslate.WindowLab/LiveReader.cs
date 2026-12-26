@@ -113,12 +113,16 @@ internal sealed class LiveReader(IWindowFocus desktop, WindowTarget target, Rect
                 }
                 if (motion != null)
                 {
-                    if (Environment.TickCount64 - lastChange < 1500)
+                    // Visual novels often stop moving once a line has been typed.
+                    // Keep that translation until the scene changes instead of
+                    // replacing it with separate page translations of each row.
+                    bool still = Environment.TickCount64 - lastChange >= 1500;
+                    if (!still || motion.KeepWhenStill)
                     {
-                        var result = motion.Step(bitmap);
+                        var result = motion.Step(bitmap, still);
                         if (result != null) report(this, result);
                         if (result?.Phase == Phase.Private || disposed) return;
-                        await Task.Delay(100, token);
+                        await Task.Delay(still ? 210 : 100, token);
                         continue;
                     }
                     StopMotion();

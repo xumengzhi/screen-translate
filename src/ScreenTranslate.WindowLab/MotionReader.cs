@@ -35,7 +35,10 @@ internal sealed class MotionReader : IDisposable
         translating = model.WarmAsync(lifetime);
     }
 
-    internal LiveReader.Update? Step(Bitmap frame)
+    internal bool KeepWhenStill => captions.KeepWhenStill &&
+        (translating is { IsCompleted: false } || captions.Pending != null || captions.Visible.Any(c => c.Output != null));
+
+    internal LiveReader.Update? Step(Bitmap frame, bool still)
     {
         long now = Environment.TickCount64;
         if (translating?.IsCompleted == true) translating.GetAwaiter().GetResult();
@@ -53,11 +56,12 @@ internal sealed class MotionReader : IDisposable
             dirty |= captions.Acquire(frame, result.Lines, now);
         }
 
-        if (scan == null && now >= nextScan)
+        if (scan == null && now >= nextScan && (!still || captions.Waiting))
         {
             scan = ScanAsync((Bitmap)frame.Clone(), scanning.Token);
             // Keep looking for a second speaker while the first still has a line on screen.
-            nextScan = now + (captions.VisibleCount switch { 0 => 320, 1 => 550, _ => 950 });
+            nextScan = now + (captions.Waiting ? 320 :
+                captions.VisibleCount switch { 0 => 320, 1 => 550, _ => 950 });
         }
         // Only still-visible lines are eligible. No queue of expired sentences.
         if (translating == null || translating.IsCompleted)
@@ -120,7 +124,7 @@ internal sealed class MotionReader : IDisposable
     private async Task TranslateAsync(CaptionTracker.Caption cue)
     {
         cue.Started = true;
-        string result = await model.TranslateAsync(cue.Text, "", lifetime);
+        string result = await model.TranslateAsync(cue.Text, "", lifetime, dialogue: TextPolicy.IsDialogue(cue.Text));
         if (disposed || lifetime.IsCancellationRequested) return;
         var output = TextPolicy.Guard(cue.Text, result);
         if (output == null) return;

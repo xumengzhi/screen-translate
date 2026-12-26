@@ -22,6 +22,15 @@ internal static class CaptionWrap
         $"^{Japanese}+(?:、|が|は|を|に|で|へ|と|も|たら|なら|から|まで|ので|けど)$");
     private static readonly Regex JapaneseEnd = new($"^{Japanese}+[。！？.!?]?$");
 
+    // A word or a kana can be the entire line, or just the start of the next word.
+    // A dangling preposition or particle often precedes a longer pause at a line break.
+    internal static int SettleMs(string text)
+    {
+        if (text.EndsWith("...") || text.EndsWith('…')) return 450;
+        if (text[^1] is '.' or '!' or '?' or '。' or '！' or '？') return 0;
+        return OpenPhrase.IsMatch(text) || JapaneseStart.IsMatch(text) ? 1250 : 450;
+    }
+
     internal static string? Join(ScreenText upper, ScreenText lower)
     {
         if (!Aligned(upper.Bounds, lower.Bounds)) return null;

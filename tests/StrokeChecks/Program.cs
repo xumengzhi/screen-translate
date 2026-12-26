@@ -129,7 +129,7 @@ void Step(CaptionTracker tracker, long ms, string top, string bottom, bool dupli
     if (duplicate) ranked.Add(Detect(bottom, lower, 56));
     if (top.Length > 0) ranked.Add(Detect(top, upper));
     tracker.RemoveChanged(image, ms);
-    tracker.Acquire(image, ranked.ToArray(), ms);
+    tracker.Track(ranked, ms);
 }
 
 var session = new SubtitleSession(1);
@@ -238,4 +238,91 @@ Require(wrapped.Pending?.Text == "Meet me at the bridge before sunrise." && stor
 using var gone = Frame("GATE 19", y: lower);
 Require(wrapped.RemoveChanged(gone, 300) && wrapped.VisibleCount == 0, "Removing the upper row also invalidates the sentence");
 Console.WriteLine($"PASS {checks} wrapped-caption lifecycle and display checks");
+
+// Exercise the same acquisition path as the live reader. The timestamps are
+// simulated; an elapsed timeout alone can never commit an unconfirmed draft.
+checks = 0;
+var typedHistory = new SubtitleSession(5);
+var typing = new CaptionTracker(typedHistory, typedHistory.BeginPage(5)!);
+using var firstRow = Frame("GATE", y: upper);
+using var blank = Frame("");
+Detection FirstRow(string source) =>
+    new(new ScreenText(source, Bounds("GATE", 55, upper)), new GlyphStamp(firstRow, area, Bounds("GATE", 55, upper)));
+bool Scan(long ms, Bitmap image, params Detection[] rows)
+{
+    typing.RemoveChanged(image, ms);
+    return typing.Acquire(image, rows, ms);
+}
+
+Require(!Scan(0, firstRow, FirstRow("Meet")) && typing.Waiting, "Do not translate the first word");
+Require(!Scan(390, firstRow, FirstRow("Meet me at the")), "Changing a prefix must restart its timer");
+Require(!Scan(1140, firstRow, FirstRow("Meet me at the")) &&
+    typing.Pending == null && typedHistory.History.Count == 0, "A pause before the next row leaked a prefix");
+Require(!Scan(1300, sunrise, DetectPair(sunset, "station before sunset.")), "Ignore a stale ending");
+Require(Scan(1440, sunset, DetectPair(sunset, "station before sunset.")) &&
+    typing.Pending?.Text == "Meet me at the station before sunset." &&
+    typing.KeepWhenStill && typedHistory.History.Count == 1, "Commit only a complete wrapped sentence");
+Scan(1600, blank);
+Require(!typing.Waiting && !typing.KeepWhenStill, "A blank must release the still scene");
+Require(!Scan(1700, firstRow, FirstRow("夜が明けたら、")) &&
+    !Scan(2640, firstRow, FirstRow("夜が明けたら、")), "A Japanese comma needs a longer pause");
+var harbor = DetectPair(sunset, "港で会おう。");
+harbor[1] = FirstRow("夜が明けたら、");
+Require(Scan(2800, sunset, harbor) && typing.Pending?.Text == "夜が明けたら、港で会おう。" &&
+    typedHistory.History.Count == 2, "Commit Japanese without an inserted space");
+Scan(3000, blank);
+Require(!Scan(3300, firstRow, FirstRow("The last train")), "Wait for unpunctuated text to settle");
+typing.RemoveChanged(blank, 3550);
+Require(!Scan(3950, firstRow, FirstRow("The last train")), "A brief blank must reset the timer");
+Require(Scan(4550, firstRow, FirstRow("The last train")) && !typing.Waiting,
+    "Unpunctuated dialogue must eventually get a translation");
+Scan(4700, blank);
+Require(!Scan(5000, firstRow, FirstRow("Meet me at the")) &&
+    Scan(6400, firstRow, FirstRow("Meet me at the")), "Even an open phrase needs a bounded wait");
+var unfinished = typing.Pending!;
+unfinished.Started = true;
+Require(Scan(6700, sunset, DetectPair(sunset, "station before sunset.")) &&
+    typing.Pending?.Detection?.RowCount == 2, "A late second line must replace the first row");
+typing.Complete(unfinished, "半句");
+Require(typedHistory.History.Count == 4 && typedHistory.History.All(c => c.Translation != "半句") &&
+    typing.Visible.Single().Output == null, "A superseded prefix leaked into replay or overlay");
+Scan(7000, blank);
+Scan(7200, firstRow, FirstRow("Take"));
+Scan(7800, firstRow, FirstRow("Take"));
+using var longer = Frame(gate, y: upper);
+var whole = Bounds(gate, 55, upper);
+Require(typing.Pending!.Detection!.Matches(longer), "Fixture must grow beyond the old stamp");
+Require(Scan(8050, longer, new Detection(new ScreenText("Take care.", whole), new GlyphStamp(longer, area, whole))) &&
+    typing.Visible is [{ Text: "Take care." }] && typing.KeepWhenStill &&
+    typedHistory.History.All(c => c.Source != "Take"), "A space outside the stamp hid a single-row extension");
+Scan(8300, blank);
+var speaker = DetectPair(sunset, "Wait here.");
+Require(Scan(8500, sunset, speaker) && typing.Waiting && typing.Pending?.Text == "Wait here." &&
+    typing.VisibleCount == 1, "An unfinished line must not block an independent speaker");
+Require(Scan(9900, sunset, speaker) && typing.VisibleCount == 2, "The other speaker should still settle");
+Require(!typing.KeepWhenStill, "Several unrelated rows must allow the static reader to resume");
+Scan(10000, blank);
+Scan(10100, firstRow, FirstRow("Wait"));
+Scan(10600, firstRow, FirstRow("Wait"));
+var oldWait = typing.Pending!;
+typing.RemoveChanged(blank, 10700);
+Scan(10900, longer, new Detection(new ScreenText("Wait for me.", whole), new GlyphStamp(longer, area, whole)));
+typing.Complete(oldWait, "等一下");
+Require(typedHistory.History.Any(e => e.Id == oldWait.Id && e.Translation == "等一下"),
+    "A later sentence following a blank must not erase an earlier cue with the same beginning");
+Scan(11000, blank);
+Scan(11100, firstRow, FirstRow("Wait."));
+var firstSentence = typing.Pending!;
+Require(Scan(11500, longer, new Detection(new ScreenText("Wait. Stay here.", whole),
+    new GlyphStamp(longer, area, whole))) && typing.Pending?.Text == "Wait. Stay here.",
+    "Text following a full stop and space must still refresh the overlay");
+typing.Complete(firstSentence, "等等。");
+Require(typedHistory.History.Any(e => e.Id == firstSentence.Id && e.Translation == "等等。") &&
+    typing.Visible.Single().Output == null, "Keep a previously completed sentence in replay only");
+Scan(11600, blank);
+Scan(12100, sunset, original);
+Require(!typing.KeepWhenStill, "A wrapped page with no observed typing must return to page recognition");
+typedHistory.Close();
+Require(typedHistory.History.Count == 0 && !Scan(12500, blank), "Closing the session must clear replay");
+Console.WriteLine($"PASS {checks} typewriter checks");
 return failures == 0 ? 0 : 1;

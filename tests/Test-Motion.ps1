@@ -8,12 +8,17 @@ param(
     [switch]$Fast,
     [switch]$Dual,
     [switch]$Wrap,
-    [switch]$Typewriter
+    [switch]$Typewriter,
+    [switch]$SlowTyping,
+    [switch]$ContextCues,
+    [switch]$Showcase
 )
 $ErrorActionPreference = 'Stop'
-$fixedModes = @($Dual, $Wrap, $Typewriter).Where({ $_ }).Count
-if ($fixedModes -gt 1 -or ($fixedModes -and ($Fast -or $Seconds -ne 19))) {
-    throw 'Use -Dual, -Wrap or -Typewriter on its own with the default 19-second run.'
+$fixedModes = @($Dual, $Wrap, $Typewriter, $SlowTyping, $ContextCues, $Showcase).Where({ $_ }).Count
+$duration = if ($Showcase) { 79 } elseif ($SlowTyping) { 28 } else { 19 }
+if (!$PSBoundParameters.ContainsKey('Seconds')) { $Seconds = $duration }
+if ($fixedModes -gt 1 -or ($fixedModes -and ($Fast -or $Seconds -ne $duration))) {
+    throw 'Use one of -Dual, -Wrap, -Typewriter, -SlowTyping, -ContextCues or -Showcase on its own with its default duration.'
 }
 $project = Join-Path $PSScriptRoot 'MotionChecks'
 $exe = (Resolve-Path -LiteralPath (Join-Path $AppDirectory 'ScreenTranslate.WindowLab.exe')).ProviderPath
@@ -38,6 +43,9 @@ try {
     if ($Dual) { $options += '--dual-cues' }
     if ($Wrap) { $options += '--wrap-cues' }
     if ($Typewriter) { $options += '--typewriter-cues' }
+    if ($SlowTyping) { $options += '--slow-typing-cues' }
+    if ($ContextCues) { $options += '--context-cues' }
+    if ($Showcase) { $options += '--showcase' }
     if ($Preview) { $options += '--preview' }
     & $DotNetPath (Join-Path $bin 'MotionChecks.dll') @options
     if ($LASTEXITCODE) { throw 'Motion checks failed.' }

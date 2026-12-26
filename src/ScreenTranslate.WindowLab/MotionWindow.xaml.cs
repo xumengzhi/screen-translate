@@ -7,7 +7,8 @@ namespace ScreenTranslate.WindowLab;
 // An independent playback fixture. No frame or caption data is shared with the reader.
 public partial class MotionWindow : Window
 {
-    private readonly record struct Cue(int Start, string Text, int X = 480, int Y = 454, string Lower = "", string Continuation = "");
+    private readonly record struct Cue(int Start, string Text, int X = 480, int Y = 454,
+        string Lower = "", string Continuation = "", bool ReserveContinuation = false);
 
     private static readonly Cue[] Cues =
     [
@@ -44,6 +45,28 @@ public partial class MotionWindow : Window
         new(18000, "")
     ];
 
+    // Reserve the second row from the first letter. The upper row stays put
+    // while the lower one grows, just like a game dialogue box.
+    private static IEnumerable<Cue> Type(Cue sentence, int start, int step)
+    {
+        for (int i = 1; i <= sentence.Text.Length; i++)
+            yield return sentence with
+            {
+                Start = start + (i - 1) * step, Text = sentence.Text[..i], Continuation = "", ReserveContinuation = true
+            };
+        int resume = start + (sentence.Text.Length - 1) * step + 600;
+        for (int i = 1; i <= sentence.Continuation.Length; i++)
+            yield return sentence with { Start = resume + (i - 1) * step, Continuation = sentence.Continuation[..i] };
+    }
+
+    private static readonly Cue[] TypewriterCues =
+    [
+        .. Type(WrapCues[0], 0, 100),
+        new(8000, ""),
+        .. Type(WrapCues[3], 10000, 180),
+        new(18000, "")
+    ];
+
     private readonly Cue[] timeline;
     private readonly int period;
     private readonly Stopwatch clock = new();
@@ -55,7 +78,9 @@ public partial class MotionWindow : Window
         InitializeComponent();
         var args = Environment.GetCommandLineArgs();
         (timeline, period) = args.Contains("--showcase")
-            ? (WrapCues.Concat(DualCues.Select(c => c with { Start = c.Start + 20000 })).ToArray(), 40000)
+            ? (TypewriterCues.Concat(DualCues.Select(c => c with { Start = c.Start + 20000 }))
+                .Concat(WrapCues.Select(c => c with { Start = c.Start + 40000 })).ToArray(), 60000)
+            : args.Contains("--typewriter-cues") ? (TypewriterCues, 20000)
             : args.Contains("--wrap-cues") ? (WrapCues, 20000)
             : args.Contains("--dual-cues") ? (DualCues, 20000)
             : args.Contains("--fast-cues") ? (FastCues, 11000) : (Cues, 17000);
@@ -73,13 +98,15 @@ public partial class MotionWindow : Window
     {
         // Use elapsed time so a slow machine drops frames without stretching the dialogue.
         long elapsed = clock.ElapsedMilliseconds;
-        double seconds = elapsed / 1000.0;
+        int position = (int)(elapsed % period);
+        // The second typed line has a still backdrop, as in a visual novel.
+        bool still = (timeline == TypewriterCues || period == 60000) && position is >= 10000 and < 18000;
+        double seconds = (still ? elapsed - position + 10000 : elapsed) / 1000.0;
         Train.X = 1090 - (540 + seconds * 84) % 1600;
         Clouds.X = 83 * Math.Sin(seconds * 0.12);
         Waves.X = 39 * Math.Sin(seconds * 0.58);
         Shimmer.X = 13 * Math.Sin(seconds * 1.49);
 
-        int position = (int)(elapsed % period);
         int index = 0;
         while (index + 1 < timeline.Length && timeline[index + 1].Start <= position) index++;
         if (currentCue == index) return;
@@ -90,7 +117,8 @@ public partial class MotionWindow : Window
         CaptionOffset.X = cue.X - 480;
         CaptionOffset.Y = cue.Y - 270;
         Continuation.Text = cue.Continuation;
-        Continuation.Visibility = cue.Continuation.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        Continuation.Visibility = cue.Continuation.Length != 0 || cue.ReserveContinuation
+            ? Visibility.Visible : Visibility.Collapsed;
         LowerSubtitle.Text = cue.Lower;
         LowerCaption.Visibility = cue.Lower.Length == 0 ? Visibility.Hidden : Visibility.Visible;
     }

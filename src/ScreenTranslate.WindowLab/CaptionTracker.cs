@@ -44,6 +44,13 @@ internal sealed class CaptionTracker(SubtitleSession history, SubtitleSession.Vi
     private const int MaxVisible = 2;
     private const int MoveGraceMs = 1250;
     private readonly List<Caption> tracks = [];
+    private sealed record Draft(Detection Found, long Since);
+    private List<Draft> drafts = [];
+    private readonly record struct Reading(ScreenText Line, bool Typed);
+    private List<Reading> previous = [];
+    internal bool Waiting => drafts.Count > 0;
+    internal bool KeepWhenStill => previous is [{ Typed: true } last] &&
+        tracks.Any(c => c.Detection != null && c.Text == last.Line.Text && SamePlace(c.LastBounds, last.Line.Bounds));
     internal int VisibleCount => tracks.Sum(c => c.Detection?.RowCount ?? 0);
     internal Caption? Pending => tracks.Find(c => c.Detection != null && !c.Started);
     internal Caption[] Visible => tracks.Where(c => c.Detection != null)
@@ -51,6 +58,8 @@ internal sealed class CaptionTracker(SubtitleSession history, SubtitleSession.Vi
 
     internal bool RemoveChanged(Bitmap frame, long now)
     {
+        // A blank between OCR scans breaks the quiet interval, even for identical text.
+        drafts.RemoveAll(d => !d.Found.Matches(frame));
         bool changed = false;
         for (int i = tracks.Count - 1; i >= 0; i--)
         {
@@ -73,21 +82,70 @@ internal sealed class CaptionTracker(SubtitleSession history, SubtitleSession.Vi
 
     internal bool Acquire(Bitmap frame, Detection[] ranked, long now)
     {
-        // Salience decides which rows fit. Reading order decides which one is translated first.
+        int sourceRows = ranked.Length;
+        // Group before checking freshness. An ending that changes during OCR must
+        // never leave the first half eligible for translation on its own.
+        if (ranked.Length >= 2 && Detection.Join(ranked[0], ranked[1]) is { } sentence)
+            ranked = [sentence];
+        var next = new List<Draft>();
+        var ready = new List<Detection>();
+        var readings = new List<Reading>(ranked.Length);
+        bool withdrawn = false;
+        // OCR may finish after the next character appears. Such a reading is
+        // useful evidence of typing but must never be displayed or translated.
+        foreach (var found in ranked)
+        {
+            var line = found.Line;
+            bool typed = previous.Any(p => (p.Typed || line.Text.Length > p.Line.Text.Length) &&
+                line.Text.StartsWith(p.Line.Text, StringComparison.Ordinal) && SamePlace(p.Line.Bounds, line.Bounds));
+            readings.Add(new(line, typed && sourceRows == found.RowCount));
+            // A space can put new letters outside the old stamp. A longer OCR
+            // reading in the same place is evidence that typing has resumed.
+            var occupied = tracks.Find(c => c.Detection != null && SamePlace(c.LastBounds, line.Bounds));
+            if (occupied != null)
+            {
+                if (line.Text.Length <= occupied.Text.Length ||
+                    !line.Text.StartsWith(occupied.Text, StringComparison.Ordinal) ||
+                    (line.Bounds.Width <= occupied.LastBounds.Width && line.Bounds.Height <= occupied.LastBounds.Height) ||
+                    !found.Matches(frame)) continue;
+                tracks.Remove(occupied);
+                occupied.Detection = null;
+                if (CaptionWrap.SettleMs(occupied.Text) == 0) history.Disappear(occupied.Id);
+                else history.Withdraw(occupied.Id);
+                withdrawn = true;
+            }
+            else if (VisibleCount + found.RowCount > MaxVisible || !found.Matches(frame)) continue;
+            int wait = CaptionWrap.SettleMs(line.Text);
+            // A previously translated line can move before the next scan.
+            if (tracks.Any(c => c.Detection == null && c.Text == line.Text &&
+                !SamePlace(c.LastBounds, line.Bounds))) wait = 0;
+            var prior = drafts.Find(d => d.Found.Line.Text == line.Text &&
+                SamePlace(d.Found.Line.Bounds, line.Bounds));
+            long since = prior?.Since ?? now;
+            if (now - since >= wait)
+                ready.Add(found);
+            else
+                next.Add(new(found, since));
+        }
+        previous = readings;
+        drafts = next;
+        return Track(ready, now) || withdrawn;
+    }
+
+    // Only settled readings get history entries or consume a translation slot.
+    internal bool Track(IEnumerable<Detection> ready, long now)
+    {
         int available = MaxVisible - VisibleCount;
         if (available == 0) return false;
-        // Group only simultaneously detected rows, before checking freshness. If the
-        // ending changed during OCR, the old first half must not appear by itself.
-        if (available == 2 && ranked.Length >= 2 && Detection.Join(ranked[0], ranked[1]) is { } sentence)
-            ranked = [sentence];
         var selected = new List<Detection>(available);
-        foreach (var found in ranked)
+        foreach (var found in ready)
         {
             var box = found.Line.Bounds;
             if (tracks.Any(c => c.Detection != null && SamePlace(c.Detection.Line.Bounds, box))
-                || selected.Any(d => SamePlace(d.Line.Bounds, box)) || !found.Matches(frame)) continue;
+                || selected.Any(d => SamePlace(d.Line.Bounds, box)) || found.RowCount > available) continue;
             selected.Add(found);
-            if (selected.Count == available) break;
+            available -= found.RowCount;
+            if (available == 0) break;
         }
 
         foreach (var found in selected.OrderBy(d => d.Line.Bounds.Y).ThenBy(d => d.Line.Bounds.X))

@@ -112,6 +112,24 @@ internal static class TextPolicy
         && !Protected.IsMatch(source) && !Constraint.IsMatch(source) && !Command.IsMatch(source)
         && CanTranslate(source);
 
+    // The small model can mistake a preceding question for the text to translate.
+    // Restrict context to a single English question and a short referential reply.
+    private static readonly Regex Question = Labels(
+        @"^(?:who|what|where|when|which|whose|why|how|is|are|was|were|do|did|does|can|could|have|has|will|would)\b[a-z ,’'-]+\?$");
+    private static readonly Regex Reply = Labels(
+        @"^(?:(?:it|he|she|that|this)(?:['’]s| is| was)|(?:they|these|those)(?:['’]re| are| were)) [a-z][a-z ,’'-]*[.!]$");
+    private static readonly Regex ReplyStart = Labels(@"^(?:it|he|she|that|this|they|these|those)\b[a-z ,’'-]*$");
+
+    internal static bool IsReplyStart(string source) =>
+        source.Length < 64 && ReplyStart.IsMatch(source) && CanTranslate(source)
+        && !Constraint.IsMatch(source) && !Protected.IsMatch(source);
+
+    internal static bool IsContextQuestion(string source) =>
+        source.Length is >= 6 and <= 96 && Question.IsMatch(source) && IsDialogue(source);
+
+    internal static bool IsContextReply(string source) =>
+        source.Length is >= 5 and <= 64 && Reply.IsMatch(source) && IsDialogue(source);
+
     internal static string? Guard(string source, string result)
     {
         result = result.Trim();

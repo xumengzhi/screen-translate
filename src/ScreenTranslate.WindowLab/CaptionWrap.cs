@@ -12,8 +12,12 @@ internal static class CaptionWrap
     private static readonly Regex EnglishStart = new(@"^[A-Za-z][A-Za-z '’-]*[A-Za-z],?$");
     private static readonly Regex EnglishEnd = new(@"^[a-z][A-Za-z '’,-]*[A-Za-z][.!?]?$");
     private static readonly Regex OpenPhrase = new(
-        @",$|\b(?:a|an|the|my|our|your|their|to|at|for|from|in|of|on|with|that|and|or|if|because|will|can|could|would|should)$",
+        @",$|\b(?:a|an|the|my|our|your|their|to|at|by|for|from|in|of|on|with|that|and|or|if|because|will|can|could|would|should)$",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex Unfinished = new(
+        @"[,、]$|\s(?:a|an|the|my|our|your|their)$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    internal const int LongPauseMs = 2900;
     private static readonly Regex Continuation = new(
         @"^(?:before|after|when|while|until|if|unless|because|that|who|which|to|at|for|from|in|of|on|with|without|and|or|but)\b");
 
@@ -24,11 +28,14 @@ internal static class CaptionWrap
 
     // A word or a kana can be the entire line, or just the start of the next word.
     // A dangling preposition or particle often precedes a longer pause at a line break.
-    internal static int SettleMs(string text)
+    internal static int SettleMs(string text, bool typed = false)
     {
-        if (text.EndsWith("...") || text.EndsWith('…')) return 450;
+        if (text.EndsWith("...") || text.EndsWith('…')) return typed ? 900 : 450;
         if (text[^1] is '.' or '!' or '?' or '。' or '！' or '？') return 0;
-        return OpenPhrase.IsMatch(text) || JapaneseStart.IsMatch(text) ? 1250 : 450;
+        // A missed scan can hide all evidence of typing at a line break.
+        if (Unfinished.IsMatch(text)) return LongPauseMs;
+        if (OpenPhrase.IsMatch(text) || JapaneseStart.IsMatch(text)) return typed ? LongPauseMs : 1250;
+        return typed ? 900 : 450;
     }
 
     internal static string? Join(ScreenText upper, ScreenText lower)

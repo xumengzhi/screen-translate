@@ -8,6 +8,7 @@ using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -85,10 +86,17 @@ internal sealed class LocalTranslator : IDisposable
         }
     }
 
+    // Restrict the hint to one complete Japanese request. In particular,
+    // つないで can mean "connect" or "hold hands", not a negative request.
+    internal static bool IsTemporaryRequest(string source) => Regex.IsMatch(source,
+        @"\Aまだ(?!まだ)[ぁ-ゖァ-ヺー々\u3400-\u9fff]{1,48}(?<!つ)ないで(?:ね|よ|くれ|ください|ほしい)?[。！!]\z");
+
     private static string Prompt(string source, string previous, bool dialogue)
     {
         if (!string.IsNullOrEmpty(previous))
             return $"【背景信息】\n{previous}\n\n请结合背景信息将以下文本翻译为简体中文。\n\n【待翻译文本】\n{source}";
+        if (dialogue && IsTemporaryRequest(source))
+            return $"将以下日语游戏对白翻译为自然的简体中文，用“先别”表达暂时不要做某事的意思。只输出译文。\n\n{source}";
         return dialogue
             ? $"将以下游戏对白翻译为自然口语化的简体中文，只输出译文：\n\n{source}"
             : $"将以下文本翻译为简体中文，注意只需要输出翻译后的结果，不要额外解释：\n\n{source}";

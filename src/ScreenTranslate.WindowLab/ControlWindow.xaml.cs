@@ -29,7 +29,7 @@ public partial class ControlWindow : Window
     private readonly Forms.NotifyIcon tray = new()
     {
         Icon = System.Drawing.SystemIcons.Application,
-        Text = "屏幕翻译 · 逐字对白 07", Visible = true
+        Text = "屏幕翻译 · 对白语境 08", Visible = true
     };
     private HwndSource? source;
     private WindowLifetime? lifetime;

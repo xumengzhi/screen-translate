@@ -35,7 +35,7 @@ internal sealed class MotionReader : IDisposable
         translating = model.WarmAsync(lifetime);
     }
 
-    internal bool KeepWhenStill => captions.KeepWhenStill &&
+    internal bool KeepWhenStill(long idleMs) => (idleMs < 3800 && captions.Typing) || captions.KeepWhenStill &&
         (translating is { IsCompleted: false } || captions.Pending != null || captions.Visible.Any(c => c.Output != null));
 
     internal LiveReader.Update? Step(Bitmap frame, bool still)
@@ -124,7 +124,7 @@ internal sealed class MotionReader : IDisposable
     private async Task TranslateAsync(CaptionTracker.Caption cue)
     {
         cue.Started = true;
-        string result = await model.TranslateAsync(cue.Text, "", lifetime, dialogue: TextPolicy.IsDialogue(cue.Text));
+        string result = await model.TranslateAsync(cue.Text, cue.Context, lifetime, dialogue: TextPolicy.IsDialogue(cue.Text));
         if (disposed || lifetime.IsCancellationRequested) return;
         var output = TextPolicy.Guard(cue.Text, result);
         if (output == null) return;

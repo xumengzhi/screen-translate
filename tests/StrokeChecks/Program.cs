@@ -278,51 +278,56 @@ Require(Scan(4550, firstRow, FirstRow("The last train")) && !typing.Waiting,
     "Unpunctuated dialogue must eventually get a translation");
 Scan(4700, blank);
 Require(!Scan(5000, firstRow, FirstRow("Meet me at the")) &&
-    Scan(6400, firstRow, FirstRow("Meet me at the")), "Even an open phrase needs a bounded wait");
+    !Scan(6800, firstRow, FirstRow("Meet me at the")) && typing.Typing,
+    "A dangling article should survive a long pause even without earlier typing samples");
+Require(Scan(7900, firstRow, FirstRow("Meet me at the")), "Even an open phrase needs a bounded wait");
 var unfinished = typing.Pending!;
 unfinished.Started = true;
-Require(Scan(6700, sunset, DetectPair(sunset, "station before sunset.")) &&
+Require(Scan(8700, sunset, DetectPair(sunset, "station before sunset.")) &&
     typing.Pending?.Detection?.RowCount == 2, "A late second line must replace the first row");
 typing.Complete(unfinished, "半句");
 Require(typedHistory.History.Count == 4 && typedHistory.History.All(c => c.Translation != "半句") &&
     typing.Visible.Single().Output == null, "A superseded prefix leaked into replay or overlay");
-Scan(7000, blank);
-Scan(7200, firstRow, FirstRow("Take"));
-Scan(7800, firstRow, FirstRow("Take"));
+Scan(9000, blank);
+Scan(9200, firstRow, FirstRow("Take"));
+Scan(9800, firstRow, FirstRow("Take"));
 using var longer = Frame(gate, y: upper);
 var whole = Bounds(gate, 55, upper);
 Require(typing.Pending!.Detection!.Matches(longer), "Fixture must grow beyond the old stamp");
-Require(Scan(8050, longer, new Detection(new ScreenText("Take care.", whole), new GlyphStamp(longer, area, whole))) &&
+Require(Scan(10050, longer, new Detection(new ScreenText("Take care.", whole), new GlyphStamp(longer, area, whole))) &&
     typing.Visible is [{ Text: "Take care." }] && typing.KeepWhenStill &&
     typedHistory.History.All(c => c.Source != "Take"), "A space outside the stamp hid a single-row extension");
-Scan(8300, blank);
+Scan(10300, blank);
 var speaker = DetectPair(sunset, "Wait here.");
-Require(Scan(8500, sunset, speaker) && typing.Waiting && typing.Pending?.Text == "Wait here." &&
+Require(Scan(10500, sunset, speaker) && typing.Waiting && typing.Pending?.Text == "Wait here." &&
     typing.VisibleCount == 1, "An unfinished line must not block an independent speaker");
-Require(Scan(9900, sunset, speaker) && typing.VisibleCount == 2, "The other speaker should still settle");
+Require(!Scan(12300, sunset, speaker) && typing.Visible is [{ Text: "Wait here." }],
+    "The second speaker must not shorten a long pause");
+Require(Scan(13500, sunset, speaker) && typing.VisibleCount == 2, "The other speaker should still settle");
 Require(!typing.KeepWhenStill, "Several unrelated rows must allow the static reader to resume");
-Scan(10000, blank);
-Scan(10100, firstRow, FirstRow("Wait"));
-Scan(10600, firstRow, FirstRow("Wait"));
+Scan(14000, blank);
+Scan(14100, firstRow, FirstRow("Wait"));
+Scan(14600, firstRow, FirstRow("Wait"));
 var oldWait = typing.Pending!;
-typing.RemoveChanged(blank, 10700);
-Scan(10900, longer, new Detection(new ScreenText("Wait for me.", whole), new GlyphStamp(longer, area, whole)));
+typing.RemoveChanged(blank, 14700);
+Scan(14900, longer, new Detection(new ScreenText("Wait for me.", whole), new GlyphStamp(longer, area, whole)));
 typing.Complete(oldWait, "等一下");
 Require(typedHistory.History.Any(e => e.Id == oldWait.Id && e.Translation == "等一下"),
     "A later sentence following a blank must not erase an earlier cue with the same beginning");
-Scan(11000, blank);
-Scan(11100, firstRow, FirstRow("Wait."));
+Scan(15000, blank);
+Scan(15100, firstRow, FirstRow("Wait."));
 var firstSentence = typing.Pending!;
-Require(Scan(11500, longer, new Detection(new ScreenText("Wait. Stay here.", whole),
+Require(Scan(15500, longer, new Detection(new ScreenText("Wait. Stay here.", whole),
     new GlyphStamp(longer, area, whole))) && typing.Pending?.Text == "Wait. Stay here.",
     "Text following a full stop and space must still refresh the overlay");
 typing.Complete(firstSentence, "等等。");
 Require(typedHistory.History.Any(e => e.Id == firstSentence.Id && e.Translation == "等等。") &&
     typing.Visible.Single().Output == null, "Keep a previously completed sentence in replay only");
-Scan(11600, blank);
-Scan(12100, sunset, original);
+Scan(15600, blank);
+Scan(16100, sunset, original);
 Require(!typing.KeepWhenStill, "A wrapped page with no observed typing must return to page recognition");
 typedHistory.Close();
-Require(typedHistory.History.Count == 0 && !Scan(12500, blank), "Closing the session must clear replay");
+Require(typedHistory.History.Count == 0 && !Scan(16500, blank), "Closing the session must clear replay");
 Console.WriteLine($"PASS {checks} typewriter checks");
+DialogueContextChecks.Run();
 return failures == 0 ? 0 : 1;

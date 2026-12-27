@@ -24,6 +24,7 @@ internal static class Program
     public static int Main(string[] args)
     {
         if (args.Contains("--natural")) return NaturalChecks.RunAsync().GetAwaiter().GetResult();
+        if (args.Contains("--context")) return ContextChecks.RunAsync().GetAwaiter().GetResult();
         App.UseBundledOcr();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var focus = new Focus();

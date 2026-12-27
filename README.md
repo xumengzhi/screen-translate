@@ -4,7 +4,7 @@
 
 一句对白只停留两秒，来不及截图查词。我们希望你按一次快捷键，中文就出现在原文的位置。剧情继续播放，字幕跟着更新。切到网页查攻略，同一个快捷键也能翻译正文和菜单，原来的按钮照样能点。
 
-**Windows x64 实验版 07**　·　英语、日语 → 简体中文　·　本机识别与翻译　·　目前仅提供源码
+**Windows x64 实验版 08**　·　英语、日语 → 简体中文　·　本机识别与翻译　·　目前仅提供源码
 
 | 原画面 | 开启翻译 |
 | :---: | :---: |
@@ -13,7 +13,7 @@
 
 *同一帧港口列车测试动画。程序从画面中识别日文，右图是本机模型的实际译文。*
 
-[从源码构建](docs/BUILD.md) · [试用指南](docs/testing/MOTION-LAB.md) · [逐字对白实测](docs/benchmarks/2026-12-26-typewriter.md) · [译文对照](docs/benchmarks/2026-12-26-natural.md) · [开发者入口](#开发者从哪里开始) · [反馈问题](https://github.com/xumengzhi/screen-translate/issues/new/choose)
+[从源码构建](docs/BUILD.md) · [试用指南](docs/testing/MOTION-LAB.md) · [逐字对白实测](docs/benchmarks/2026-12-27-dialogue.md) · [前文对照](docs/benchmarks/2026-12-26-context.md) · [开发者入口](#开发者从哪里开始) · [反馈问题](https://github.com/xumengzhi/screen-translate/issues/new/choose)
 
 ## 按下翻译键之后
 
@@ -23,13 +23,17 @@
 - **读页面**　滚动或翻页后，等画面稳定下来再识别。鼠标可以穿过译文，直接点原来的按钮。程序会尽量保留代码、网址和快捷键。
 - **切换窗口**　切去查攻略时，游戏上的译文先隐藏。切回游戏后自动恢复识别。想补看漏掉的台词，可以在控制窗展开「回看刚才的字幕」。
 
-**字幕只停两秒，来得及读吗？** 在 [07 版的一次本机动画测试](docs/benchmarks/2026-12-26-typewriter.md)中，首次显示中文用了约 1.55 秒。随后三句各停留两秒，译文分别在 0.75、0.69 和 0.63 秒后出现，留给读者一秒多。真实游戏、浏览器视频和不同配置电脑上的表现还有待验证。
+**字幕只停两秒，来得及读吗？** 在 [08 版的一次本机动画测试](docs/benchmarks/2026-12-27-dialogue.md)中，首次显示中文用了约 1.96 秒。随后三句各停留两秒，译文分别在 0.77、0.75 和 0.62 秒后出现，留给读者一秒多。真实游戏、浏览器视频和不同配置电脑上的表现还有待验证。
 
 动态画面优先识别对比度高的横排英文和含假名的日文，最多同时处理两行。两行位置接近且语句明显相连时会尝试合并。打字很慢、停顿过长或句中出现句号时，仍可能提前翻译。复杂特效、纯汉字日文和短暂出现的字幕仍可能漏译。独占全屏或受保护的画面可能读不到。
 
 ## 怎样才算翻得好
 
 即使你完全不懂原文，也应该能从中文里听出角色的语气，看懂一个按钮会做什么。我们的目标是让程序自己识别语言、结合场景选词，让第一次使用的人也能直接读懂。
+
+**同一句 “It's by the bank.”，说的是河岸还是银行？** 在 08 版的[字幕动画实测](docs/benchmarks/2026-12-27-dialogue.md)里，上一句问「船停在哪儿」，屏幕显示「它在河岸边。」。换成问「在取款机附近把车停在哪儿」，屏幕显示「它在银行旁边。」。
+
+这项尝试仅用于紧接在英文问题之后、出现在原位置的部分短回答。程序只参考上一句原文，不翻查回看记录，也不额外调用模型。日文暂时逐句翻译，试验中加入前文有时会把回答翻成问句。[看 22 组对照和误译](docs/benchmarks/2026-12-26-context.md)
 
 | 场景 | 旧版普通提示 | 07 对白提示实测 |
 | --- | --- | --- |
@@ -58,7 +62,7 @@ dotnet build .\src\ScreenTranslate.WindowLab -c Release -warnaserror
 
 </details>
 
-第一次建议点 **试译动态字幕**，让列车窗口保持在前台。前 20 秒，先看移动背景中的英文逐字出现，再看静止背景中的日文。随后演示两句对白分别更新、同一句对白更换时间和地点。整段每分钟循环一次。再点 **试译静态页面**，直接点击翻译后的「下一页」。
+第一次建议点 **试译动态字幕**，让列车窗口保持在前台。前 20 秒看英日对白逐字出现，随后看两句对白分别更新、同一句话更换时间和地点。第 60 秒开始留意 “bank” 的两种意思。整段 80 秒循环一次。再点 **试译静态页面**，直接点击翻译后的「下一页」。
 
 > [!IMPORTANT]
 > **请先用可以公开的内容试用。** 程序只读取已开启翻译的前台窗口，读不到时不会改抓整屏。每个窗口最多在内存里保留 128 条字幕，停止翻译或关窗后清空。登录和支付页面的自动暂停可能漏判，打开私聊、输入密码或付款前请主动停止。涉及隐私问题请按[安全说明](SECURITY.md)私下报告。
@@ -74,6 +78,7 @@ dotnet build .\src\ScreenTranslate.WindowLab -c Release -warnaserror
 | 背景在动时，为什么漏掉一行字幕？ | [字幕识别](src/ScreenTranslate.WindowLab/MotionOcr.cs) | [英日文画面测试](tests/MotionOcrChecks) |
 | 一句话被拆成两行，怎样决定要不要合并？ | [折行判断](src/ScreenTranslate.WindowLab/CaptionWrap.cs) | [英日正反例](tests/StrokeChecks/WrapChecks.cs) |
 | 下行换句时，上行也闪了一下？ | [分行跟踪](src/ScreenTranslate.WindowLab/CaptionTracker.cs) · [画面更新](src/ScreenTranslate.WindowLab/MotionReader.cs) | [字形与双行测试](tests/StrokeChecks) |
+| 上一句话会影响哪些回答？ | [问答筛选](src/ScreenTranslate.WindowLab/TextPolicy.cs) · [上下文绑定](src/ScreenTranslate.WindowLab/CaptionTracker.cs) | [场景隔离](tests/StrokeChecks/DialogueContextChecks.cs) · [模型对照](tests/WindowChecks/ContextChecks.cs) |
 | 迟到的译文去了哪里，为什么回看里多了一条？ | [字幕记录](src/ScreenTranslate.Prototype/SubtitleSession.cs) | [字幕时序测试](tests/SubtitleChecks) |
 | 字认对了，为什么台词还是不像人说的话？ | [本机翻译](src/ScreenTranslate.DialogueLab/LocalTranslator.cs) | [对照语料](docs/testing/TRANSLATION-INPUTS.md) · [模型实测](docs/benchmarks/2026-12-16-hymt2.md) |
 

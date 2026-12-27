@@ -2,7 +2,7 @@
 using namespace System.Windows.Automation
 
 [CmdletBinding()]
-param([string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-07'))
+param([string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-08'))
 
 # Only inspect our own offscreen animation. No foreground switch, input, OCR or model.
 $ErrorActionPreference = 'Stop'
@@ -66,7 +66,13 @@ try {
     Wait-ShowcaseCue 40000 'Meet me at the' 'station before sunset.' ''
     Wait-ShowcaseCue 46000 'Meet me at the' 'bridge before sunrise.' ''
     Wait-ShowcaseCue 53000 '夜が明けたら、' '港で会おう。' ''
-    Wait-ShowcaseCue 61500 'Meet me at the' '' ''
+    Wait-ShowcaseCue 60000 'Where did you leave the boat?' '' ''
+    Wait-ShowcaseCue 64000 "It's by the bank." '' ''
+    Wait-ShowcaseCue 68000 '' '' ''
+    Wait-ShowcaseCue 70000 'Where did you park near the cash machine?' '' ''
+    Wait-ShowcaseCue 74000 "It's by the bank." '' ''
+    Wait-ShowcaseCue 78000 '' '' ''
+    Wait-ShowcaseCue 81500 'Meet me at the' '' ''
 }
 finally {
     if (!$sample.HasExited) {

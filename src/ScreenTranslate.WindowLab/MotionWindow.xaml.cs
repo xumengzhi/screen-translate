@@ -47,14 +47,14 @@ public partial class MotionWindow : Window
 
     // Reserve the second row from the first letter. The upper row stays put
     // while the lower one grows, just like a game dialogue box.
-    private static IEnumerable<Cue> Type(Cue sentence, int start, int step)
+    private static IEnumerable<Cue> Type(Cue sentence, int start, int step, int pause = 600)
     {
         for (int i = 1; i <= sentence.Text.Length; i++)
             yield return sentence with
             {
                 Start = start + (i - 1) * step, Text = sentence.Text[..i], Continuation = "", ReserveContinuation = true
             };
-        int resume = start + (sentence.Text.Length - 1) * step + 600;
+        int resume = start + (sentence.Text.Length - 1) * step + pause;
         for (int i = 1; i <= sentence.Continuation.Length; i++)
             yield return sentence with { Start = resume + (i - 1) * step, Continuation = sentence.Continuation[..i] };
     }
@@ -67,6 +67,34 @@ public partial class MotionWindow : Window
         new(18000, "")
     ];
 
+    // The pause exceeds both the ordinary line-break wait and the page idle timeout.
+    private static readonly Cue[] SlowTypingCues =
+    [
+        .. Type(WrapCues[0], 0, 200, pause: 1800),
+        new(13000, ""),
+        .. Type(WrapCues[3], 16000, 300, pause: 1800),
+        new(26000, "")
+    ];
+
+    // Identical answers, placement and punctuation. Only the question changes.
+    private static readonly Cue[] ContextCues =
+    [
+        new(0, "Where did you leave the boat?"),
+        new(4000, "It's by the bank."),
+        new(8000, ""),
+        new(10000, "Where did you park near the cash machine?"),
+        new(14000, "It's by the bank."),
+        new(18000, "")
+    ];
+
+    private static readonly Cue[] Showcase =
+    [
+        .. TypewriterCues,
+        .. DualCues.Select(c => c with { Start = c.Start + 20000 }),
+        .. WrapCues.Select(c => c with { Start = c.Start + 40000 }),
+        .. ContextCues.Select(c => c with { Start = c.Start + 60000 })
+    ];
+
     private readonly Cue[] timeline;
     private readonly int period;
     private readonly Stopwatch clock = new();
@@ -77,10 +105,10 @@ public partial class MotionWindow : Window
     {
         InitializeComponent();
         var args = Environment.GetCommandLineArgs();
-        (timeline, period) = args.Contains("--showcase")
-            ? (TypewriterCues.Concat(DualCues.Select(c => c with { Start = c.Start + 20000 }))
-                .Concat(WrapCues.Select(c => c with { Start = c.Start + 40000 })).ToArray(), 60000)
+        (timeline, period) = args.Contains("--showcase") ? (Showcase, 80000)
+            : args.Contains("--context-cues") ? (ContextCues, 20000)
             : args.Contains("--typewriter-cues") ? (TypewriterCues, 20000)
+            : args.Contains("--slow-typing-cues") ? (SlowTypingCues, 29000)
             : args.Contains("--wrap-cues") ? (WrapCues, 20000)
             : args.Contains("--dual-cues") ? (DualCues, 20000)
             : args.Contains("--fast-cues") ? (FastCues, 11000) : (Cues, 17000);
@@ -100,8 +128,14 @@ public partial class MotionWindow : Window
         long elapsed = clock.ElapsedMilliseconds;
         int position = (int)(elapsed % period);
         // The second typed line has a still backdrop, as in a visual novel.
-        bool still = (timeline == TypewriterCues || period == 60000) && position is >= 10000 and < 18000;
-        double seconds = (still ? elapsed - position + 10000 : elapsed) / 1000.0;
+        int sceneTime = position;
+        if ((timeline == TypewriterCues || timeline == Showcase) && position is >= 10000 and < 18000)
+            sceneTime = 10000;
+        // Three quiet seconds before the first Japanese glyph let the reader
+        // switch to page mode. Only the letters change until the cycle ends.
+        if (timeline == SlowTypingCues && position >= 13000)
+            sceneTime = 13000;
+        double seconds = (elapsed - position + sceneTime) / 1000.0;
         Train.X = 1090 - (540 + seconds * 84) % 1600;
         Clouds.X = 83 * Math.Sin(seconds * 0.12);
         Waves.X = 39 * Math.Sin(seconds * 0.58);

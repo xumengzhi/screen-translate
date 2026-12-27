@@ -1,11 +1,15 @@
 [CmdletBinding()]
 param(
     [string]$DotNetPath = 'dotnet',
-    [string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-07'),
+    [string]$AppDirectory = (Join-Path $PSScriptRoot '..\artifacts\Motion-Lab-08'),
     [switch]$Offscreen,
-    [switch]$Natural
+    [switch]$Natural,
+    [switch]$Context
 )
 $ErrorActionPreference = 'Stop'
+if (@($Offscreen, $Natural, $Context).Where({ $_ }).Count -gt 1) {
+    throw 'Choose only one of -Offscreen, -Natural or -Context.'
+}
 $project = Join-Path $PSScriptRoot 'WindowChecks'
 $exe = (Resolve-Path (Join-Path $AppDirectory 'ScreenTranslate.WindowLab.exe')).ProviderPath
 $cache = Join-Path $env:USERPROFILE '.nuget\packages'
@@ -25,6 +29,7 @@ try {
     $options = @($exe)
     if ($Offscreen) { $options += '--offscreen' }
     if ($Natural) { $options += '--natural' }
+    if ($Context) { $options += '--context' }
     & $DotNetPath (Join-Path $bin 'WindowChecks.dll') @options
     if ($LASTEXITCODE) { throw 'Window checks failed.' }
 }

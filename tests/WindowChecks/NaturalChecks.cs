@@ -25,6 +25,22 @@ internal static class NaturalChecks
         "やっぱり、やめておく。", "そんなに急がなくてもいいのに。"
     ];
 
+    // Unseen during prompt drafting. Keep this order aligned with U01–U20
+    // in the review so changes in wording can be inspected separately.
+    private static readonly string[] Requests =
+    [
+        "まだその箱を開けないでね。", "まだドアを閉めないで。",
+        "まだ出発しないでください。", "まだここから離れないでくれ。",
+        "まだ何も食べないで。", "まだその道具を使わないで。",
+        "まだ地図を捨てないで！", "まだこの部屋に入らないでね。",
+        "まだゲームを終了しないでください。", "まだ私の名前を呼ばないで。",
+        "まだ彼に答えを教えないで。", "まだその金を払わないでくれ。",
+        "まだ走り出さないで。", "まだロープを切らないで！",
+        "まだ電気を消さないでほしい。", "まだこの村を出ないで。",
+        "まだ宝石を売らないでください。", "まだ彼女を起こさないでね。",
+        "まだ鍵を渡さないで。", "まだ助けを呼ばないでくれ。"
+    ];
+
     internal static async Task<int> RunAsync()
     {
         string[] neutral =
@@ -55,10 +71,24 @@ internal static class NaturalChecks
                 pair[mode] = TextPolicy.Guard(source, result)
                     ?? throw new Exception($"Output rejected for line {i + 1}, mode {mode}.");
             }
-            var chosen = TextPolicy.IsDialogue(source) ? "dialogue" : "neutral";
+            var chosen = !TextPolicy.IsDialogue(source) ? "neutral" :
+                LocalTranslator.IsTemporaryRequest(source) ? "temporary" : "dialogue";
             Console.WriteLine($"{i + 1:D2} | {source} | {pair[0]} | {pair[1]} | {times[0]} | {times[1]} | {chosen}");
         }
         Console.WriteLine($"PASS {Lines.Length} guarded pairs. Review meaning and tone separately.");
+        int markers = 0;
+        for (int i = 0; i < Requests.Length; i++)
+        {
+            string source = Requests[i];
+            if (!TextPolicy.IsDialogue(source) || !LocalTranslator.IsTemporaryRequest(source))
+                throw new Exception($"Unexpected prompt for U{i + 1:D2}.");
+            var raw = await model.TranslateAsync(source, "", default, dialogue: true);
+            var text = TextPolicy.Guard(source, raw) ?? throw new Exception($"Rejected U{i + 1:D2}.");
+            if (text.Contains("先别") || text.Contains("先不要") || text.Contains("暂时") || text.Contains("还不要"))
+                markers++;
+            Console.WriteLine($"U{i + 1:D2} | {source} | {text}");
+        }
+        Console.WriteLine($"PASS {Requests.Length} guarded requests. Found time markers in {markers}. Review actions separately.");
         return 0;
     }
 }

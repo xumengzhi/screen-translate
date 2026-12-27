@@ -150,6 +150,8 @@ internal static class Program
 
             while (clock.Elapsed.TotalSeconds < seconds)
             {
+                if (!control.StopAll.IsEnabled && clock.ElapsedMilliseconds >= 2000)
+                    throw new Exception($"Translation stopped during the fixture. {control.State.Text} {control.Message.Text}");
                 if (WindowCapture.ClientArea(handle) != area)
                     throw new Exception("Animation moved, resized or minimized during the test. Retry on an idle desktop.");
                 var source = fixture.Current.Name;

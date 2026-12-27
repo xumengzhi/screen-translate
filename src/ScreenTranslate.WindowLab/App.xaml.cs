@@ -14,9 +14,14 @@ public partial class App : Application
     {
         base.OnStartup(e);
         UseBundledOcr();
-        MainWindow = e.Args.Contains("--motion") ? new MotionWindow() : e.Args.Contains("--sample") ? new PracticeWindow() : new ControlWindow();
-        if ((MainWindow is MotionWindow && e.Args.Contains("--motion-check")) ||
-            (MainWindow is PracticeWindow && e.Args.Contains("--window-check")))
+        bool motion = e.Args.Contains("--motion"), sample = e.Args.Contains("--sample");
+        bool offscreen = motion ? e.Args.Contains("--motion-check") : sample && e.Args.Contains("--window-check");
+        // GPU composition can stop updating offscreen WPF windows while
+        // their text keeps changing. Only the synthetic child uses software.
+        if (offscreen)
+            System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+        MainWindow = motion ? new MotionWindow() : sample ? new PracticeWindow() : new ControlWindow();
+        if (offscreen)
         {
             MainWindow.ShowActivated = false;
             MainWindow.WindowStartupLocation = WindowStartupLocation.Manual;

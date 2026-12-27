@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Windows;
+using ScreenTranslate.DialogueLab;
 using ScreenTranslate.Prototype;
 using ScreenTranslate.WindowLab;
 
@@ -17,6 +18,19 @@ internal static class DialogueContextChecks
             if (!result) throw new InvalidOperationException(reason);
             checks++;
         }
+
+        foreach (var source in new[]
+        {
+            "まだ誰にも言わないでね。", "まだ手を離さないで！", "まだ外に出ないでください。",
+            "まだ帰らないでほしい。", "まだ橋を渡らないでくれ。", "まだ扉を開けないで。"
+        }) Check(TextPolicy.IsDialogue(source) && LocalTranslator.IsTemporaryRequest(source), "Not yet: " + source);
+        foreach (var source in new[]
+        {
+            "まだ持っていない。", "まだ待ってもいい？", "もう戻らないで。", "まだ走れるか？",
+            "まだまだ終わらないで。", "まだ手をつないでね。", "まだ開けないでいい。",
+            "まだ開けないで", "まだ開けないで？", "まだ開けないで。次は行かないで。",
+            "まだCtrl+Sを押さないで。", "まだ鍵を2個渡さないで。", "まだ時計を見ないで、待って。"
+        }) Check(!LocalTranslator.IsTemporaryRequest(source), "Avoid a false prohibition: " + source);
 
         Check(TextPolicy.IsContextQuestion(Question) && TextPolicy.IsContextReply(Reply), "English exchange");
         foreach (var source in new[]
